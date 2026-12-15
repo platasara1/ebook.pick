@@ -126,7 +126,8 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
   // Vuelve a armar la plantilla. Si la persona no eligió temática, la adivinamos por las palabras.
   function construir(texto: string, tema: string, elegido: boolean) {
     if (texto.trim().length < 3) {
-      setEbook(null);
+      // Sin idea pero con temática elegida: plantilla de ejemplo con lo que podría ir en cada parte.
+      setEbook(elegido ? armarEbook("", modeloPorId(tema)) : null);
       return;
     }
     const adivinado = elegido ? null : adivinarTema(texto);
@@ -143,7 +144,7 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
 
   // Botón "Generar ebook con tu idea": arma la plantilla ya mismo y lleva a verla.
   function generarAhora() {
-    if (idea.trim().length < 3) {
+    if (idea.trim().length < 3 && !temaElegido) {
       document.getElementById("idea")?.focus();
       return;
     }
@@ -181,6 +182,8 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
     );
   }
 
+  // La plantilla es de ejemplo cuando todavía no hay idea escrita.
+  const esEjemplo = Boolean(ebook) && idea.trim().length < 3;
   const temaActual = modelos.find((m) => m.id === temaId) ?? modelos[0];
 
   return (
@@ -272,7 +275,9 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
             Genera ebook ✦
           </button>
           <p role="status" className="font-mano text-xl text-morado">
-            {ebook
+            {esEjemplo
+              ? `Abajo tienes una plantilla de ejemplo de ${temaActual.tema.toLowerCase()}. Escribe tu idea para hacerla tuya.`
+              : ebook
               ? "Tu plantilla también se arma sola mientras escribes."
               : idea.trim().length > 0 && idea.trim().length < 3
                 ? "Escribe un poquito más de tu idea."
@@ -287,7 +292,9 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
           <div>
             <h2 className="text-[2.2rem] leading-tight md:text-5xl">Tu plantilla de ebook</h2>
             <p className="mt-1 text-muted">
-              Se arma sola con tu idea. Toca cualquier texto para cambiarlo a tu gusto.
+              {esEjemplo
+                ? `Ejemplo de ${temaActual.tema.toLowerCase()}: cada parte te dice qué podrías escribir. Toca cualquier texto para cambiarlo.`
+                : "Se arma sola con tu idea. Toca cualquier texto para cambiarlo a tu gusto."}
             </p>
           </div>
 
