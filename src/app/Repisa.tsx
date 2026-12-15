@@ -1,15 +1,15 @@
 import Link from "next/link";
 import { ideas } from "@/content/ejemplo";
 
-// Colores de los lomos: siempre de la familia de la marca.
+// Colores de los lomos: tonos pastel aesthetic.
 const lomos = [
-  { fondo: "#6D28D9", texto: "#FFFFFF" },
-  { fondo: "#FACC15", texto: "#1E1033" },
-  { fondo: "#1E1033", texto: "#FACC15" },
-  { fondo: "#EDE4FB", texto: "#4C1D95" },
-  { fondo: "#4C1D95", texto: "#FFFFFF" },
-  { fondo: "#CA8A04", texto: "#1E1033" },
-  { fondo: "#7C3AED", texto: "#FFFFFF" },
+  { fondo: "#A592C9", texto: "#FFFFFF" },
+  { fondo: "#F3C9B1", texto: "#3A3142" },
+  { fondo: "#DCE4D3", texto: "#3A3142" },
+  { fondo: "#5E5470", texto: "#F3C9B1" },
+  { fondo: "#F1D3D8", texto: "#3A3142" },
+  { fondo: "#E3DAF0", texto: "#5E4C85" },
+  { fondo: "#C48B9F", texto: "#FFFFFF" },
 ];
 const alturas = [226, 196, 246, 210, 184, 238, 202, 222, 190, 242, 206];
 const anchos = [52, 44, 58, 48, 40, 54, 46, 50, 42, 56, 46];
@@ -55,7 +55,7 @@ export default function Repisa() {
         </div>
       </div>
       <div className="mx-auto h-3 w-full max-w-xl rounded-sm bg-foreground" />
-      <div className="mx-auto h-2 w-[94%] max-w-[34rem] rounded-b-md bg-[#3b2463]" />
+      <div className="mx-auto h-2 w-[94%] max-w-[34rem] rounded-b-md bg-[#5e5470]" />
       <figcaption className="mt-4 text-center text-sm text-muted">
         Toca un libro y empieza con esa idea.
       </figcaption>

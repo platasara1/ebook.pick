@@ -8,7 +8,7 @@ export type ModeloPlantilla = {
   tema: string;
   emoji: string;
   subtitulo: string;
-  // Colores de portada: siempre de la familia morado/amarillo de la marca.
+  // Colores de portada: tonos pastel "aesthetic" (lavanda, durazno, rosa, salvia, crema).
   portada: { fondo: string; acento: string; texto: string };
   introduccion: string;
   capitulos: Capitulo[];
@@ -21,7 +21,7 @@ export const modelos: ModeloPlantilla[] = [
     tema: "Negocios",
     emoji: "💼",
     subtitulo: "Guía práctica para hacer crecer tu emprendimiento",
-    portada: { fondo: "#4C1D95", acento: "#FACC15", texto: "#FFFFFF" },
+    portada: { fondo: "#5E5470", acento: "#F3C9B1", texto: "#FFFFFF" },
     introduccion: "Cuenta por qué escribiste este ebook y qué va a lograr quien lo lea.",
     capitulos: [
       { titulo: "Tu idea de negocio", texto: "Explica qué vendes, a quién y por qué es diferente." },
@@ -37,7 +37,7 @@ export const modelos: ModeloPlantilla[] = [
     tema: "Cocina",
     emoji: "🍳",
     subtitulo: "Recetas fáciles para preparar en casa",
-    portada: { fondo: "#FACC15", acento: "#6D28D9", texto: "#1E1033" },
+    portada: { fondo: "#F6DCCB", acento: "#C48B9F", texto: "#3A3142" },
     introduccion: "Cuenta tu historia con la cocina y qué tipo de recetas vas a compartir.",
     capitulos: [
       { titulo: "Lo que necesitas", texto: "Haz la lista de ingredientes y utensilios básicos." },
@@ -53,7 +53,7 @@ export const modelos: ModeloPlantilla[] = [
     tema: "Salud y bienestar",
     emoji: "🌿",
     subtitulo: "Pequeños hábitos para sentirte mejor cada día",
-    portada: { fondo: "#EDE4FB", acento: "#6D28D9", texto: "#1E1033" },
+    portada: { fondo: "#DCE4D3", acento: "#8A9E84", texto: "#3A3142" },
     introduccion: "Explica por qué el bienestar es importante y qué aprenderá el lector.",
     capitulos: [
       { titulo: "Empieza por lo simple", texto: "Muestra un hábito pequeño que cualquiera puede empezar hoy." },
@@ -68,7 +68,7 @@ export const modelos: ModeloPlantilla[] = [
     tema: "Educación",
     emoji: "📚",
     subtitulo: "Aprende paso a paso, a tu ritmo",
-    portada: { fondo: "#6D28D9", acento: "#FACC15", texto: "#FFFFFF" },
+    portada: { fondo: "#E3DAF0", acento: "#A592C9", texto: "#3A3142" },
     introduccion: "Cuenta qué vas a enseñar y para quién es este ebook.",
     capitulos: [
       { titulo: "Lo básico", texto: "Explica los conceptos más importantes con ejemplos simples." },
@@ -83,7 +83,7 @@ export const modelos: ModeloPlantilla[] = [
     tema: "Marketing",
     emoji: "📣",
     subtitulo: "Haz que más personas conozcan tu marca",
-    portada: { fondo: "#1E1033", acento: "#FACC15", texto: "#FFFFFF" },
+    portada: { fondo: "#F1D3D8", acento: "#B57A8C", texto: "#3A3142" },
     introduccion: "Explica por qué el marketing es clave para cualquier emprendimiento.",
     capitulos: [
       { titulo: "Tu marca", texto: "Define nombre, colores y la personalidad de tu marca." },
@@ -99,7 +99,7 @@ export const modelos: ModeloPlantilla[] = [
     tema: "Desarrollo personal",
     emoji: "✨",
     subtitulo: "Descubre lo mejor de ti",
-    portada: { fondo: "#CA8A04", acento: "#FFFFFF", texto: "#1E1033" },
+    portada: { fondo: "#F3ECE2", acento: "#B39C82", texto: "#3A3142" },
     introduccion: "Comparte tu experiencia y por qué quieres ayudar a otros a crecer.",
     capitulos: [
       { titulo: "¿Dónde estás hoy?", texto: "Propón preguntas para que el lector se conozca mejor." },

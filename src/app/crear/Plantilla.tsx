@@ -36,7 +36,7 @@ type Cambiar = <K extends keyof Ebook>(clave: K, valor: Ebook[K]) => void;
 type CambiarCapitulo = (i: number, clave: keyof Capitulo, valor: string) => void;
 
 const campo =
-  "w-full rounded-lg bg-transparent px-2 py-1 outline-none transition hover:bg-black/5 focus:bg-white focus:text-[#1e1033] focus:ring-2 focus:ring-morado";
+  "w-full rounded-lg bg-transparent px-2 py-1 outline-none transition hover:bg-black/5 focus:bg-white focus:text-[#3a3142] focus:ring-2 focus:ring-morado";
 
 const portadaBase =
   "relative mx-auto flex aspect-[3/4] w-full max-w-xs flex-col overflow-hidden shadow-[10px_12px_0_var(--lila)] md:sticky md:top-6";
@@ -115,7 +115,7 @@ export function Portada({
               {ebook.modelo.emoji}
             </span>
           </div>
-          <div className="px-3 py-3" style={{ background: acento, color: fondo }}>
+          <div className="px-3 py-3" style={{ background: acento, color: "#3a3142" }}>
             {subtitulo("text-sm font-bold leading-snug")}
             {autor("text-xs font-semibold uppercase tracking-wider")}
           </div>
@@ -131,11 +131,11 @@ export function Portada({
           {/* Espiral */}
           <div className="absolute inset-y-5 left-2.5 flex flex-col justify-between" aria-hidden="true">
             {Array.from({ length: 11 }).map((_, i) => (
-              <span key={i} className="block h-3 w-3 rounded-full border-2 border-[#1e1033]/30 bg-white" />
+              <span key={i} className="block h-3 w-3 rounded-full border-2 border-[#3a3142]/30 bg-white" />
             ))}
           </div>
           {/* Etiqueta con cinta */}
-          <div className="relative w-full -rotate-1 rounded-md bg-white px-3 pb-3 pt-5 text-[#1e1033] shadow-md">
+          <div className="relative w-full -rotate-1 rounded-md bg-white px-3 pb-3 pt-5 text-[#3a3142] shadow-md">
             <span
               className="absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 rotate-3 opacity-90"
               style={{ background: acento }}
@@ -183,7 +183,7 @@ export function Portada({
           <div className="relative flex-1 overflow-hidden">
             <span
               className="absolute left-4 top-4 rounded-md px-2 py-1 text-xs font-bold uppercase tracking-wider"
-              style={{ background: acento, color: fondo }}
+              style={{ background: acento, color: "#3a3142" }}
             >
               {ebook.modelo.tema}
             </span>
@@ -200,9 +200,9 @@ export function Portada({
               {ebook.modelo.emoji}
             </span>
           </div>
-          <div className="border-t-8 bg-white px-3 py-3 text-[#1e1033]" style={{ borderColor: acento }}>
+          <div className="border-t-8 bg-white px-3 py-3 text-[#3a3142]" style={{ borderColor: acento }}>
             {titulo("font-titulos text-2xl font-extrabold leading-tight", 3)}
-            {subtitulo("text-sm text-[#5b4b73]")}
+            {subtitulo("text-sm text-[#7a6e80]")}
             {autor("text-xs font-bold uppercase tracking-wider")}
           </div>
         </div>
@@ -225,10 +225,10 @@ export function Portada({
           >
             {ebook.modelo.emoji}
           </span>
-          <div className="w-full -rotate-2 rounded-2xl bg-white p-1 text-[#1e1033]" style={{ boxShadow: `5px 5px 0 ${acento}` }}>
+          <div className="w-full -rotate-2 rounded-2xl bg-white p-1 text-[#3a3142]" style={{ boxShadow: `5px 5px 0 ${acento}` }}>
             {titulo("text-center font-titulos text-2xl font-black leading-tight", 3)}
           </div>
-          <div className="w-full rotate-1 rounded-full px-3 py-1" style={{ background: acento, color: fondo }}>
+          <div className="w-full rotate-1 rounded-full px-3 py-1" style={{ background: acento, color: "#3a3142" }}>
             {subtitulo("text-center text-sm font-bold leading-snug")}
           </div>
           {autor("text-center text-sm font-bold")}
@@ -262,7 +262,7 @@ const letras: Record<DisenoId, { titulo: string; texto: string }> = {
   clasico: { titulo: "font-titulos text-xl font-bold", texto: "text-muted" },
   minimalista: { titulo: "text-lg font-semibold", texto: "text-sm leading-relaxed text-muted" },
   revista: { titulo: "font-titulos text-2xl font-black uppercase leading-tight", texto: "text-muted" },
-  cuaderno: { titulo: "text-xl font-bold leading-8", texto: "leading-8 text-[#3b2d52]" },
+  cuaderno: { titulo: "text-xl font-bold leading-8", texto: "leading-8 text-[#4a3f52]" },
   elegante: { titulo: "text-center font-serif text-2xl italic", texto: "text-center font-serif text-muted" },
   bloques: { titulo: "font-titulos text-xl font-extrabold", texto: "text-muted" },
   divertido: { titulo: "font-titulos text-xl font-black", texto: "text-muted" },
@@ -467,8 +467,8 @@ export function MiniPortada({
           </span>
           <span className="relative flex w-4/5 flex-col gap-1 rounded-sm bg-white p-1.5">
             <span className="absolute -top-1 left-1/3 h-1.5 w-1/3" style={{ background: acento }} />
-            {raya("w-full", "h-1", "#1e1033")}
-            {raya("w-2/3", "h-1", "#e4d9f7")}
+            {raya("w-full", "h-1", "#3a3142")}
+            {raya("w-2/3", "h-1", "#e9e0ea")}
           </span>
         </span>
       );
@@ -495,8 +495,8 @@ export function MiniPortada({
             className="mt-auto flex flex-col gap-1 border-t-4 bg-white p-1.5"
             style={{ borderColor: acento }}
           >
-            {raya("w-full", "h-1.5", "#1e1033")}
-            {raya("w-1/2", "h-1", "#e4d9f7")}
+            {raya("w-full", "h-1.5", "#3a3142")}
+            {raya("w-1/2", "h-1", "#e9e0ea")}
           </span>
         </span>
       );

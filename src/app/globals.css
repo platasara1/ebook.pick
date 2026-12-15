@@ -1,15 +1,16 @@
 @import "tailwindcss";
 
-/* Marca de ebook.pick: tinta morada, morado, amarillo y lila sobre papel blanco. */
+/* Marca de ebook.pick, estilo aesthetic: lavanda, durazno y tonos pastel sobre papel crema.
+   (Los nombres "morado" y "amarillo" se quedan, pero ahora son lavanda y durazno.) */
 :root {
-  --background: #ffffff;
-  --foreground: #1e1033; /* tinta */
-  --muted: #5b4b73;
-  --card: #f6f1fe; /* lila muy suave */
-  --border: #e4d9f7;
-  --morado: #6d28d9;
-  --amarillo: #facc15;
-  --lila: #ede4fb;
+  --background: #fbf8f4;
+  --foreground: #3a3142; /* tinta */
+  --muted: #7a6e80;
+  --card: #f4eef6; /* lila muy suave */
+  --border: #e9e0ea;
+  --morado: #7d68a6;
+  --amarillo: #f3c9b1;
+  --lila: #eee6f3;
 }
 
 @theme inline {
@@ -59,8 +60,8 @@ h3 {
 
 /* Hoja de cuaderno para escribir la idea. */
 .cuaderno {
-  background-color: #fff;
-  background-image: repeating-linear-gradient(#fff 0, #fff 31px, var(--border) 31px, var(--border) 32px);
+  background-color: #fffdfa;
+  background-image: repeating-linear-gradient(#fffdfa 0, #fffdfa 31px, var(--border) 31px, var(--border) 32px);
   background-attachment: local;
   line-height: 32px;
   border-left: 4px solid var(--amarillo);

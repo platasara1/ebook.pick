@@ -161,7 +161,7 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
           onChange={(e) => setIdea(e.target.value)}
           rows={7}
           placeholder={"Postres saludables para vender\nIngredientes saludables\nPostres sin horno\nCómo empacarlos bonito"}
-          className="cuaderno w-full resize-y rounded-r-xl border border-l-0 border-border px-5 py-1 text-lg shadow-[0_2px_0_var(--border)] outline-none placeholder:text-[#a99cc0] focus:border-morado"
+          className="cuaderno w-full resize-y rounded-r-xl border border-l-0 border-border px-5 py-1 text-lg shadow-[0_2px_0_var(--border)] outline-none placeholder:text-[#b8adbf] focus:border-morado"
         />
 
         <fieldset>
@@ -225,7 +225,7 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
           <button
             type="button"
             onClick={generar}
-            className="rounded-full bg-morado px-8 py-4 text-lg font-bold text-white shadow-[0_6px_0_#4C1D95] transition hover:translate-y-0.5 hover:shadow-[0_4px_0_#4C1D95]"
+            className="rounded-full bg-morado px-8 py-4 text-lg font-bold text-white shadow-[0_6px_0_#5e4c85] transition hover:translate-y-0.5 hover:shadow-[0_4px_0_#5e4c85]"
           >
             Generar mi plantilla
           </button>

@@ -22,7 +22,7 @@ export default function Home() {
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <Link
                 href="/crear"
-                className="rounded-full bg-morado px-8 py-4 text-lg font-bold text-white shadow-[0_6px_0_#4C1D95] transition hover:translate-y-0.5 hover:shadow-[0_4px_0_#4C1D95]"
+                className="rounded-full bg-morado px-8 py-4 text-lg font-bold text-white shadow-[0_6px_0_#5e4c85] transition hover:translate-y-0.5 hover:shadow-[0_4px_0_#5e4c85]"
               >
                 {producto.botonPrincipal}
               </Link>
@@ -79,7 +79,7 @@ export default function Home() {
             </div>
             <Link
               href="/crear"
-              className="shrink-0 rounded-full bg-amarillo px-8 py-4 text-lg font-bold text-foreground shadow-[0_6px_0_#CA8A04] transition hover:translate-y-0.5 hover:shadow-[0_4px_0_#CA8A04]"
+              className="shrink-0 rounded-full bg-amarillo px-8 py-4 text-lg font-bold text-foreground shadow-[0_6px_0_#d9a68a] transition hover:translate-y-0.5 hover:shadow-[0_4px_0_#d9a68a]"
             >
               {producto.botonPrincipal}
             </Link>

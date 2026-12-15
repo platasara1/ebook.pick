@@ -38,7 +38,7 @@ export const producto = {
   ],
   // Colores de la marca (de la ficha): morado y amarillo.
   colores: {
-    principal: "#6D28D9",
-    secundario: "#FACC15",
+    principal: "#7d68a6",
+    secundario: "#f3c9b1",
   },
 };
