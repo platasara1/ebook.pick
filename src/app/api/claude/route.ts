@@ -1,10 +1,41 @@
-// Puente entre la página y Claude. Corre solo en el servidor (Vercel):
-// la clave ANTHROPIC_API_KEY nunca llega al navegador ni a GitHub.
+// Puente entre la página y Claude. Corre solo en el servidor (Vercel).
+// Se conecta a Claude a través de Vercel AI Gateway: en Vercel se identifica solo (OIDC),
+// sin claves en el código ni en GitHub. Si algún día pones ANTHROPIC_API_KEY en Vercel,
+// usa esa clave para hablar directo con Anthropic.
 import Anthropic from "@anthropic-ai/sdk";
+import { getVercelOidcToken } from "@vercel/oidc";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
 
-const MODELO = "claude-opus-5-5";
+type Conexion = { client: Anthropic; modelo: string; directo: boolean };
+
+async function conectar(): Promise<Conexion | null> {
+  if (process.env.ANTHROPIC_API_KEY) {
+    return { client: new Anthropic(), modelo: "claude-opus-5-5", directo: true };
+  }
+  let token = process.env.AI_GATEWAY_API_KEY;
+  if (!token) {
+    try {
+      token = await getVercelOidcToken();
+    } catch {
+      return null;
+    }
+  }
+  if (!token) return null;
+  return {
+    client: new Anthropic({ apiKey: token, baseURL: "https://ai-gateway.vercel.sh" }),
+    modelo: "anthropic/claude-opus-5.5",
+    directo: false,
+  };
+}
+
+// Respaldo automático: si Claude no puede responder algo, otro modelo de Claude lo intenta.
+// Solo cuando hablamos directo con Anthropic; AI Gateway tiene sus propios respaldos.
+function respaldo(c: Conexion) {
+  return c.directo
+    ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const }
+    : {};
+}
 
 const EbookSchema = z.object({
   titulo: z.string(),
@@ -44,10 +75,6 @@ function respuestaError(mensaje: string, estado: number) {
 }
 
 export async function POST(request: Request) {
-  if (!process.env.ANTHROPIC_API_KEY) {
-    return respuestaError("Claude todavía no está conectado: falta la clave en Vercel.", 503);
-  }
-
   let pedido: z.infer<typeof PedidoSchema>;
   try {
     pedido = PedidoSchema.parse(await request.json());
@@ -55,15 +82,18 @@ export async function POST(request: Request) {
     return respuestaError("No entendí el pedido. Revisa lo que escribiste e inténtalo otra vez.", 400);
   }
 
-  const client = new Anthropic();
+  const conexion = await conectar();
+  if (!conexion) {
+    return respuestaError("Claude todavía no está conectado en Vercel.", 503);
+  }
+  const { client, modelo } = conexion;
 
   try {
     if (pedido.modo === "ebook") {
       const respuesta = await client.beta.messages.parse({
-        model: MODELO,
+        model: modelo,
         max_tokens: 16000,
-        betas: ["server-side-fallback-2026-07-01"],
-        fallbacks: "default",
+        ...respaldo(conexion),
         output_config: { effort: "low", format: betaZodOutputFormat(EbookSchema) },
         system: SISTEMA_EBOOK,
         messages: [{ role: "user", content: `Temática: ${pedido.tema}\n\nMi idea:\n${pedido.idea}` }],
@@ -86,10 +116,9 @@ export async function POST(request: Request) {
     }
 
     const respuesta = await client.beta.messages.create({
-      model: MODELO,
+      model: modelo,
       max_tokens: 16000,
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
+      ...respaldo(conexion),
       output_config: { effort: "low" },
       system: SISTEMA_CHAT,
       messages: mensajes,
@@ -103,8 +132,9 @@ export async function POST(request: Request) {
       .trim();
     return Response.json({ respuesta: texto });
   } catch (error) {
-    if (error instanceof Anthropic.AuthenticationError) {
-      return respuestaError("La clave de Claude no es válida. Revísala en Vercel.", 502);
+    console.error("Error al hablar con Claude:", error);
+    if (error instanceof Anthropic.AuthenticationError || error instanceof Anthropic.PermissionDeniedError) {
+      return respuestaError("Vercel todavía no le da permiso a tu página para usar Claude. Revisa AI Gateway en Vercel.", 502);
     }
     if (error instanceof Anthropic.RateLimitError) {
       return respuestaError("Claude está recibiendo muchas preguntas. Espera un momento e inténtalo otra vez.", 429);
