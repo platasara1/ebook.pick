@@ -9,19 +9,27 @@ import { z } from "zod";
 
 type Conexion = { client: Anthropic; modelo: string; directo: boolean };
 
-async function conectar(): Promise<Conexion | null> {
+async function conectar(request: Request): Promise<Conexion | null> {
   if (process.env.ANTHROPIC_API_KEY) {
     return { client: new Anthropic(), modelo: "claude-opus-5-5", directo: true };
   }
-  let token = process.env.AI_GATEWAY_API_KEY;
+  // El "carnet" de Vercel: llega como variable, en el pedido o con el ayudante oficial.
+  let token =
+    process.env.AI_GATEWAY_API_KEY ||
+    request.headers.get("x-vercel-oidc-token") ||
+    process.env.VERCEL_OIDC_TOKEN;
   if (!token) {
     try {
       token = await getVercelOidcToken();
-    } catch {
+    } catch (error) {
+      console.error("Vercel no entregó el token OIDC:", error);
       return null;
     }
   }
-  if (!token) return null;
+  if (!token) {
+    console.error("Vercel no entregó el token OIDC (vacío).");
+    return null;
+  }
   return {
     client: new Anthropic({ apiKey: token, baseURL: "https://ai-gateway.vercel.sh" }),
     modelo: "anthropic/claude-opus-5.5",
@@ -82,7 +90,7 @@ export async function POST(request: Request) {
     return respuestaError("No entendí el pedido. Revisa lo que escribiste e inténtalo otra vez.", 400);
   }
 
-  const conexion = await conectar();
+  const conexion = await conectar(request);
   if (!conexion) {
     return respuestaError("Claude todavía no está conectado en Vercel.", 503);
   }
