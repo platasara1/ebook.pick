@@ -23,7 +23,12 @@ export type DisenoId =
   | "cuaderno"
   | "elegante"
   | "bloques"
-  | "divertido";
+  | "divertido"
+  | "boho"
+  | "dividida"
+  | "aura"
+  | "tipografico"
+  | "botanico";
 
 export const disenos: { id: DisenoId; nombre: string; descripcion: string }[] = [
   { id: "clasico", nombre: "Arco", descripcion: "Ventana en forma de arco y letra escrita a mano" },
@@ -33,7 +38,40 @@ export const disenos: { id: DisenoId; nombre: string; descripcion: string }[] = 
   { id: "elegante", nombre: "Elegante", descripcion: "Arco con marco, destellos y letra clásica" },
   { id: "bloques", nombre: "Orgánico", descripcion: "Figuras suaves como manchas de acuarela" },
   { id: "divertido", nombre: "Retro", descripcion: "Cuadritos, estrellas y título con sombra" },
+  { id: "boho", nombre: "Boho", descripcion: "Arcoíris de tierra, sol y letra a mano" },
+  { id: "dividida", nombre: "Dividida", descripcion: "Mitad foto, mitad color, título grande" },
+  { id: "aura", nombre: "Aura", descripcion: "Degradado suave y soñado, como un aura" },
+  { id: "tipografico", nombre: "Tipográfico", descripcion: "El título gigante es el protagonista" },
+  { id: "botanico", nombre: "Botánico", descripcion: "Hojitas en las esquinas y marco delicado" },
 ];
+
+// Una hoja dibujada con CSS (para el diseño Botánico).
+function Hoja({ className, color }: { className: string; color: string }) {
+  return (
+    <span
+      className={`absolute block rounded-[0_100%_0_100%] ${className}`}
+      style={{ background: color }}
+      aria-hidden="true"
+    />
+  );
+}
+
+// Arcoíris boho: arcos uno dentro de otro.
+function Arcoiris({ className, colores }: { className: string; colores: string[] }) {
+  return (
+    <span className={`absolute block aspect-[2/1] ${className}`} aria-hidden="true">
+      {colores.map((c, i) => (
+        <span
+          key={i}
+          className="absolute bottom-0 left-1/2 block -translate-x-1/2 rounded-t-full"
+          style={{ background: c, width: `${100 - i * 22}%`, height: `${100 - i * 22}%` }}
+        />
+      ))}
+    </span>
+  );
+}
+
+
 
 type Cambiar = <K extends keyof Ebook>(clave: K, valor: Ebook[K]) => void;
 type CambiarCapitulo = (i: number, clave: keyof Capitulo, valor: string) => void;
@@ -273,6 +311,108 @@ export function Portada({
       );
     }
 
+    case "boho":
+      return (
+        <div className={`${portadaBase} items-center rounded-sm px-5 pb-5 pt-7 text-center`} style={{ background: fondo, color: texto }}>
+          <span className="font-mano text-xl" style={{ color: acento }}>{ebook.modelo.tema.toLowerCase()}</span>
+          <div className="w-full flex-1">
+            {titulo("text-center font-elegante text-[1.8rem] leading-[1.1]", 3)}
+            {subtitulo("text-center font-mano text-lg leading-tight")}
+          </div>
+          <div className="relative h-24 w-full">
+            {imagen ? (
+              <span className="absolute bottom-0 left-1/2 block h-24 w-40 -translate-x-1/2 overflow-hidden rounded-t-full">
+                {emoji("")}
+              </span>
+            ) : (
+              <>
+                <Arcoiris className="bottom-0 left-1/2 w-44 -translate-x-1/2" colores={[acento, CREMA, `${acento}88`, fondo]} />
+                <span className="absolute right-6 top-0 block h-7 w-7 rounded-full" style={{ background: acento }} aria-hidden="true" />
+              </>
+            )}
+          </div>
+          {autor("mt-2 text-center text-[10px] uppercase tracking-[0.3em]")}
+        </div>
+      );
+
+    case "dividida":
+      return (
+        <div className={`${portadaBase} rounded-sm`} style={{ background: fondo, color: texto }}>
+          <div className="relative flex h-[46%] shrink-0 items-center justify-center overflow-hidden" style={{ background: acento }}>
+            {emoji("text-6xl")}
+          </div>
+          <div className="flex flex-1 flex-col justify-between px-5 py-4">
+            <div>
+              <span className="mx-2 block text-[10px] font-semibold uppercase tracking-[0.3em] opacity-70">{ebook.modelo.tema}</span>
+              {titulo("font-elegante text-[1.65rem] font-semibold leading-[1.05]", 2)}
+              {subtitulo("text-xs leading-snug opacity-80", 2)}
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="block h-px flex-1" style={{ background: texto, opacity: 0.4 }} />
+              <div className="w-1/2">{autor("text-right font-mano text-lg")}</div>
+            </div>
+          </div>
+        </div>
+      );
+
+    case "aura":
+      return (
+        <div
+          className={`${portadaBase} items-center justify-center gap-3 rounded-[1.75rem] px-5 text-center`}
+          style={{
+            backgroundColor: fondo,
+            backgroundImage: `radial-gradient(circle at 25% 20%, ${acento} 0, transparent 45%), radial-gradient(circle at 80% 75%, ${CREMA} 0, transparent 50%), radial-gradient(circle at 70% 15%, ${acento}88 0, transparent 35%)`,
+            color: texto,
+          }}
+        >
+          {marco("h-24 w-24 rounded-full border-4 border-white/70") ?? (
+            <span className="block h-16 w-16 rounded-full bg-white/50 blur-[2px]" aria-hidden="true" />
+          )}
+          {titulo("text-center font-elegante text-[1.9rem] italic leading-[1.1]", 3)}
+          <div className="w-full rounded-full bg-white/70 px-2 py-1 text-[#3a3142] backdrop-blur-sm">
+            {subtitulo("text-center text-xs leading-snug", 2)}
+          </div>
+          {autor("text-center font-mano text-xl")}
+        </div>
+      );
+
+    case "tipografico":
+      return (
+        <div className={`${portadaBase} justify-between rounded-sm px-4 py-5`} style={{ background: fondo, color: texto }}>
+          <div className="flex items-center justify-between px-2">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.3em] opacity-75">{ebook.modelo.tema}</span>
+            {marco("h-12 w-12 rounded-full") ?? (
+              <span className="text-2xl" aria-hidden="true">{ebook.modelo.emoji}</span>
+            )}
+          </div>
+          {titulo("font-titulos text-[2.4rem] font-extrabold uppercase leading-[0.95] tracking-tight", 4)}
+          <div>
+            <span className="mx-2 mb-2 block h-2 w-16 rounded-full" style={{ background: acento }} />
+            {subtitulo("text-xs font-semibold leading-snug", 2)}
+            {autor("font-mano text-lg")}
+          </div>
+        </div>
+      );
+
+    case "botanico":
+      return (
+        <div className={`${portadaBase} rounded-sm p-3`} style={{ background: fondo, color: texto }}>
+          <Hoja className="-left-1 top-6 h-12 w-6 rotate-[25deg] opacity-80" color={acento} />
+          <Hoja className="left-4 top-1 h-10 w-5 -rotate-[20deg] opacity-60" color={acento} />
+          <Hoja className="-right-1 bottom-8 h-12 w-6 rotate-[200deg] opacity-80" color={acento} />
+          <Hoja className="bottom-2 right-5 h-10 w-5 rotate-[150deg] opacity-60" color={acento} />
+          <div
+            className="relative flex h-full flex-col items-center justify-center gap-2 rounded-[1.25rem] border px-4 text-center"
+            style={{ borderColor: acento, background: CREMA }}
+          >
+            {marco("h-20 w-20 rounded-full") ?? emoji("text-4xl")}
+            {titulo("text-center font-elegante text-[1.6rem] leading-tight text-[#3a3142]", 3)}
+            {subtitulo("text-center font-mano text-lg leading-tight text-[#3a3142]")}
+            {autor("text-center text-[10px] uppercase tracking-[0.3em] text-[#3a3142]")}
+          </div>
+        </div>
+      );
+
     default:
       return (
         <div
@@ -316,6 +456,11 @@ const letras: Record<DisenoId, { titulo: string; texto: string }> = {
   elegante: { titulo: "text-center font-elegante text-2xl italic", texto: "text-center font-elegante text-muted" },
   bloques: { titulo: "font-elegante text-2xl", texto: "text-muted" },
   divertido: { titulo: "font-titulos text-xl font-black", texto: "text-muted" },
+  boho: { titulo: "text-center font-elegante text-2xl", texto: "text-center text-muted" },
+  dividida: { titulo: "font-elegante text-2xl font-semibold leading-tight", texto: "text-muted" },
+  aura: { titulo: "text-center font-elegante text-2xl italic", texto: "text-center text-muted" },
+  tipografico: { titulo: "font-titulos text-2xl font-extrabold uppercase leading-none tracking-tight", texto: "text-muted" },
+  botanico: { titulo: "text-center font-elegante text-2xl", texto: "text-center text-muted" },
 };
 
 // Forma de la imagen dentro de cada página, según el diseño.
@@ -327,6 +472,11 @@ const formaImagen: Record<DisenoId, string> = {
   elegante: "mx-auto aspect-[4/5] w-1/2 rounded-t-[999px]",
   bloques: "aspect-[16/9] w-full rounded-[1.5rem_2.5rem_1.5rem_2.5rem]",
   divertido: "aspect-[16/9] w-full rounded-2xl border-2 border-foreground",
+  boho: "mx-auto aspect-[2/1] w-4/5 rounded-t-full",
+  dividida: "aspect-[16/9] w-full",
+  aura: "mx-auto aspect-square w-1/2 rounded-full border-4 border-white",
+  tipografico: "aspect-[16/9] w-full rounded-md",
+  botanico: "mx-auto aspect-square w-1/2 rounded-full",
 };
 
 export type ParteConImagen = "intro" | "cierre" | number;
@@ -480,7 +630,7 @@ function Pagina({
   onQuitar?: () => void;
   children: React.ReactNode;
 }) {
-  const centrado = diseno === "clasico" || diseno === "elegante";
+  const centrado = ["clasico", "elegante", "boho", "aura", "botanico"].includes(diseno);
   const num = <span className="self-end px-2 pt-1 text-xs text-muted">{numero}</span>;
   const foto = imagen ? (
     // eslint-disable-next-line @next/next/no-img-element
@@ -576,6 +726,80 @@ function Pagina({
           {children}
           {controles}
           {num}
+        </article>
+      );
+
+    case "boho":
+      return (
+        <article className="relative flex flex-col items-center gap-1 overflow-hidden rounded-[1.5rem] bg-white px-6 pb-4 pt-6">
+          <Arcoiris className="-bottom-4 -right-6 w-24 opacity-30" colores={["var(--amarillo)", "#fff", "var(--lila)", "#fff"]} />
+          <span className="font-mano text-2xl font-bold text-morado">{etiqueta}</span>
+          <div className="relative flex w-full flex-col items-center gap-1">
+            {foto}
+            {children}
+            {controles}
+          </div>
+          <span className="pt-1 text-xs text-muted">{numero}</span>
+        </article>
+      );
+
+    case "dividida":
+      return (
+        <article className="flex flex-col overflow-hidden rounded-xl bg-white shadow-[0_2px_12px_rgba(58,49,66,0.06)]">
+          <div className="flex items-center justify-between bg-amarillo px-5 py-3">
+            <span className="text-xs font-semibold uppercase tracking-[0.25em]">{etiqueta}</span>
+            <span className="font-elegante text-2xl">{marca}</span>
+          </div>
+          <div className="flex flex-col gap-1 px-4 pb-3 pt-3">
+            {foto}
+            {children}
+            {controles}
+            {num}
+          </div>
+        </article>
+      );
+
+    case "aura":
+      return (
+        <article
+          className="flex flex-col items-center gap-1 rounded-[2rem] px-6 pb-4 pt-7"
+          style={{ background: "radial-gradient(circle at 15% 10%, var(--lila) 0, transparent 50%), radial-gradient(circle at 90% 90%, #f6dccb 0, transparent 50%), #fff" }}
+        >
+          <span className="rounded-full bg-white/70 px-3 py-0.5 text-xs font-semibold text-morado">{etiqueta}</span>
+          {foto}
+          {children}
+          {controles}
+          <span className="pt-1 text-xs text-muted">{numero}</span>
+        </article>
+      );
+
+    case "tipografico":
+      return (
+        <article className="flex flex-col gap-1 border-l-[6px] border-morado bg-white px-4 pb-3 pt-4">
+          <span className="px-2 font-titulos text-5xl font-extrabold leading-none text-lila [-webkit-text-stroke:1.5px_var(--morado)]" aria-hidden="true">
+            {marca}
+          </span>
+          <span className="px-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-muted">{etiqueta}</span>
+          {foto}
+          {children}
+          {controles}
+          {num}
+        </article>
+      );
+
+    case "botanico":
+      return (
+        <article className="relative flex flex-col items-center gap-1 overflow-hidden rounded-[1.5rem] border border-border bg-white px-6 pb-4 pt-8">
+          <Hoja className="-left-1 top-3 h-9 w-5 rotate-[25deg] opacity-50" color="#a9bfa0" />
+          <Hoja className="left-3 -top-1 h-8 w-4 -rotate-[25deg] opacity-40" color="#a9bfa0" />
+          <Hoja className="-right-1 bottom-3 h-9 w-5 rotate-[200deg] opacity-50" color="#a9bfa0" />
+          <span className="font-elegante text-sm italic text-[#7a8f72]">{etiqueta}</span>
+          <div className="relative flex w-full flex-col items-center gap-1">
+            {foto}
+            {children}
+            {controles}
+          </div>
+          <span className="pt-1 text-xs text-muted">{numero}</span>
         </article>
       );
 
@@ -687,6 +911,58 @@ export function MiniPortada({
         </span>
       );
     }
+    case "boho":
+      return (
+        <span className={`${base} items-center gap-1 rounded-sm px-2 pt-3`} style={{ background: fondo }}>
+          {raya("w-4/5", "h-1.5")}
+          {raya("w-1/2", "h-1")}
+          <Arcoiris className="bottom-1 left-1/2 w-4/5 -translate-x-1/2" colores={[acento, CREMA, `${acento}88`, fondo]} />
+        </span>
+      );
+    case "dividida":
+      return (
+        <span className={`${base} rounded-sm`} style={{ background: fondo }}>
+          <span className="block h-[46%]" style={{ background: acento }} />
+          <span className="flex flex-1 flex-col justify-center gap-1 px-2">
+            {raya("w-4/5", "h-2")}
+            {raya("w-1/2", "h-1")}
+          </span>
+        </span>
+      );
+    case "aura":
+      return (
+        <span
+          className={`${base} items-center justify-center gap-1 rounded-xl`}
+          style={{
+            backgroundColor: fondo,
+            backgroundImage: `radial-gradient(circle at 25% 20%, ${acento} 0, transparent 50%), radial-gradient(circle at 80% 80%, ${CREMA} 0, transparent 55%)`,
+          }}
+        >
+          <span className="block h-4 w-4 rounded-full bg-white/60" />
+          {raya("w-3/5", "h-1.5")}
+          {raya("w-2/5", "h-1")}
+        </span>
+      );
+    case "tipografico":
+      return (
+        <span className={`${base} justify-center gap-1 rounded-sm px-2`} style={{ background: fondo }}>
+          {raya("w-full", "h-3")}
+          {raya("w-4/5", "h-3")}
+          {raya("w-3/5", "h-3")}
+          {raya("w-1/4", "h-1", acento)}
+        </span>
+      );
+    case "botanico":
+      return (
+        <span className={`${base} rounded-sm p-1.5`} style={{ background: fondo }}>
+          <Hoja className="-left-0.5 top-2 h-5 w-2.5 rotate-[25deg]" color={acento} />
+          <Hoja className="-right-0.5 bottom-2 h-5 w-2.5 rotate-[200deg]" color={acento} />
+          <span className="flex h-full flex-col items-center justify-center gap-1 rounded-lg border" style={{ borderColor: acento, background: CREMA }}>
+            {raya("w-3/5", "h-1.5", "#3a3142")}
+            {raya("w-2/5", "h-1", "#3a3142")}
+          </span>
+        </span>
+      );
     default:
       return (
         <span className={`${base} items-center justify-center gap-1.5 rounded-sm`} style={{ background: fondo }}>

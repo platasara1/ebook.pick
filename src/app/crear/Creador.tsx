@@ -350,7 +350,7 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
             Los colores son los de tu temática. Elige cómo se acomoda tu ebook (puedes cambiarlo
             después).
           </p>
-          <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-7">
+          <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6">
             {disenos.map((d) => {
               const activo = d.id === diseno;
               return (
