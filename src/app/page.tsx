@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { producto } from "@/content/producto";
 import Encabezado from "./Encabezado";
-import Entrar from "./Entrar";
 import Moodboard from "./Moodboard";
 import PieDePagina from "./PieDePagina";
 
@@ -16,13 +15,17 @@ export default function Home() {
           <div className="flex flex-col items-start gap-6">
             <h1 className="text-[2.6rem] leading-[1.04] md:text-[4rem]">{producto.titulo}</h1>
             <p className="max-w-[32rem] text-lg leading-relaxed text-muted">{producto.subtitulo}</p>
-            <Entrar />
-            <a
-              href="#como-funciona"
-              className="font-semibold underline decoration-amarillo decoration-[3px] underline-offset-[6px] hover:decoration-morado"
-            >
-              Ver cómo funciona
-            </a>
+            <div className="flex flex-wrap items-center gap-5 pt-2">
+              <Link href="/crear" className="boton-principal text-lg">
+                {producto.botonPrincipal}
+              </Link>
+              <a
+                href="#como-funciona"
+                className="font-semibold underline decoration-amarillo decoration-[3px] underline-offset-[6px] hover:decoration-morado"
+              >
+                Ver cómo funciona
+              </a>
+            </div>
           </div>
           <Moodboard />
         </section>
@@ -73,7 +76,7 @@ export default function Home() {
             <p className="max-w-sm text-lg text-muted">
               Escribe tu idea y ebook.pick te ayuda a convertirla en tu próximo ebook.
             </p>
-            <Link href="#entrar" className="boton-principal mt-2 text-lg">
+            <Link href="/crear" className="boton-principal mt-2 text-lg">
               {producto.botonPrincipal}
             </Link>
           </div>

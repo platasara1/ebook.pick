@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { signOut } from "@workos-inc/authkit-nextjs";
 import { producto } from "@/content/producto";
 
 export default function Encabezado({ enCrear = false }: { enCrear?: boolean }) {
@@ -13,27 +12,20 @@ export default function Encabezado({ enCrear = false }: { enCrear?: boolean }) {
       </Link>
       <nav className="flex items-center gap-2 text-sm font-semibold">
         {enCrear ? (
-          <form
-            action={async () => {
-              "use server";
-              await signOut();
-            }}
-          >
-            <button type="submit" className="rounded-full px-4 py-2 text-muted hover:text-foreground">
-              Cerrar sesión
-            </button>
-          </form>
+          <Link href="/" className="rounded-full px-4 py-2 text-muted hover:text-foreground">
+            Volver al inicio
+          </Link>
         ) : (
           <>
             <a href="#como-funciona" className="hidden rounded-full px-4 py-2 text-muted hover:text-foreground sm:block">
               Cómo funciona
             </a>
-            <a
-              href="#entrar"
+            <Link
+              href="/crear"
               className="rounded-full border-[1.5px] border-foreground px-4 py-2 transition hover:bg-foreground hover:text-white"
             >
-              Entrar
-            </a>
+              Crear mi ebook
+            </Link>
           </>
         )}
       </nav>

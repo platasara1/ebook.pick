@@ -4,7 +4,7 @@ Las skills de cada capa actualizan este archivo. Escribe `/mi-progreso` para ver
 
 - [x] Capa 0 · La idea — `/ficha-de-producto`
 - [x] Capa 1 · Mi producto en internet — `/capa-1-mi-landing`
-- [x] Capa 2 · Cuentas de usuario (WorkOS) — `/capa-2-cuentas`
+- [ ] Capa 2 · Cuentas de usuario (WorkOS) — `/capa-2-cuentas`
 - [x] Pantalla principal (tiempo de producto) — `/coding-agent`
 - [ ] Capa 3 · Datos reales (Supabase) — `/capa-3-datos`
 - [ ] Capa 4 · Métricas (PostHog) — `/capa-4-metricas`
@@ -21,5 +21,5 @@ Cada idea pasa por `/coding-agent` y su prompt queda en la carpeta `prompts/`.
 
 ## Notas
 
-- Capa 2: entrar con correo (código, sin contraseña) o con Google usando WorkOS (ambiente Staging, sin clave secreta). Sin sesión solo se ve el inicio; con sesión se entra a /crear.
+- Capa 2: se probó el login con WorkOS pero daba error; se quitó por ahora.
 
