@@ -108,3 +108,38 @@ h3 {
     scroll-behavior: auto !important;
   }
 }
+
+/* Descargar el ebook: al imprimir solo se ve el ebook, con sus colores. */
+#para-imprimir {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  body > :not(#para-imprimir) {
+    display: none !important;
+  }
+  #para-imprimir {
+    display: block;
+    background: #fff;
+  }
+  #para-imprimir,
+  #para-imprimir * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  #para-imprimir .hoja-portada {
+    zoom: 2;
+    break-after: page;
+    padding-top: 1rem;
+  }
+  #para-imprimir article {
+    break-before: page;
+    max-width: 12cm;
+    margin: 0 auto;
+    zoom: 1.5;
+  }
+}

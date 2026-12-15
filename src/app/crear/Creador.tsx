@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   ideas,
   modelos,
@@ -10,13 +11,17 @@ import {
   type ModeloPlantilla,
 } from "@/content/ejemplo";
 import { leerDocumento } from "./leerDocumento";
+import Personalizar from "./Personalizar";
 import {
   disenos,
   MiniPortada,
   Paginas,
   Portada,
+  EstiloContext,
+  estiloInicial,
   type DisenoId,
   type Ebook,
+  type Estilo,
   type ParteConImagen,
 } from "./Plantilla";
 
@@ -163,12 +168,14 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
   }
 
   function elegirTema(id: string) {
+    setColores({});
     setTemaId(id);
     setTemaElegido(true);
     construir(idea, id, true);
   }
 
   function usarIdea(i: IdeaEbook) {
+    setColores({});
     const texto = textoDeIdea(i);
     setIdea(texto);
     setTemaId(i.temaId);
@@ -247,6 +254,34 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
     });
   }
 
+  // Personalización estilo Canva. Se guarda aparte para que no se borre mientras escribes.
+  const [estilo, setEstilo] = useState<Estilo>(estiloInicial);
+  const [colores, setColores] = useState<Partial<ModeloPlantilla["portada"]>>({});
+
+  function restablecer() {
+    setEstilo(estiloInicial);
+    setColores({});
+  }
+
+  // Descargar: mostramos solo el ebook y abrimos "Imprimir", donde se elige "Guardar como PDF".
+  const [imprimiendo, setImprimiendo] = useState(false);
+
+  function descargar() {
+    if (!ebook) return;
+    const tituloAntes = document.title;
+    document.title = ebook.titulo.trim() || "Mi ebook";
+    setImprimiendo(true);
+    const terminar = () => {
+      document.title = tituloAntes;
+      setImprimiendo(false);
+    };
+    window.addEventListener("afterprint", terminar, { once: true });
+    setTimeout(async () => {
+      await document.fonts?.ready;
+      window.print();
+    }, 300);
+  }
+
   const ideasDelTema = ideas.filter((i) => i.temaId === temaId);
 
   function cambiar<K extends keyof Ebook>(clave: K, valor: Ebook[K]) {
@@ -264,6 +299,10 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
   // La plantilla es de ejemplo cuando todavía no hay idea escrita.
   const esEjemplo = Boolean(ebook) && idea.trim().length < 3;
   const temaActual = modelos.find((m) => m.id === temaId) ?? modelos[0];
+  // El ebook con los colores que la persona eligió encima de los de la temática.
+  const vista: Ebook | null = ebook
+    ? { ...ebook, modelo: { ...ebook.modelo, portada: { ...ebook.modelo.portada, ...colores } } }
+    : null;
 
   return (
     <div className="flex flex-col gap-16">
@@ -391,7 +430,8 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
       </section>
 
       {/* La plantilla */}
-      {ebook && (
+      {vista && (
+        <EstiloContext.Provider value={estilo}>
         <section id="mi-ebook" className="flex scroll-mt-6 flex-col gap-8">
           <div>
             <h2 className="text-[2.2rem] leading-tight md:text-5xl">Tu plantilla de ebook</h2>
@@ -426,9 +466,17 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
             ))}
           </div>
 
+          <Personalizar
+            estilo={estilo}
+            setEstilo={setEstilo}
+            colores={vista.modelo.portada}
+            setColores={(c) => setColores((antes) => ({ ...antes, ...c }))}
+            restablecer={restablecer}
+          />
+
           <div className="grid items-start gap-8 md:grid-cols-[minmax(0,20rem)_1fr]">
             <div className="flex flex-col gap-4 md:sticky md:top-6">
-              <Portada ebook={ebook} diseno={diseno} cambiar={cambiar} imagen={imagen} />
+              <Portada ebook={vista} diseno={diseno} cambiar={cambiar} imagen={imagen} />
               <div className="flex flex-wrap items-center justify-center gap-2">
                 <label className="boton-principal cursor-pointer px-5 py-2.5 text-sm focus-within:outline focus-within:outline-3 focus-within:outline-amarillo">
                   📷 {imagen ? "Cambiar imagen" : "Agregar imagen"}
@@ -454,7 +502,7 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
               </div>
             </div>
             <Paginas
-              ebook={ebook}
+              ebook={vista}
               diseno={diseno}
               cambiar={cambiar}
               cambiarCapitulo={cambiarCapitulo}
@@ -463,8 +511,41 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
               cambiarImagen={cambiarImagen}
             />
           </div>
+
+          <div className="flex flex-col items-center gap-2 rounded-[2rem] bg-[#f6dccb] px-5 py-8 text-center">
+            <h3 className="text-2xl md:text-3xl">¿Te gusta cómo quedó?</h3>
+            <p className="max-w-md text-muted">
+              Descárgalo en PDF. Cuando se abra la ventana, elige <strong>Guardar como PDF</strong>.
+            </p>
+            <button type="button" onClick={descargar} className="boton-principal mt-2 text-lg">
+              Descargar mi ebook ⬇
+            </button>
+          </div>
         </section>
+        </EstiloContext.Provider>
       )}
+
+      {imprimiendo &&
+        vista &&
+        createPortal(
+          <div id="para-imprimir">
+            <EstiloContext.Provider value={{ ...estilo, soloLectura: true }}>
+              <div className="hoja-portada">
+                <Portada ebook={vista} diseno={diseno} cambiar={cambiar} imagen={imagen} />
+              </div>
+              <Paginas
+                ebook={vista}
+                diseno={diseno}
+                cambiar={cambiar}
+                cambiarCapitulo={cambiarCapitulo}
+                agregarCapitulo={agregarCapitulo}
+                quitarCapitulo={quitarCapitulo}
+                cambiarImagen={cambiarImagen}
+              />
+            </EstiloContext.Provider>
+          </div>,
+          document.body,
+        )}
 
       {/* Ideas para inspirarse, como una lista de lecturas */}
       <section className="rounded-[2.5rem] bg-lila px-5 py-9 md:px-10 md:py-12">

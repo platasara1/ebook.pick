@@ -1,5 +1,13 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Caveat, Figtree, Playfair_Display } from "next/font/google";
+import {
+  Abril_Fatface,
+  Bricolage_Grotesque,
+  Caveat,
+  Figtree,
+  Pacifico,
+  Playfair_Display,
+  Quicksand,
+} from "next/font/google";
 import "./globals.css";
 import { producto } from "@/content/producto";
 
@@ -30,6 +38,11 @@ const mano = Caveat({
   weight: ["500", "700"],
 });
 
+// Más letras para personalizar el ebook como en Canva.
+const pacifico = Pacifico({ variable: "--font-pacifico", subsets: ["latin"], weight: "400" });
+const abril = Abril_Fatface({ variable: "--font-abril", subsets: ["latin"], weight: "400" });
+const quicksand = Quicksand({ variable: "--font-quicksand", subsets: ["latin"], weight: ["400", "600"] });
+
 export const metadata: Metadata = {
   title: producto.nombre,
   description: producto.titulo,
@@ -37,7 +50,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${titulos.variable} ${texto.variable} ${elegante.variable} ${mano.variable} h-full antialiased`}>
+    <html lang="es" className={`${titulos.variable} ${texto.variable} ${elegante.variable} ${mano.variable} ${pacifico.variable} ${abril.variable} ${quicksand.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

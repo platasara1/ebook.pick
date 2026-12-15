@@ -1,4 +1,66 @@
+import { createContext, useContext } from "react";
 import type { Capitulo, ModeloPlantilla } from "@/content/ejemplo";
+
+// Lo que la persona personaliza como en Canva: letras, tamaño, alineación y colores de las páginas.
+export type Estilo = {
+  letraTitulo?: string;
+  letraTexto?: string;
+  tamano: "s" | "m" | "l";
+  alineacion?: "left" | "center" | "right";
+  detalles?: string;
+  fondoPagina?: string;
+  colorTexto?: string;
+  // Para descargar: muestra los textos sin cajitas ni botones.
+  soloLectura?: boolean;
+};
+
+export const estiloInicial: Estilo = { tamano: "m" };
+export const EstiloContext = createContext<Estilo>(estiloInicial);
+
+const tamanos = { s: "0.9rem", m: undefined, l: "1.2rem" } as const;
+
+// Texto que se puede editar, o solo leer cuando se descarga.
+function Texto({
+  etiqueta,
+  valor,
+  onChange,
+  className,
+  rows,
+  style,
+  linea,
+}: {
+  etiqueta: string;
+  valor: string;
+  onChange: (v: string) => void;
+  className: string;
+  rows?: number;
+  style?: React.CSSProperties;
+  linea?: boolean;
+}) {
+  const { soloLectura } = useContext(EstiloContext);
+  if (soloLectura) {
+    return (
+      <p className={`whitespace-pre-wrap break-words ${className}`} style={style}>
+        {valor}
+      </p>
+    );
+  }
+  if (linea) {
+    return (
+      <input aria-label={etiqueta} value={valor} onChange={(e) => onChange(e.target.value)} className={className} style={style} />
+    );
+  }
+  return (
+    <textarea
+      aria-label={etiqueta}
+      value={valor}
+      onChange={(e) => onChange(e.target.value)}
+      rows={rows}
+      className={className}
+      style={style}
+    />
+  );
+}
 
 // Diseños de plantilla estilo Canva "aesthetic": letras elegantes, toques escritos a mano,
 // arcos, figuras orgánicas, cintas y destellos. Todos usan los colores pastel de la temática;
@@ -109,6 +171,7 @@ export function Portada({
   imagen: string | null;
 }) {
   const { fondo, acento, texto } = ebook.modelo.portada;
+  const estilo = useContext(EstiloContext);
   // Si la persona subió una imagen, llena el espacio; si no, va el emoji de la temática.
   const emoji = (clase: string) =>
     imagen ? (
@@ -128,29 +191,31 @@ export function Portada({
     ) : null;
 
   const titulo = (clase: string, rows = 3) => (
-    <textarea
-      aria-label="Título"
-      value={ebook.titulo}
-      onChange={(e) => cambiar("titulo", e.target.value)}
+    <Texto
+      etiqueta="Título"
+      valor={ebook.titulo}
+      onChange={(v) => cambiar("titulo", v)}
       rows={rows}
       className={`${campo} resize-none ${clase}`}
+      style={estilo.letraTitulo ? { fontFamily: estilo.letraTitulo } : undefined}
     />
   );
   const subtitulo = (clase: string, rows = 2) => (
-    <textarea
-      aria-label="Subtítulo"
-      value={ebook.subtitulo}
-      onChange={(e) => cambiar("subtitulo", e.target.value)}
+    <Texto
+      etiqueta="Subtítulo"
+      valor={ebook.subtitulo}
+      onChange={(v) => cambiar("subtitulo", v)}
       rows={rows}
       className={`${campo} resize-none ${clase}`}
     />
   );
   const autor = (clase: string) => (
-    <input
-      aria-label="Autor"
-      value={ebook.autor}
-      onChange={(e) => cambiar("autor", e.target.value)}
+    <Texto
+      etiqueta="Autor"
+      valor={ebook.autor}
+      onChange={(v) => cambiar("autor", v)}
       className={`${campo} ${clase}`}
+      linea
     />
   );
 
@@ -499,18 +564,32 @@ export function Paginas({
   cambiarImagen: (parte: ParteConImagen, archivo: File | null) => void;
 }) {
   const l = letras[diseno];
+  const estilo = useContext(EstiloContext);
   const texto = (etiqueta: string, valor: string, onChange: (v: string) => void) => (
-    <textarea
-      aria-label={etiqueta}
-      value={valor}
-      onChange={(e) => onChange(e.target.value)}
+    <Texto
+      etiqueta={etiqueta}
+      valor={valor}
+      onChange={onChange}
       rows={3}
-      className={`${campo} min-h-[5.5rem] resize-y [field-sizing:content] ${l.texto}`}
+      className={`${campo} ${estilo.soloLectura ? "" : "min-h-[5.5rem]"} resize-y [field-sizing:content] ${l.texto}`}
+      style={{
+        fontFamily: estilo.letraTexto,
+        fontSize: tamanos[estilo.tamano],
+        textAlign: estilo.alineacion,
+        color: estilo.colorTexto,
+      }}
     />
   );
 
   return (
-    <div className={`flex flex-col ${diseno === "minimalista" ? "gap-2" : "gap-5"}`}>
+    <div
+      className={`flex flex-col ${diseno === "minimalista" ? "gap-2" : "gap-5"}`}
+      style={
+        {
+          ...(estilo.detalles ? { "--morado": estilo.detalles, "--amarillo": `${estilo.detalles}55` } : {}),
+        } as React.CSSProperties
+      }
+    >
       <Pagina
         diseno={diseno}
         etiqueta="Introducción"
@@ -533,16 +612,19 @@ export function Paginas({
           onImagen={(f) => cambiarImagen(i, f)}
           onQuitar={ebook.capitulos.length > 1 ? () => quitarCapitulo(i) : undefined}
         >
-          <input
-            aria-label={`Título del capítulo ${i + 1}`}
-            value={c.titulo}
-            onChange={(e) => cambiarCapitulo(i, "titulo", e.target.value)}
+          <Texto
+            etiqueta={`Título del capítulo ${i + 1}`}
+            valor={c.titulo}
+            onChange={(v) => cambiarCapitulo(i, "titulo", v)}
             className={`${campo} ${l.titulo}`}
+            style={{ fontFamily: estilo.letraTitulo, textAlign: estilo.alineacion, color: estilo.colorTexto }}
+            linea
           />
           {texto(`Texto del capítulo ${i + 1}`, c.texto, (v) => cambiarCapitulo(i, "texto", v))}
         </Pagina>
       ))}
 
+      {!estilo.soloLectura && (
       <button
         type="button"
         onClick={agregarCapitulo}
@@ -550,6 +632,7 @@ export function Paginas({
       >
         ＋ Agregar capítulo
       </button>
+      )}
 
       <Pagina
         diseno={diseno}
@@ -636,14 +719,16 @@ function Pagina({
     // eslint-disable-next-line @next/next/no-img-element
     <img src={imagen} alt={`Imagen de ${etiqueta}`} className={`my-2 object-cover ${formaImagen[diseno]}`} />
   ) : null;
-  const controles = (
+  const { soloLectura, fondoPagina } = useContext(EstiloContext);
+  const pinta = fondoPagina ? { background: fondoPagina } : undefined;
+  const controles = soloLectura ? null : (
     <Controles etiqueta={etiqueta} imagen={imagen} onImagen={onImagen} onQuitar={onQuitar} centrado={centrado} />
   );
 
   switch (diseno) {
     case "minimalista":
       return (
-        <article className="flex flex-col gap-1 border-t border-border pb-2 pt-6">
+        <article className="flex flex-col gap-1 border-t border-border pb-2 pt-6" style={pinta}>
           <span className="px-2 text-[11px] font-semibold uppercase tracking-[0.3em] text-muted">{etiqueta}</span>
           {foto}
           {children}
@@ -654,7 +739,7 @@ function Pagina({
 
     case "revista":
       return (
-        <article className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 rounded-2xl bg-white px-4 py-5 shadow-[0_2px_12px_rgba(58,49,66,0.06)]">
+        <article className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 rounded-2xl bg-white px-4 py-5 shadow-[0_2px_12px_rgba(58,49,66,0.06)]" style={pinta}>
           <span className="font-elegante text-5xl italic leading-none text-morado" aria-hidden="true">
             {marca}
           </span>
@@ -670,7 +755,7 @@ function Pagina({
 
     case "cuaderno":
       return (
-        <article className="cuaderno relative mt-2 flex flex-col rounded-r-xl border border-l-0 border-border px-5 py-2 shadow-[0_2px_0_var(--border)]">
+        <article className="cuaderno relative mt-2 flex flex-col rounded-r-xl border border-l-0 border-border px-5 py-2 shadow-[0_2px_0_var(--border)]" style={pinta}>
           <span
             className="absolute -top-2.5 right-8 h-5 w-16 rotate-3 opacity-80"
             style={{ background: "repeating-linear-gradient(45deg, var(--amarillo), var(--amarillo) 4px, #fffdfa 4px, #fffdfa 7px)" }}
@@ -686,7 +771,7 @@ function Pagina({
 
     case "elegante":
       return (
-        <article className="flex flex-col items-center gap-1 rounded-t-[3rem] border border-border bg-white px-6 pb-6 pt-8">
+        <article className="flex flex-col items-center gap-1 rounded-t-[3rem] border border-border bg-white px-6 pb-6 pt-8" style={pinta}>
           <span className="text-[11px] uppercase tracking-[0.35em] text-morado">{etiqueta}</span>
           {foto}
           {children}
@@ -700,7 +785,7 @@ function Pagina({
 
     case "bloques":
       return (
-        <article className="relative flex flex-col gap-1 overflow-hidden rounded-[2rem_3rem_2rem_3rem] bg-card px-6 pb-4 pt-6">
+        <article className="relative flex flex-col gap-1 overflow-hidden rounded-[2rem_3rem_2rem_3rem] bg-card px-6 pb-4 pt-6" style={pinta}>
           <span
             className="absolute -right-6 -top-6 h-20 w-20 bg-amarillo opacity-50"
             style={{ borderRadius: mancha }}
@@ -718,7 +803,7 @@ function Pagina({
 
     case "divertido":
       return (
-        <article className="relative mt-3 flex flex-col gap-1 rounded-3xl border-2 border-foreground bg-white px-5 pb-3 pt-7 shadow-[5px_5px_0_var(--amarillo)]">
+        <article className="relative mt-3 flex flex-col gap-1 rounded-3xl border-2 border-foreground bg-white px-5 pb-3 pt-7 shadow-[5px_5px_0_var(--amarillo)]" style={pinta}>
           <span className="absolute -top-3.5 left-4 -rotate-2 rounded-full border-2 border-foreground bg-amarillo px-3 py-0.5 text-sm font-bold">
             ✦ {etiqueta}
           </span>
@@ -731,7 +816,7 @@ function Pagina({
 
     case "boho":
       return (
-        <article className="relative flex flex-col items-center gap-1 overflow-hidden rounded-[1.5rem] bg-white px-6 pb-4 pt-6">
+        <article className="relative flex flex-col items-center gap-1 overflow-hidden rounded-[1.5rem] bg-white px-6 pb-4 pt-6" style={pinta}>
           <Arcoiris className="-bottom-4 -right-6 w-24 opacity-30" colores={["var(--amarillo)", "#fff", "var(--lila)", "#fff"]} />
           <span className="font-mano text-2xl font-bold text-morado">{etiqueta}</span>
           <div className="relative flex w-full flex-col items-center gap-1">
@@ -745,7 +830,7 @@ function Pagina({
 
     case "dividida":
       return (
-        <article className="flex flex-col overflow-hidden rounded-xl bg-white shadow-[0_2px_12px_rgba(58,49,66,0.06)]">
+        <article className="flex flex-col overflow-hidden rounded-xl bg-white shadow-[0_2px_12px_rgba(58,49,66,0.06)]" style={pinta}>
           <div className="flex items-center justify-between bg-amarillo px-5 py-3">
             <span className="text-xs font-semibold uppercase tracking-[0.25em]">{etiqueta}</span>
             <span className="font-elegante text-2xl">{marca}</span>
@@ -763,7 +848,7 @@ function Pagina({
       return (
         <article
           className="flex flex-col items-center gap-1 rounded-[2rem] px-6 pb-4 pt-7"
-          style={{ background: "radial-gradient(circle at 15% 10%, var(--lila) 0, transparent 50%), radial-gradient(circle at 90% 90%, #f6dccb 0, transparent 50%), #fff" }}
+          style={pinta ?? { background: "radial-gradient(circle at 15% 10%, var(--lila) 0, transparent 50%), radial-gradient(circle at 90% 90%, #f6dccb 0, transparent 50%), #fff" }}
         >
           <span className="rounded-full bg-white/70 px-3 py-0.5 text-xs font-semibold text-morado">{etiqueta}</span>
           {foto}
@@ -775,7 +860,7 @@ function Pagina({
 
     case "tipografico":
       return (
-        <article className="flex flex-col gap-1 border-l-[6px] border-morado bg-white px-4 pb-3 pt-4">
+        <article className="flex flex-col gap-1 border-l-[6px] border-morado bg-white px-4 pb-3 pt-4" style={pinta}>
           <span className="px-2 font-titulos text-5xl font-extrabold leading-none text-lila [-webkit-text-stroke:1.5px_var(--morado)]" aria-hidden="true">
             {marca}
           </span>
@@ -789,7 +874,7 @@ function Pagina({
 
     case "botanico":
       return (
-        <article className="relative flex flex-col items-center gap-1 overflow-hidden rounded-[1.5rem] border border-border bg-white px-6 pb-4 pt-8">
+        <article className="relative flex flex-col items-center gap-1 overflow-hidden rounded-[1.5rem] border border-border bg-white px-6 pb-4 pt-8" style={pinta}>
           <Hoja className="-left-1 top-3 h-9 w-5 rotate-[25deg] opacity-50" color="#a9bfa0" />
           <Hoja className="left-3 -top-1 h-8 w-4 -rotate-[25deg] opacity-40" color="#a9bfa0" />
           <Hoja className="-right-1 bottom-3 h-9 w-5 rotate-[200deg] opacity-50" color="#a9bfa0" />
@@ -805,7 +890,7 @@ function Pagina({
 
     default:
       return (
-        <article className="flex flex-col items-center gap-1 rounded-t-[999px] border border-border bg-white px-6 pb-4 pt-12">
+        <article className="flex flex-col items-center gap-1 rounded-t-[999px] border border-border bg-white px-6 pb-4 pt-12" style={pinta}>
           <span className="font-mano text-2xl font-bold text-morado">{etiqueta}</span>
           {foto}
           {children}
