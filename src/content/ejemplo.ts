@@ -110,3 +110,50 @@ export const modelos: ModeloPlantilla[] = [
     cierre: "Cierra con un mensaje motivador y un primer paso concreto.",
   },
 ];
+
+// Ideas de ebook para inspirarse. Al tocar una, se escribe en "Escribe tu idea"
+// (título en la primera línea y un capítulo por línea).
+export type IdeaEbook = { temaId: string; titulo: string; capitulos: string[] };
+
+export const ideas: IdeaEbook[] = [
+  // Negocios
+  { temaId: "negocios", titulo: "Emprende desde tu casa con poco dinero", capitulos: ["Encuentra tu idea", "Lo que necesitas para empezar", "Tus primeros clientes", "Cómo crecer sin endeudarte"] },
+  { temaId: "negocios", titulo: "Vende por WhatsApp como un profesional", capitulos: ["Arma tu catálogo", "Mensajes que venden", "Atiende rápido y bien", "Cobra y entrega sin problemas"] },
+  { temaId: "negocios", titulo: "Tu primer emprendimiento a los 15", capitulos: ["Por qué empezar joven", "Ideas de negocio para jóvenes", "Cómo organizar tu tiempo", "Historias que inspiran"] },
+  { temaId: "negocios", titulo: "Finanzas fáciles para emprendedores", capitulos: ["Ingresos y gastos", "Cómo ahorrar en tu negocio", "Pon precios que te den ganancia", "Planea tu mes"] },
+  // Cocina
+  { temaId: "cocina", titulo: "Postres saludables para vender", capitulos: ["Ingredientes saludables", "Postres sin horno", "Cómo empacarlos bonito", "Cuánto cobrar por cada postre"] },
+  { temaId: "cocina", titulo: "Almuerzos rápidos para estudiantes", capitulos: ["Compras de la semana", "Recetas en 15 minutos", "Loncheras creativas", "Cocina para toda la semana"] },
+  { temaId: "cocina", titulo: "Recetas de la abuela", capitulos: ["Platos de siempre", "Sopas y caldos", "Dulces tradicionales", "Secretos de la cocina familiar"] },
+  { temaId: "cocina", titulo: "Bebidas y jugos naturales", capitulos: ["Frutas de temporada", "Jugos energéticos", "Batidos para el desayuno", "Bebidas para vender en eventos"] },
+  // Salud y bienestar
+  { temaId: "salud", titulo: "Rutina de ejercicio en casa", capitulos: ["Calentamiento", "Ejercicios sin equipo", "Rutina de 20 minutos", "Cómo no rendirse"] },
+  { temaId: "salud", titulo: "Duerme mejor, vive mejor", capitulos: ["Por qué dormimos mal", "Rutina antes de dormir", "Pantallas y sueño", "Tu plan de 7 días"] },
+  { temaId: "salud", titulo: "Comer sano sin gastar mucho", capitulos: ["Lista de mercado económica", "Desayunos nutritivos", "Meriendas saludables", "Menú semanal"] },
+  { temaId: "salud", titulo: "Calma tu mente", capitulos: ["Qué es el estrés", "Respiración consciente", "Escribir para sentirte mejor", "Pequeñas pausas en el día"] },
+  // Educación
+  { temaId: "educacion", titulo: "Técnicas de estudio que sí funcionan", capitulos: ["Organiza tu espacio", "El método Pomodoro", "Mapas mentales", "Cómo prepararte para un examen"] },
+  { temaId: "educacion", titulo: "Aprende inglés en 30 días", capitulos: ["Palabras esenciales", "Frases para el día a día", "Aprende con música y series", "Practica hablando"] },
+  { temaId: "educacion", titulo: "Matemáticas sin miedo", capitulos: ["Pierde el miedo", "Operaciones básicas con trucos", "Problemas de la vida real", "Juegos para practicar"] },
+  { temaId: "educacion", titulo: "Guía para hablar en público", capitulos: ["Vence los nervios", "Prepara tu charla", "Tu voz y tu cuerpo", "Responde preguntas"] },
+  // Marketing
+  { temaId: "marketing", titulo: "Instagram para tu emprendimiento", capitulos: ["Arma tu perfil", "Fotos con el celular", "Qué publicar cada semana", "Consigue tus primeros seguidores"] },
+  { temaId: "marketing", titulo: "Crea tu marca personal", capitulos: ["Quién eres y qué ofreces", "Tu estilo visual", "Tu historia", "Dónde mostrarte"] },
+  { temaId: "marketing", titulo: "Videos cortos que venden", capitulos: ["Ideas de videos", "Graba con tu celular", "Edita fácil", "Publica en el mejor momento"] },
+  { temaId: "marketing", titulo: "Ventas con historias", capitulos: ["Por qué funcionan las historias", "Cuenta la historia de tu marca", "Testimonios de clientes", "Llamados a la acción"] },
+  // Desarrollo personal
+  { temaId: "personal", titulo: "Hábitos de una persona organizada", capitulos: ["Tu rutina de la mañana", "Planea tu semana", "Di no a las distracciones", "Revisa tus avances"] },
+  { temaId: "personal", titulo: "Confía en ti", capitulos: ["Conócete", "Tus fortalezas", "Aprende de los errores", "Celebra tus logros"] },
+  { temaId: "personal", titulo: "Metas que sí se cumplen", capitulos: ["Sueña en grande", "Metas pequeñas cada semana", "Mide tu progreso", "Qué hacer si te atrasas"] },
+  { temaId: "personal", titulo: "Diario de gratitud", capitulos: ["Por qué agradecer", "Cómo escribir tu diario", "30 preguntas para reflexionar", "Comparte la gratitud"] },
+];
+
+// Palabras que ayudan a adivinar la temática de una idea.
+export const palabrasPorTema: Record<string, string[]> = {
+  negocios: ["negocio", "emprend", "vender", "venta", "cliente", "dinero", "finanz", "tienda", "empresa", "precio"],
+  cocina: ["receta", "cocina", "postre", "comida", "almuerzo", "desayuno", "jugo", "bebida", "torta", "plato"],
+  salud: ["salud", "ejercicio", "dormir", "sueño", "bienestar", "deporte", "rutina de ejercicio", "nutrici", "estrés", "yoga"],
+  educacion: ["estudi", "aprend", "examen", "colegio", "inglés", "idioma", "matemática", "clase", "enseñ", "curso"],
+  marketing: ["marketing", "instagram", "tiktok", "redes", "marca", "seguidores", "publicidad", "contenido", "video", "anuncio"],
+  personal: ["hábito", "metas", "confianza", "autoestima", "motivaci", "organiz", "gratitud", "crecimiento", "mente", "productiv"],
+};
