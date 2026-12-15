@@ -1,124 +1,93 @@
+import Link from "next/link";
 import { producto } from "@/content/producto";
-
-function Libros({ principal, secundario }: { principal: string; secundario: string }) {
-  return (
-    <svg viewBox="0 0 240 200" className="w-full max-w-sm" aria-hidden="true">
-      <ellipse cx="120" cy="182" rx="100" ry="10" fill={principal} opacity="0.12" />
-      <rect x="30" y="130" width="180" height="40" rx="6" fill={principal} />
-      <rect x="38" y="138" width="164" height="6" rx="3" fill="#fff" opacity="0.5" />
-      <rect x="50" y="92" width="150" height="38" rx="6" fill={secundario} />
-      <rect x="58" y="100" width="134" height="5" rx="2.5" fill="#fff" opacity="0.6" />
-      <rect x="70" y="56" width="110" height="36" rx="6" fill="#fff" stroke={principal} strokeWidth="4" />
-      <rect x="82" y="68" width="60" height="5" rx="2.5" fill={principal} opacity="0.5" />
-      <path d="M190 20 l6 14 l14 6 l-14 6 l-6 14 l-6 -14 l-14 -6 l14 -6 z" fill={secundario} />
-      <path d="M44 40 l4 9 l9 4 l-9 4 l-4 9 l-4 -9 l-9 -4 l9 -4 z" fill={principal} opacity="0.7" />
-    </svg>
-  );
-}
+import Encabezado from "./Encabezado";
+import PieDePagina from "./PieDePagina";
+import Repisa from "./Repisa";
 
 export default function Home() {
-  const { principal, secundario } = producto.colores;
-
   return (
-    <div className="relative flex min-h-screen flex-col overflow-hidden">
-      <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6">
-        <span className="text-xl font-extrabold tracking-tight" style={{ color: principal }}>
-          {producto.nombre}
-        </span>
-        <a
-          href="#como-funciona"
-          className="rounded-full border border-border px-5 py-2 text-sm font-semibold text-muted transition hover:text-foreground"
-        >
-          Cómo funciona
-        </a>
-      </header>
+    <div className="flex min-h-screen flex-col">
+      <Encabezado />
 
-      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-6">
-        {/* Portada */}
-        <section className="grid items-center gap-10 py-14 md:grid-cols-2 md:py-24">
-          <div className="flex flex-col items-start gap-7">
-            <span
-              className="rounded-full px-4 py-1 text-sm font-semibold"
-              style={{ background: secundario, color: "#1e1033" }}
-            >
-              Ayúdate con Claude ✨
-            </span>
-            <h1 className="text-4xl font-extrabold leading-tight tracking-tight md:text-5xl">
+      <main className="flex flex-1 flex-col">
+        {/* Portada: el titular y la repisa de ideas */}
+        <section className="mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-12 px-5 pb-16 pt-8 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:px-8 md:pb-24 md:pt-14">
+          <div className="flex flex-col items-start gap-6">
+            <h1 className="text-[2.5rem] font-extrabold leading-[1.04] md:text-[3.6rem]">
               {producto.titulo}
             </h1>
-            <p className="text-lg text-muted md:text-xl">{producto.subtitulo}</p>
-            <a
-              href="/crear"
-              className="rounded-full px-8 py-4 text-lg font-bold text-white shadow-lg transition hover:scale-[1.03]"
-              style={{ background: principal }}
-            >
-              {producto.botonPrincipal}
-            </a>
-          </div>
-          <div className="flex justify-center">
-            <Libros principal={principal} secundario={secundario} />
-          </div>
-        </section>
-
-        {/* Cómo funciona */}
-        <section id="como-funciona" className="py-16">
-          <h2 className="mb-10 text-3xl font-bold md:text-4xl">Cómo funciona</h2>
-          <div className="grid gap-6 md:grid-cols-3">
-            {producto.pasos.map((paso, i) => (
-              <div key={paso.titulo} className="rounded-2xl border border-border bg-card p-7 shadow-sm">
-                <span
-                  className="mb-5 flex h-11 w-11 items-center justify-center rounded-full text-lg font-bold text-white"
-                  style={{ background: principal }}
-                >
-                  {i + 1}
-                </span>
-                <h3 className="mb-2 text-xl font-semibold">{paso.titulo}</h3>
-                <p className="text-muted">{paso.texto}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Beneficios */}
-        <section className="py-16">
-          <h2 className="mb-10 text-3xl font-bold md:text-4xl">Por qué usarlo</h2>
-          <div className="grid gap-6 md:grid-cols-3">
-            {producto.beneficios.map((b) => (
-              <div
-                key={b.titulo}
-                className="rounded-2xl border-t-4 bg-card p-7 shadow-sm"
-                style={{ borderTopColor: secundario }}
+            <p className="max-w-[34rem] text-lg leading-relaxed text-muted md:text-xl">
+              {producto.subtitulo}
+            </p>
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <Link
+                href="/crear"
+                className="rounded-full bg-morado px-8 py-4 text-lg font-bold text-white shadow-[0_6px_0_#4C1D95] transition hover:translate-y-0.5 hover:shadow-[0_4px_0_#4C1D95]"
               >
-                <h3 className="mb-2 text-xl font-semibold">{b.titulo}</h3>
-                <p className="text-muted">{b.texto}</p>
+                {producto.botonPrincipal}
+              </Link>
+              <a href="#como-funciona" className="font-semibold text-foreground underline decoration-amarillo decoration-4 underline-offset-4">
+                Ver cómo funciona
+              </a>
+            </div>
+          </div>
+          <Repisa />
+        </section>
+
+        {/* Cómo funciona, como el índice de un libro */}
+        <section id="como-funciona" className="bg-card py-16 md:py-24">
+          <div className="mx-auto w-full max-w-3xl px-5 md:px-8">
+            <h2 className="mb-10 text-3xl font-extrabold md:text-5xl">Cómo funciona</h2>
+            <ol className="flex flex-col gap-8">
+              {producto.pasos.map((paso, i) => (
+                <li key={paso.titulo}>
+                  <div className="flex items-baseline gap-3 font-titulos text-xl font-bold md:text-2xl">
+                    <span>{paso.titulo}</span>
+                    <span className="puntos" aria-hidden="true" />
+                    <span className="text-morado">{i + 1}</span>
+                  </div>
+                  <p className="mt-2 max-w-xl text-muted">{paso.texto}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* Por qué usarlo */}
+        <section className="mx-auto w-full max-w-6xl px-5 py-16 md:px-8 md:py-24">
+          <h2 className="mb-12 text-3xl font-extrabold md:text-5xl">Por qué usarlo</h2>
+          <div className="grid gap-10 md:grid-cols-3 md:gap-12">
+            {producto.beneficios.map((b) => (
+              <div key={b.titulo}>
+                <h3 className="mb-3 text-2xl font-bold leading-snug">
+                  <span className="marcador">{b.titulo}</span>
+                </h3>
+                <p className="text-lg leading-relaxed text-muted">{b.texto}</p>
               </div>
             ))}
           </div>
         </section>
 
         {/* Llamado final */}
-        <section
-          className="my-16 flex flex-col items-center gap-6 rounded-3xl px-6 py-14 text-center text-white"
-          style={{ background: principal }}
-        >
-          <h2 className="text-3xl font-bold md:text-4xl">Tu ebook ideal está por llegar</h2>
-          <p className="max-w-xl text-lg opacity-90">
-            Escribe tu idea y deja que ebook.pick te ayude a convertirla en tu próximo ebook.
-          </p>
-          <a
-            href="/crear"
-            className="rounded-full px-8 py-4 text-lg font-bold shadow-lg transition hover:scale-[1.03]"
-            style={{ background: secundario, color: "#1e1033" }}
-          >
-            {producto.botonPrincipal}
-          </a>
+        <section className="mx-auto w-full max-w-6xl px-5 pb-20 md:px-8">
+          <div className="flex flex-col items-start gap-6 rounded-[2rem] bg-morado px-7 py-12 text-white md:flex-row md:items-center md:justify-between md:px-14 md:py-16">
+            <div>
+              <h2 className="text-3xl font-extrabold md:text-4xl">Tu ebook ideal está por llegar</h2>
+              <p className="mt-3 max-w-lg text-lg text-white/85">
+                Escribe tu idea y ebook.pick te ayuda a convertirla en tu próximo ebook.
+              </p>
+            </div>
+            <Link
+              href="/crear"
+              className="shrink-0 rounded-full bg-amarillo px-8 py-4 text-lg font-bold text-foreground shadow-[0_6px_0_#CA8A04] transition hover:translate-y-0.5 hover:shadow-[0_4px_0_#CA8A04]"
+            >
+              {producto.botonPrincipal}
+            </Link>
+          </div>
         </section>
       </main>
 
-      <footer className="mx-auto flex w-full max-w-6xl items-center justify-between border-t border-border px-6 py-8 text-sm text-muted">
-        <span>© 2026 {producto.nombre}</span>
-        <span>Hecho en NEXT</span>
-      </footer>
+      <PieDePagina />
     </div>
   );
 }

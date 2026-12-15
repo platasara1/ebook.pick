@@ -1,12 +1,15 @@
 @import "tailwindcss";
 
-/* Base neutra a propósito: en la Capa 1 cada producto aplica su propia marca. */
+/* Marca de ebook.pick: tinta morada, morado, amarillo y lila sobre papel blanco. */
 :root {
-  --background: #fffdf5;
-  --foreground: #1e1033;
+  --background: #ffffff;
+  --foreground: #1e1033; /* tinta */
   --muted: #5b4b73;
-  --card: #ffffff;
-  --border: #ede4fb;
+  --card: #f6f1fe; /* lila muy suave */
+  --border: #e4d9f7;
+  --morado: #6d28d9;
+  --amarillo: #facc15;
+  --lila: #ede4fb;
 }
 
 @theme inline {
@@ -15,11 +18,76 @@
   --color-muted: var(--muted);
   --color-card: var(--card);
   --color-border: var(--border);
-  --font-sans: var(--font-poppins);
+  --color-morado: var(--morado);
+  --color-amarillo: var(--amarillo);
+  --color-lila: var(--lila);
+  --font-sans: var(--font-texto);
+  --font-titulos: var(--font-titulos);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-poppins), system-ui, sans-serif;
+  font-family: var(--font-texto), system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-titulos), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--amarillo);
+  outline-offset: 2px;
+}
+
+/* Marcador amarillo, como cuando subrayas un libro. */
+.marcador {
+  background: linear-gradient(transparent 58%, var(--amarillo) 58%, var(--amarillo) 92%, transparent 92%);
+  padding: 0 0.15em;
+}
+
+/* Línea punteada del índice. */
+.puntos {
+  flex: 1;
+  border-bottom: 2px dotted var(--border);
+  transform: translateY(-0.35em);
+  min-width: 1.5rem;
+}
+
+/* Hoja de cuaderno para escribir la idea. */
+.cuaderno {
+  background-color: #fff;
+  background-image: repeating-linear-gradient(#fff 0, #fff 31px, var(--border) 31px, var(--border) 32px);
+  background-attachment: local;
+  line-height: 32px;
+  border-left: 4px solid var(--amarillo);
+}
+
+/* Los libros de la repisa suben al cargar la página (un solo momento de movimiento). */
+@keyframes subir {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.lomo {
+  animation: subir 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lomo {
+    animation: none;
+  }
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -9,7 +9,6 @@ import {
   type IdeaEbook,
   type ModeloPlantilla,
 } from "@/content/ejemplo";
-import { producto } from "@/content/producto";
 
 type Ebook = {
   modelo: ModeloPlantilla;
@@ -78,13 +77,14 @@ function adivinarTema(idea: string) {
 }
 
 const campo =
-  "w-full rounded-lg bg-transparent px-2 py-1 outline-none transition hover:bg-black/5 focus:bg-white focus:ring-2";
+  "w-full rounded-lg bg-transparent px-2 py-1 outline-none transition hover:bg-black/5 focus:bg-white focus:ring-2 focus:ring-morado";
 
-export default function Creador() {
-  const { principal, secundario } = producto.colores;
-  const [idea, setIdea] = useState("");
-  const [temaId, setTemaId] = useState(modelos[0].id);
-  const [temaElegido, setTemaElegido] = useState(false);
+export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null }) {
+  const [idea, setIdea] = useState(
+    ideaInicial ? `${ideaInicial.titulo}\n${ideaInicial.capitulos.join("\n")}` : "",
+  );
+  const [temaId, setTemaId] = useState(ideaInicial?.temaId ?? modelos[0].id);
+  const [temaElegido, setTemaElegido] = useState(Boolean(ideaInicial));
   const [ebook, setEbook] = useState<Ebook | null>(null);
 
   function generar() {
@@ -142,172 +142,182 @@ export default function Creador() {
     );
   }
 
+  const temaActual = modelos.find((m) => m.id === temaId) ?? modelos[0];
+
   return (
-    <div className="flex flex-col gap-12">
-      {/* Escribe tu idea */}
-      <section className="rounded-3xl border border-border bg-card p-6 shadow-sm md:p-8">
-        <label htmlFor="idea" className="mb-3 block text-lg font-semibold">
-          Escribe tu idea…
-        </label>
+    <div className="flex flex-col gap-16">
+      {/* Escribe tu idea, en una hoja de cuaderno */}
+      <section className="flex flex-col gap-6">
+        <div>
+          <label htmlFor="idea" className="font-titulos text-2xl font-bold">
+            Escribe tu idea
+          </label>
+          <p id="tip-idea" className="mt-1 text-muted">
+            Pon el título en la primera línea y un tema por línea (o separados por comas). Cada tema
+            será un capítulo.
+          </p>
+        </div>
         <textarea
           id="idea"
+          aria-describedby="tip-idea"
           value={idea}
           onChange={(e) => setIdea(e.target.value)}
           rows={7}
-          placeholder={"Por ejemplo:\nPostres saludables para vender\nIngredientes saludables\nPostres sin horno\nCómo empacarlos bonito"}
-          className="w-full resize-y rounded-2xl border border-border bg-background p-5 text-base leading-relaxed outline-none focus:ring-2"
-          style={{ ["--tw-ring-color" as string]: principal }}
+          placeholder={"Postres saludables para vender\nIngredientes saludables\nPostres sin horno\nCómo empacarlos bonito"}
+          className="cuaderno w-full resize-y rounded-r-xl border border-l-0 border-border px-5 py-1 text-lg shadow-[0_2px_0_var(--border)] outline-none placeholder:text-[#a99cc0] focus:border-morado"
         />
 
-        <p className="mt-2 text-sm text-muted">
-          💡 Tip: escribe el título en la primera línea y un tema por línea (o separados por comas). Yo
-          los convierto en capítulos.
-        </p>
-
-        <p className="mb-3 mt-6 text-lg font-semibold">Elige la temática</p>
-        <div className="flex flex-wrap gap-2">
-          {modelos.map((m) => {
-            const activo = m.id === temaId;
-            return (
-              <button
-                key={m.id}
-                type="button"
-                onClick={() => {
-                  setTemaId(m.id);
-                  setTemaElegido(true);
-                }}
-                className="rounded-full border px-4 py-2 text-sm font-semibold transition"
-                style={
-                  activo
-                    ? { background: principal, borderColor: principal, color: "#fff" }
-                    : { borderColor: "var(--border)", color: "var(--muted)" }
-                }
-              >
-                {m.emoji} {m.tema}
-              </button>
-            );
-          })}
-        </div>
+        <fieldset>
+          <legend className="mb-3 font-titulos text-lg font-bold">Temática</legend>
+          <div className="flex flex-wrap gap-2">
+            {modelos.map((m) => {
+              const activo = m.id === temaId;
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  aria-pressed={activo}
+                  onClick={() => {
+                    setTemaId(m.id);
+                    setTemaElegido(true);
+                  }}
+                  className={`rounded-full border-2 px-4 py-2 text-sm font-semibold transition ${
+                    activo
+                      ? "border-foreground bg-foreground text-white"
+                      : "border-border text-muted hover:border-morado hover:text-foreground"
+                  }`}
+                >
+                  {m.emoji} {m.tema}
+                </button>
+              );
+            })}
+          </div>
+        </fieldset>
 
         <button
           type="button"
           onClick={generar}
-          className="mt-8 w-full rounded-full px-8 py-4 text-lg font-bold shadow-lg transition hover:scale-[1.02] md:w-auto"
-          style={{ background: secundario, color: "#1e1033" }}
+          className="self-start rounded-full bg-morado px-8 py-4 text-lg font-bold text-white shadow-[0_6px_0_#4C1D95] transition hover:translate-y-0.5 hover:shadow-[0_4px_0_#4C1D95]"
         >
           Generar mi plantilla
         </button>
       </section>
 
-      {/* Ideas para inspirarse */}
-      <section className="flex flex-col gap-4">
-        <div>
-          <h2 className="text-2xl font-bold md:text-3xl">¿Sin ideas? Toca una para empezar</h2>
-          <p className="text-muted">
-            Ideas de {modelos.find((m) => m.id === temaId)?.tema.toLowerCase()}. Cambia la temática
-            para ver más.
-          </p>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2">
+      {/* Ideas para inspirarse, como una lista de lecturas */}
+      <section className="rounded-[2rem] bg-card px-5 py-8 md:px-10 md:py-10">
+        <h2 className="text-2xl font-extrabold md:text-3xl">¿Sin ideas? Elige una</h2>
+        <p className="mt-1 text-muted">
+          Ideas de {temaActual.tema.toLowerCase()}. Cambia la temática para ver otras.
+        </p>
+        <ul className="mt-6 divide-y divide-border">
           {ideasDelTema.map((i) => (
-            <button
-              key={i.titulo}
-              type="button"
-              onClick={() => usarIdea(i)}
-              className="flex flex-col gap-2 rounded-2xl border border-border bg-card p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
-            >
-              <span className="text-lg font-semibold">{i.titulo}</span>
-              <span className="text-sm text-muted">{i.capitulos.join(" · ")}</span>
-              <span className="mt-1 text-sm font-semibold" style={{ color: principal }}>
-                Usar esta idea →
-              </span>
-            </button>
+            <li key={i.titulo}>
+              <button
+                type="button"
+                onClick={() => usarIdea(i)}
+                className="group flex w-full flex-col gap-1 py-4 text-left sm:flex-row sm:items-center sm:gap-6"
+              >
+                <span className="flex-1">
+                  <span className="block font-titulos text-lg font-bold group-hover:text-morado">
+                    {i.titulo}
+                  </span>
+                  <span className="block text-sm text-muted">{i.capitulos.join(", ")}</span>
+                </span>
+                <span className="mt-2 shrink-0 self-start rounded-full border-2 border-foreground px-4 py-1.5 text-sm font-semibold group-hover:bg-foreground group-hover:text-white sm:mt-0 sm:self-center">
+                  Usar idea
+                </span>
+              </button>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       {/* La plantilla */}
       {ebook && (
-        <section id="mi-ebook" className="flex flex-col gap-6 scroll-mt-6">
+        <section id="mi-ebook" className="flex scroll-mt-6 flex-col gap-8">
           <div>
-            <h2 className="text-2xl font-bold md:text-3xl">Tu plantilla de ebook</h2>
-            <p className="text-muted">Toca cualquier texto para cambiarlo a tu gusto ✏️</p>
+            <h2 className="text-3xl font-extrabold md:text-4xl">Tu plantilla de ebook</h2>
+            <p className="mt-1 text-muted">Toca cualquier texto para cambiarlo a tu gusto.</p>
           </div>
 
-          {/* Portada */}
-          <div
-            className="mx-auto flex aspect-[3/4] w-full max-w-sm flex-col justify-between rounded-r-2xl rounded-l-md p-7 shadow-2xl"
-            style={{
-              background: ebook.modelo.portada.fondo,
-              color: ebook.modelo.portada.texto,
-              borderLeft: `12px solid ${ebook.modelo.portada.acento}`,
-            }}
-          >
-            <span className="text-4xl">{ebook.modelo.emoji}</span>
-            <div className="flex flex-col gap-3">
-              <textarea
-                aria-label="Título"
-                value={ebook.titulo}
-                onChange={(e) => cambiar("titulo", e.target.value)}
-                rows={4}
-                className={`${campo} resize-none text-2xl font-extrabold md:text-3xl leading-tight focus:text-[#1e1033]`}
-              />
-              <div className="h-1 w-16 rounded-full" style={{ background: ebook.modelo.portada.acento }} />
-              <textarea
-                aria-label="Subtítulo"
-                value={ebook.subtitulo}
-                onChange={(e) => cambiar("subtitulo", e.target.value)}
-                rows={2}
-                className={`${campo} resize-none text-base opacity-90 focus:text-[#1e1033]`}
+          <div className="grid items-start gap-8 md:grid-cols-[minmax(0,20rem)_1fr]">
+            {/* Portada */}
+            <div
+              className="mx-auto flex aspect-[3/4] w-full max-w-xs flex-col justify-between rounded-l-[4px] rounded-r-xl p-6 shadow-[10px_12px_0_var(--lila)] md:sticky md:top-6"
+              style={{
+                background: ebook.modelo.portada.fondo,
+                color: ebook.modelo.portada.texto,
+                borderLeft: `12px solid ${ebook.modelo.portada.acento}`,
+              }}
+            >
+              <span className="text-4xl" aria-hidden="true">
+                {ebook.modelo.emoji}
+              </span>
+              <div className="flex flex-col gap-3">
+                <textarea
+                  aria-label="Título"
+                  value={ebook.titulo}
+                  onChange={(e) => cambiar("titulo", e.target.value)}
+                  rows={4}
+                  className={`${campo} resize-none font-titulos text-2xl font-extrabold leading-tight focus:text-[#1e1033]`}
+                />
+                <div className="h-1 w-14 rounded-full" style={{ background: ebook.modelo.portada.acento }} />
+                <textarea
+                  aria-label="Subtítulo"
+                  value={ebook.subtitulo}
+                  onChange={(e) => cambiar("subtitulo", e.target.value)}
+                  rows={2}
+                  className={`${campo} resize-none text-base opacity-90 focus:text-[#1e1033]`}
+                />
+              </div>
+              <input
+                aria-label="Autor"
+                value={ebook.autor}
+                onChange={(e) => cambiar("autor", e.target.value)}
+                className={`${campo} text-sm font-semibold focus:text-[#1e1033]`}
               />
             </div>
-            <input
-              aria-label="Autor"
-              value={ebook.autor}
-              onChange={(e) => cambiar("autor", e.target.value)}
-              className={`${campo} text-sm font-semibold uppercase tracking-wider focus:text-[#1e1033]`}
-            />
-          </div>
 
-          {/* Páginas */}
-          <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
-            <Pagina etiqueta="Introducción" color={principal}>
-              <textarea
-                aria-label="Introducción"
-                value={ebook.introduccion}
-                onChange={(e) => cambiar("introduccion", e.target.value)}
-                rows={5}
-                className={`${campo} resize-y text-muted`}
-              />
-            </Pagina>
-
-            {ebook.capitulos.map((c, i) => (
-              <Pagina key={i} etiqueta={`Capítulo ${i + 1}`} color={principal}>
-                <input
-                  aria-label={`Título del capítulo ${i + 1}`}
-                  value={c.titulo}
-                  onChange={(e) => cambiarCapitulo(i, "titulo", e.target.value)}
-                  className={`${campo} text-xl font-semibold`}
-                />
+            {/* Páginas */}
+            <div className="flex flex-col gap-5">
+              <Pagina etiqueta="Introducción" numero={1}>
                 <textarea
-                  aria-label={`Texto del capítulo ${i + 1}`}
-                  value={c.texto}
-                  onChange={(e) => cambiarCapitulo(i, "texto", e.target.value)}
+                  aria-label="Introducción"
+                  value={ebook.introduccion}
+                  onChange={(e) => cambiar("introduccion", e.target.value)}
                   rows={3}
                   className={`${campo} resize-y text-muted`}
                 />
               </Pagina>
-            ))}
 
-            <Pagina etiqueta="Cierre" color={principal}>
-              <textarea
-                aria-label="Cierre"
-                value={ebook.cierre}
-                onChange={(e) => cambiar("cierre", e.target.value)}
-                rows={3}
-                className={`${campo} resize-y text-muted`}
-              />
-            </Pagina>
+              {ebook.capitulos.map((c, i) => (
+                <Pagina key={i} etiqueta={`Capítulo ${i + 1}`} numero={i + 2}>
+                  <input
+                    aria-label={`Título del capítulo ${i + 1}`}
+                    value={c.titulo}
+                    onChange={(e) => cambiarCapitulo(i, "titulo", e.target.value)}
+                    className={`${campo} font-titulos text-xl font-bold`}
+                  />
+                  <textarea
+                    aria-label={`Texto del capítulo ${i + 1}`}
+                    value={c.texto}
+                    onChange={(e) => cambiarCapitulo(i, "texto", e.target.value)}
+                    rows={3}
+                    className={`${campo} resize-y text-muted`}
+                  />
+                </Pagina>
+              ))}
+
+              <Pagina etiqueta="Cierre" numero={ebook.capitulos.length + 2}>
+                <textarea
+                  aria-label="Cierre"
+                  value={ebook.cierre}
+                  onChange={(e) => cambiar("cierre", e.target.value)}
+                  rows={3}
+                  className={`${campo} resize-y text-muted`}
+                />
+              </Pagina>
+            </div>
           </div>
         </section>
       )}
@@ -315,21 +325,21 @@ export default function Creador() {
   );
 }
 
+// Una página del ebook: papel blanco con su número abajo, como un libro de verdad.
 function Pagina({
   etiqueta,
-  color,
+  numero,
   children,
 }: {
   etiqueta: string;
-  color: string;
+  numero: number;
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-2 rounded-2xl border border-border bg-card p-6 shadow-sm">
-      <span className="text-xs font-bold uppercase tracking-widest" style={{ color }}>
-        {etiqueta}
-      </span>
+    <article className="flex flex-col gap-1 rounded-sm border border-border bg-white px-5 pb-3 pt-5 shadow-[4px_4px_0_var(--lila)]">
+      <span className="px-2 text-sm font-semibold text-morado">{etiqueta}</span>
       {children}
-    </div>
+      <span className="self-end px-2 pt-1 text-xs text-muted">{numero}</span>
+    </article>
   );
 }
