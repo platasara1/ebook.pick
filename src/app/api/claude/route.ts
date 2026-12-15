@@ -153,3 +153,12 @@ export async function POST(request: Request) {
     return respuestaError("No se pudo conectar con Claude. Revisa tu internet e inténtalo otra vez.", 500);
   }
 }
+
+// Revisión rápida: ¿Vercel le da permiso a la página para usar Claude? (no gasta nada)
+export async function GET(request: Request) {
+  const conexion = await conectar(request);
+  return Response.json({
+    conectado: Boolean(conexion),
+    via: conexion ? (conexion.directo ? "anthropic" : "vercel-ai-gateway") : null,
+  });
+}
