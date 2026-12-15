@@ -24,6 +24,8 @@
   --color-lila: var(--lila);
   --font-sans: var(--font-texto);
   --font-titulos: var(--font-titulos);
+  --font-elegante: var(--font-elegante);
+  --font-mano: var(--font-mano);
 }
 
 body {

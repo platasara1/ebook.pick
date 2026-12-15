@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Figtree } from "next/font/google";
+import { Bricolage_Grotesque, Caveat, Figtree, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { producto } from "@/content/producto";
 
@@ -16,6 +16,20 @@ const texto = Figtree({
   weight: ["400", "500", "600", "700"],
 });
 
+// Para las plantillas estilo Canva: letra elegante con serifa y letra escrita a mano.
+const elegante = Playfair_Display({
+  variable: "--font-elegante",
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  style: ["normal", "italic"],
+});
+
+const mano = Caveat({
+  variable: "--font-mano",
+  subsets: ["latin"],
+  weight: ["500", "700"],
+});
+
 export const metadata: Metadata = {
   title: producto.nombre,
   description: producto.titulo,
@@ -23,7 +37,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${titulos.variable} ${texto.variable} h-full antialiased`}>
+    <html lang="es" className={`${titulos.variable} ${texto.variable} ${elegante.variable} ${mano.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
