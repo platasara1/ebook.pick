@@ -53,12 +53,16 @@ function organizarIdea(idea: string): { titulo?: string; capitulos: string[] } {
   return { titulo, capitulos: [] };
 }
 
+// Las palabras del título (primera línea) valen el doble, porque dicen de qué es el ebook.
 function adivinarTema(idea: string) {
   const texto = idea.toLowerCase();
+  const titulo = texto.split("\n")[0];
   let mejor: string | null = null;
   let puntos = 0;
   for (const [tema, palabras] of Object.entries(palabrasPorTema)) {
-    const p = palabras.filter((w) => texto.includes(w)).length;
+    const p =
+      palabras.filter((w) => texto.includes(w)).length +
+      palabras.filter((w) => titulo.includes(w)).length;
     if (p > puntos) {
       puntos = p;
       mejor = tema;
@@ -135,6 +139,17 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
     setIdea(texto);
     if (espera.current) clearTimeout(espera.current);
     espera.current = setTimeout(() => construir(texto, temaId, temaElegido), 400);
+  }
+
+  // Botón "Generar ebook con tu idea": arma la plantilla ya mismo y lleva a verla.
+  function generarAhora() {
+    if (idea.trim().length < 3) {
+      document.getElementById("idea")?.focus();
+      return;
+    }
+    if (espera.current) clearTimeout(espera.current);
+    construir(idea, temaId, temaElegido);
+    setTimeout(() => document.getElementById("mi-ebook")?.scrollIntoView({ behavior: "smooth" }), 50);
   }
 
   function elegirTema(id: string) {
@@ -252,18 +267,18 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
           </div>
         </fieldset>
 
-        <p role="status" className="flex items-center gap-2 font-mano text-2xl text-morado">
-          {ebook ? (
-            <>
-              ✦ Tu plantilla se armó sola.
-              <a href="#mi-ebook" className="underline decoration-amarillo decoration-2 underline-offset-4">
-                Verla
-              </a>
-            </>
-          ) : (
-            "✦ Empieza a escribir y tu plantilla se arma sola."
-          )}
-        </p>
+        <div className="flex flex-col items-start gap-3">
+          <button type="button" onClick={generarAhora} className="boton-principal text-lg">
+            Genera ebook ✦
+          </button>
+          <p role="status" className="font-mano text-xl text-morado">
+            {ebook
+              ? "Tu plantilla también se arma sola mientras escribes."
+              : idea.trim().length > 0 && idea.trim().length < 3
+                ? "Escribe un poquito más de tu idea."
+                : "Escribe tu idea arriba y tócalo, o mira cómo se arma sola."}
+          </p>
+        </div>
       </section>
 
       {/* La plantilla */}
