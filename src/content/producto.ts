@@ -15,7 +15,7 @@ export const producto = {
     },
     {
       titulo: "Elige tu diseño",
-      texto: "Recibe tu ebook organizado por capítulos y escoge entre 7 diseños de plantilla.",
+      texto: "Recibe tu ebook organizado por capítulos y escoge entre 12 diseños de plantilla.",
     },
     {
       titulo: "Guárdalo en Mis ebooks",
