@@ -306,6 +306,63 @@ export const ideas: IdeaEbook[] = [
   { temaId: "fotografia", titulo: "Retratos bonitos con luz natural", capitulos: ["Busca la mejor luz", "Poses naturales", "Fondos que ayudan", "Edita retratos"] },
   { temaId: "fotografia", titulo: "Fotografía de comida", capitulos: ["Arma el plato", "Luz de ventana", "Accesorios y colores", "Fotos para redes"] },
   { temaId: "fotografia", titulo: "Cuenta historias con fotos", capitulos: ["Elige tu tema", "Fotos en secuencia", "Detalles que hablan", "Arma tu galería"] },
+  // Más ideas (se agregan al final para no cambiar los links de las ideas de antes)
+  // Negocios
+  { temaId: "negocios", titulo: "Cómo vender en ferias y bazares", capitulos: ["Elige la feria correcta", "Arma un puesto que llame la atención", "Atiende y cierra ventas", "Lleva la cuenta del día"] },
+  { temaId: "negocios", titulo: "Ideas de negocio con 50 mil pesos", capitulos: ["Negocios de comida", "Servicios que puedes ofrecer", "Reventa inteligente", "Cómo multiplicar tu inversión"] },
+  { temaId: "negocios", titulo: "Atención al cliente que enamora", capitulos: ["Escucha a tu cliente", "Responde rápido", "Soluciona quejas", "Convierte clientes en fans"] },
+  // Cocina
+  { temaId: "cocina", titulo: "Snacks para ver películas", capitulos: ["Crispetas de sabores", "Nachos caseros", "Dulces rápidos", "Bebidas para la noche de cine"] },
+  { temaId: "cocina", titulo: "Cocina vegetariana fácil", capitulos: ["Proteínas sin carne", "Platos con granos", "Ensaladas que llenan", "Postres sin huevo"] },
+  { temaId: "cocina", titulo: "Galletas decoradas para vender", capitulos: ["Masa perfecta", "Glaseado de colores", "Decoraciones por temporada", "Empaque y precio"] },
+  // Salud y bienestar
+  { temaId: "salud", titulo: "Yoga para principiantes", capitulos: ["Respira y relájate", "Posturas básicas", "Rutina de 15 minutos", "Yoga antes de dormir"] },
+  { temaId: "salud", titulo: "Toma más agua y siéntete mejor", capitulos: ["Por qué el agua importa", "Cuánta agua necesitas", "Trucos para recordarlo", "Aguas saborizadas naturales"] },
+  { temaId: "salud", titulo: "Desconéctate del celular", capitulos: ["Cuánto tiempo pasas en pantallas", "Apps para controlarlo", "Actividades sin celular", "Tu reto de 7 días"] },
+  // Educación
+  { temaId: "educacion", titulo: "Cómo hacer exposiciones increíbles", capitulos: ["Investiga tu tema", "Diapositivas bonitas", "Practica tu presentación", "Responde preguntas con calma"] },
+  { temaId: "educacion", titulo: "Lee más y mejor", capitulos: ["Encuentra libros que te gusten", "Crea el hábito", "Toma notas", "Comparte lo que lees"] },
+  { temaId: "educacion", titulo: "Organiza tu semana de colegio", capitulos: ["Tu agenda", "Tareas por prioridad", "Tiempo para descansar", "Prepárate para los exámenes"] },
+  // Marketing
+  { temaId: "marketing", titulo: "Logo y colores para tu marca", capitulos: ["Qué transmite tu marca", "Elige tus colores", "Crea tu logo fácil", "Úsalo en todo"] },
+  { temaId: "marketing", titulo: "Tu primera campaña en redes", capitulos: ["Define tu objetivo", "Crea el contenido", "Publica y comparte", "Mide los resultados"] },
+  { temaId: "marketing", titulo: "Escribe textos que venden", capitulos: ["Conoce a tu cliente", "Títulos que atrapan", "Beneficios, no características", "Cierra con una invitación"] },
+  // Desarrollo personal
+  { temaId: "personal", titulo: "Cómo manejar los nervios", capitulos: ["Por qué nos ponemos nerviosos", "Respira y cuenta", "Prepárate antes", "Habla contigo con cariño"] },
+  { temaId: "personal", titulo: "Tu mejor versión en 30 días", capitulos: ["Elige qué mejorar", "Un pequeño reto diario", "Anota tus avances", "Celebra tu cambio"] },
+  { temaId: "personal", titulo: "Aprende a decir que no", capitulos: ["Por qué cuesta decir no", "Conoce tus límites", "Frases para decir no", "Sin culpa"] },
+  // Viajes
+  { temaId: "viajes", titulo: "Paseos de un día cerca de tu ciudad", capitulos: ["Planea el paseo", "Qué llevar", "Lugares para visitar", "Cuánto cuesta"] },
+  { temaId: "viajes", titulo: "Viaja en familia sin estrés", capitulos: ["Planea con todos", "Juegos para el camino", "Comidas prácticas", "Momentos para recordar"] },
+  { temaId: "viajes", titulo: "Aprende de cada cultura", capitulos: ["Investiga antes de ir", "Prueba la comida local", "Habla con la gente", "Respeta las costumbres"] },
+  // Moda y belleza
+  { temaId: "moda", titulo: "Peinados fáciles para el colegio", capitulos: ["Peinados en 5 minutos", "Trenzas sencillas", "Accesorios para el pelo", "Cuida tu cabello"] },
+  { temaId: "moda", titulo: "Uñas bonitas en casa", capitulos: ["Prepara tus uñas", "Diseños fáciles", "Que duren más", "Cuidado de manos"] },
+  { temaId: "moda", titulo: "Moda sostenible para jóvenes", capitulos: ["Qué es la moda sostenible", "Compra menos, elige mejor", "Intercambia ropa", "Repara y transforma"] },
+  // Mascotas
+  { temaId: "mascotas", titulo: "Comida casera para tu perro", capitulos: ["Lo que sí puede comer", "Lo que nunca debe comer", "Recetas sencillas", "Porciones según su tamaño"] },
+  { temaId: "mascotas", titulo: "Viajar con tu mascota", capitulos: ["Prepara su maleta", "En el carro o el bus", "Hoteles que aceptan mascotas", "Cómo mantenerla tranquila"] },
+  { temaId: "mascotas", titulo: "Cuida a tu mascota mayor", capitulos: ["Señales de la edad", "Comida especial", "Ejercicio suave", "Mucho amor"] },
+  // Finanzas personales
+  { temaId: "finanzas", titulo: "Compra inteligente en el supermercado", capitulos: ["Haz una lista", "Compara precios", "Aprovecha las ofertas", "Evita compras por antojo"] },
+  { temaId: "finanzas", titulo: "Ahorra para algo que quieres", capitulos: ["Elige tu meta", "Calcula cuánto necesitas", "Ahorra cada semana", "Celebra cuando llegues"] },
+  { temaId: "finanzas", titulo: "Habla de dinero en familia", capitulos: ["Por qué es importante", "Cómo empezar la conversación", "Metas familiares", "Ahorro en equipo"] },
+  // Arte y manualidades
+  { temaId: "arte", titulo: "Decora tu cuarto con poco dinero", capitulos: ["Elige tu estilo", "Cuadros hechos por ti", "Luces y plantas", "Organiza con estilo"] },
+  { temaId: "arte", titulo: "Pinta con acuarela paso a paso", capitulos: ["Materiales básicos", "Mezcla colores", "Técnicas sencillas", "Tu primer paisaje"] },
+  { temaId: "arte", titulo: "Velas y jabones artesanales", capitulos: ["Materiales y seguridad", "Tu primera vela", "Jabones con aromas", "Empaque para regalar o vender"] },
+  // Tecnología
+  { temaId: "tecnologia", titulo: "Edita videos desde tu celular", capitulos: ["Apps recomendadas", "Corta y une clips", "Música y textos", "Exporta en buena calidad"] },
+  { temaId: "tecnologia", titulo: "Diseña con Canva como un pro", capitulos: ["Conoce Canva", "Elige plantillas", "Combina letras y colores", "Diseños para redes"] },
+  { temaId: "tecnologia", titulo: "Aprende a programar jugando", capitulos: ["Qué es programar", "Juegos que enseñan", "Tu primer programa", "Retos para seguir aprendiendo"] },
+  // Música
+  { temaId: "musica", titulo: "Aprende piano desde cero", capitulos: ["Conoce el teclado", "Notas y escalas", "Tus primeros acordes", "Una canción completa"] },
+  { temaId: "musica", titulo: "Arma tu banda con amigos", capitulos: ["Encuentra a los integrantes", "Elige su estilo", "Ensaya en equipo", "Su primera presentación"] },
+  { temaId: "musica", titulo: "Música para estudiar y concentrarte", capitulos: ["Por qué la música ayuda", "Tipos de música para estudiar", "Arma tu playlist", "Cuándo es mejor el silencio"] },
+  // Fotografía
+  { temaId: "fotografia", titulo: "Fotos para tu Instagram con estilo", capitulos: ["Define tu estilo", "Colores que combinan", "Fotos de detalles", "Arma tu feed"] },
+  { temaId: "fotografia", titulo: "Fotografía de naturaleza", capitulos: ["Busca buenos lugares", "Fotografía plantas y flores", "Animales sin asustarlos", "Paisajes con el celular"] },
+  { temaId: "fotografia", titulo: "Fotos nocturnas con el celular", capitulos: ["Modo noche", "Luces de la ciudad", "Evita fotos movidas", "Edita fotos oscuras"] },
 ];
 
 // Palabras que ayudan a adivinar la temática de una idea.
