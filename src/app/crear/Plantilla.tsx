@@ -396,7 +396,7 @@ export function Paginas({
       <button
         type="button"
         onClick={agregarCapitulo}
-        className="rounded-2xl border-2 border-dashed border-morado/50 px-5 py-4 font-semibold text-morado transition hover:border-morado hover:bg-white"
+        className="rounded-2xl border-2 border-dashed border-morado/60 bg-lila px-5 py-5 text-lg font-semibold text-morado transition hover:border-morado"
       >
         ＋ Agregar capítulo
       </button>
@@ -430,7 +430,7 @@ function Controles({
   centrado: boolean;
 }) {
   const boton =
-    "rounded-full border border-border bg-white/80 px-3 py-1 text-xs font-semibold text-muted transition hover:border-morado hover:text-foreground";
+    "rounded-full border-[1.5px] border-morado/40 bg-white px-3.5 py-1.5 text-sm font-semibold text-morado transition hover:border-morado";
   return (
     <div className={`flex flex-wrap items-center gap-2 px-2 pt-2 ${centrado ? "justify-center" : ""}`}>
       <label className={`${boton} cursor-pointer focus-within:outline focus-within:outline-3 focus-within:outline-amarillo`}>

@@ -398,7 +398,8 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
             <p className="mt-1 text-muted">
               {esEjemplo
                 ? `Ejemplo de ${temaActual.tema.toLowerCase()}: cada parte te dice qué podrías escribir. Toca cualquier texto para cambiarlo.`
-                : "Se arma sola con tu idea. Toca cualquier texto para cambiarlo a tu gusto."}
+                : "Se arma sola con tu idea. Toca cualquier texto para cambiarlo a tu gusto."}{" "}
+              En cada página puedes agregar una imagen, y al final de los capítulos puedes sumar más.
             </p>
           </div>
 
