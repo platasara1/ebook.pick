@@ -48,7 +48,7 @@ export default function Home() {
             </h1>
             <p className="text-lg text-muted md:text-xl">{producto.subtitulo}</p>
             <a
-              href="#como-funciona"
+              href="/crear"
               className="rounded-full px-8 py-4 text-lg font-bold text-white shadow-lg transition hover:scale-[1.03]"
               style={{ background: principal }}
             >
@@ -106,7 +106,7 @@ export default function Home() {
             Escribe tu idea y deja que ebook.pick te ayude a convertirla en tu próximo ebook.
           </p>
           <a
-            href="#como-funciona"
+            href="/crear"
             className="rounded-full px-8 py-4 text-lg font-bold shadow-lg transition hover:scale-[1.03]"
             style={{ background: secundario, color: "#1e1033" }}
           >
