@@ -6,7 +6,7 @@ export const producto = {
   // Frase del proyecto: ¿Qué es? → ¿Para quién? → ¿Qué soluciona?
   titulo: "¿No sabes qué ebook crear? ¡Deja que ebook.pick te inspire!",
   subtitulo:
-    "Una app con IA para emprendedores y creadores de contenido que quieren hacer un ebook pero no saben de qué. Te damos ideas y te armamos la plantilla de tu ebook con Claude.",
+    "Una app con IA para emprendedores y creadores de contenido que quieren hacer un ebook pero no saben de qué. Te damos ideas y te armamos la plantilla de tu ebook con el diseño que más te guste.",
   botonPrincipal: "Generar ideas",
   pasos: [
     {
@@ -14,8 +14,8 @@ export const producto = {
       texto: "Cuéntanos con tus palabras de qué te gustaría tu ebook, aunque sea una idea suelta.",
     },
     {
-      titulo: "Claude te ayuda",
-      texto: "Recibe una propuesta con título, para quién es y los capítulos de tu ebook.",
+      titulo: "Elige tu diseño",
+      texto: "Recibe tu ebook organizado por capítulos y escoge entre 7 diseños de plantilla.",
     },
     {
       titulo: "Guárdalo en Mis ebooks",

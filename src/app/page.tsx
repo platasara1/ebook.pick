@@ -2,7 +2,6 @@ import Link from "next/link";
 import { producto } from "@/content/producto";
 import Encabezado from "./Encabezado";
 import PieDePagina from "./PieDePagina";
-import PreguntaleAClaude from "./PreguntaleAClaude";
 import Repisa from "./Repisa";
 
 export default function Home() {
@@ -89,7 +88,6 @@ export default function Home() {
       </main>
 
       <PieDePagina />
-      <PreguntaleAClaude />
     </div>
   );
 }

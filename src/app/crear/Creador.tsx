@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import PreguntaleAClaude from "../PreguntaleAClaude";
 import {
   ideas,
   modelos,
@@ -10,16 +9,7 @@ import {
   type IdeaEbook,
   type ModeloPlantilla,
 } from "@/content/ejemplo";
-
-type Ebook = {
-  modelo: ModeloPlantilla;
-  titulo: string;
-  subtitulo: string;
-  autor: string;
-  introduccion: string;
-  capitulos: Capitulo[];
-  cierre: string;
-};
+import { disenos, MiniPortada, Paginas, Portada, type DisenoId, type Ebook } from "./Plantilla";
 
 function tituloDesdeIdea(idea: string, modelo: ModeloPlantilla) {
   const limpia = idea.trim().replace(/\s+/g, " ");
@@ -77,9 +67,6 @@ function adivinarTema(idea: string) {
   return mejor;
 }
 
-const campo =
-  "w-full rounded-lg bg-transparent px-2 py-1 outline-none transition hover:bg-black/5 focus:bg-white focus:ring-2 focus:ring-morado";
-
 export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null }) {
   const [idea, setIdea] = useState(
     ideaInicial ? `${ideaInicial.titulo}\n${ideaInicial.capitulos.join("\n")}` : "",
@@ -87,8 +74,7 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
   const [temaId, setTemaId] = useState(ideaInicial?.temaId ?? modelos[0].id);
   const [temaElegido, setTemaElegido] = useState(Boolean(ideaInicial));
   const [ebook, setEbook] = useState<Ebook | null>(null);
-  const [conClaude, setConClaude] = useState(false);
-  const [errorClaude, setErrorClaude] = useState("");
+  const [diseno, setDiseno] = useState<DisenoId>("clasico");
 
   function temaParaIdea() {
     // Si la persona no tocó una temática, la adivinamos con las palabras de su idea.
@@ -101,36 +87,9 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
     setTimeout(() => document.getElementById("mi-ebook")?.scrollIntoView({ behavior: "smooth" }), 50);
   }
 
-  async function crearConClaude() {
-    if (idea.trim().length < 3) {
-      setErrorClaude("Escribe tu idea primero para que Claude pueda armar tu ebook.");
-      return;
-    }
-    const modelo = temaParaIdea();
-    setConClaude(true);
-    setErrorClaude("");
-    try {
-      const res = await fetch("/api/claude", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ modo: "ebook", idea, tema: modelo.tema }),
-      });
-      const datos = await res.json();
-      if (!res.ok) throw new Error(datos.error ?? "Claude no respondió.");
-      setEbook({ modelo, autor: "Tu nombre", ...datos.ebook });
-      mostrarEbook();
-    } catch (e) {
-      const mensaje = e instanceof Error ? e.message : "Claude no respondió.";
-      setErrorClaude(`${mensaje} Mientras tanto, puedes usar la plantilla rápida.`);
-    } finally {
-      setConClaude(false);
-    }
-  }
-
   function generar() {
     // Si la persona no tocó una temática, la adivinamos con las palabras de su idea.
     const modelo = temaParaIdea();
-    setErrorClaude("");
 
     const organizada = organizarIdea(idea);
     const capitulos: Capitulo[] =
@@ -232,29 +191,45 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
           </div>
         </fieldset>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            onClick={crearConClaude}
-            disabled={conClaude}
-            className="rounded-full bg-morado px-8 py-4 text-lg font-bold text-white shadow-[0_6px_0_#4C1D95] transition hover:translate-y-0.5 hover:shadow-[0_4px_0_#4C1D95] disabled:translate-y-0.5 disabled:opacity-70"
-          >
-            {conClaude ? "Claude está escribiendo tu ebook…" : "Crear con Claude ✨"}
-          </button>
+        <fieldset>
+          <legend className="font-titulos text-lg font-bold">Diseño</legend>
+          <p className="mb-3 text-sm text-muted">
+            Los colores son los de tu temática. Elige cómo se acomoda tu ebook (puedes cambiarlo
+            después).
+          </p>
+          <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-7">
+            {disenos.map((d) => {
+              const activo = d.id === diseno;
+              return (
+                <button
+                  key={d.id}
+                  type="button"
+                  aria-pressed={activo}
+                  onClick={() => setDiseno(d.id)}
+                  title={d.descripcion}
+                  className={`flex flex-col items-center gap-2 rounded-2xl border-2 p-2 text-sm font-semibold transition ${
+                    activo
+                      ? "border-morado bg-card text-foreground"
+                      : "border-transparent text-muted hover:border-border hover:text-foreground"
+                  }`}
+                >
+                  <MiniPortada diseno={d.id} portada={temaActual.portada} />
+                  {d.nombre}
+                </button>
+              );
+            })}
+          </div>
+        </fieldset>
+
+        <div>
           <button
             type="button"
             onClick={generar}
-            disabled={conClaude}
-            className="rounded-full border-2 border-foreground px-6 py-3.5 font-bold hover:bg-foreground hover:text-white disabled:opacity-40"
+            className="rounded-full bg-morado px-8 py-4 text-lg font-bold text-white shadow-[0_6px_0_#4C1D95] transition hover:translate-y-0.5 hover:shadow-[0_4px_0_#4C1D95]"
           >
             Generar mi plantilla
           </button>
         </div>
-        {errorClaude && (
-          <p role="alert" className="rounded-2xl bg-amarillo/30 px-4 py-3 text-foreground">
-            {errorClaude}
-          </p>
-        )}
       </section>
 
       {/* Ideas para inspirarse, como una lista de lecturas */}
@@ -294,119 +269,40 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
             <p className="mt-1 text-muted">Toca cualquier texto para cambiarlo a tu gusto.</p>
           </div>
 
+          <div
+            role="radiogroup"
+            aria-label="Cambiar diseño"
+            className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1"
+          >
+            {disenos.map((d) => (
+              <button
+                key={d.id}
+                type="button"
+                role="radio"
+                aria-checked={d.id === diseno}
+                onClick={() => setDiseno(d.id)}
+                className={`shrink-0 rounded-full border-2 px-4 py-1.5 text-sm font-semibold transition ${
+                  d.id === diseno
+                    ? "border-foreground bg-foreground text-white"
+                    : "border-border text-muted hover:border-morado hover:text-foreground"
+                }`}
+              >
+                {d.nombre}
+              </button>
+            ))}
+          </div>
+
           <div className="grid items-start gap-8 md:grid-cols-[minmax(0,20rem)_1fr]">
-            {/* Portada */}
-            <div
-              className="mx-auto flex aspect-[3/4] w-full max-w-xs flex-col justify-between rounded-l-[4px] rounded-r-xl p-6 shadow-[10px_12px_0_var(--lila)] md:sticky md:top-6"
-              style={{
-                background: ebook.modelo.portada.fondo,
-                color: ebook.modelo.portada.texto,
-                borderLeft: `12px solid ${ebook.modelo.portada.acento}`,
-              }}
-            >
-              <span className="text-4xl" aria-hidden="true">
-                {ebook.modelo.emoji}
-              </span>
-              <div className="flex flex-col gap-3">
-                <textarea
-                  aria-label="Título"
-                  value={ebook.titulo}
-                  onChange={(e) => cambiar("titulo", e.target.value)}
-                  rows={4}
-                  className={`${campo} resize-none font-titulos text-2xl font-extrabold leading-tight focus:text-[#1e1033]`}
-                />
-                <div className="h-1 w-14 rounded-full" style={{ background: ebook.modelo.portada.acento }} />
-                <textarea
-                  aria-label="Subtítulo"
-                  value={ebook.subtitulo}
-                  onChange={(e) => cambiar("subtitulo", e.target.value)}
-                  rows={2}
-                  className={`${campo} resize-none text-base opacity-90 focus:text-[#1e1033]`}
-                />
-              </div>
-              <input
-                aria-label="Autor"
-                value={ebook.autor}
-                onChange={(e) => cambiar("autor", e.target.value)}
-                className={`${campo} text-sm font-semibold focus:text-[#1e1033]`}
-              />
-            </div>
-
-            {/* Páginas */}
-            <div className="flex flex-col gap-5">
-              <Pagina etiqueta="Introducción" numero={1}>
-                <textarea
-                  aria-label="Introducción"
-                  value={ebook.introduccion}
-                  onChange={(e) => cambiar("introduccion", e.target.value)}
-                  rows={3}
-                  className={`${campo} resize-y text-muted`}
-                />
-              </Pagina>
-
-              {ebook.capitulos.map((c, i) => (
-                <Pagina key={i} etiqueta={`Capítulo ${i + 1}`} numero={i + 2}>
-                  <input
-                    aria-label={`Título del capítulo ${i + 1}`}
-                    value={c.titulo}
-                    onChange={(e) => cambiarCapitulo(i, "titulo", e.target.value)}
-                    className={`${campo} font-titulos text-xl font-bold`}
-                  />
-                  <textarea
-                    aria-label={`Texto del capítulo ${i + 1}`}
-                    value={c.texto}
-                    onChange={(e) => cambiarCapitulo(i, "texto", e.target.value)}
-                    rows={3}
-                    className={`${campo} resize-y text-muted`}
-                  />
-                </Pagina>
-              ))}
-
-              <Pagina etiqueta="Cierre" numero={ebook.capitulos.length + 2}>
-                <textarea
-                  aria-label="Cierre"
-                  value={ebook.cierre}
-                  onChange={(e) => cambiar("cierre", e.target.value)}
-                  rows={3}
-                  className={`${campo} resize-y text-muted`}
-                />
-              </Pagina>
-            </div>
+            <Portada ebook={ebook} diseno={diseno} cambiar={cambiar} />
+            <Paginas
+              ebook={ebook}
+              diseno={diseno}
+              cambiar={cambiar}
+              cambiarCapitulo={cambiarCapitulo}
+            />
           </div>
         </section>
       )}
-
-      <PreguntaleAClaude ebook={ebook ? ebookComoTexto(ebook) : undefined} />
     </div>
-  );
-}
-
-function ebookComoTexto(e: Ebook) {
-  return [
-    `Título: ${e.titulo}`,
-    `Subtítulo: ${e.subtitulo}`,
-    `Temática: ${e.modelo.tema}`,
-    `Introducción: ${e.introduccion}`,
-    ...e.capitulos.map((c, i) => `Capítulo ${i + 1}: ${c.titulo} — ${c.texto}`),
-    `Cierre: ${e.cierre}`,
-  ].join("\n");
-}
-
-// Una página del ebook: papel blanco con su número abajo, como un libro de verdad.
-function Pagina({
-  etiqueta,
-  numero,
-  children,
-}: {
-  etiqueta: string;
-  numero: number;
-  children: React.ReactNode;
-}) {
-  return (
-    <article className="flex flex-col gap-1 rounded-sm border border-border bg-white px-5 pb-3 pt-5 shadow-[4px_4px_0_var(--lila)]">
-      <span className="px-2 text-sm font-semibold text-morado">{etiqueta}</span>
-      {children}
-      <span className="self-end px-2 pt-1 text-xs text-muted">{numero}</span>
-    </article>
   );
 }

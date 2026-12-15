@@ -1,5 +1,5 @@
 // Modelos de plantilla de ejemplo por temática.
-// En la Capa 3 estas plantillas se guardarán de verdad, y más adelante Claude podrá generarlas.
+// En la Capa 3 estas plantillas se guardarán de verdad.
 
 export type Capitulo = { titulo: string; texto: string };
 

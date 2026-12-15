@@ -66,6 +66,12 @@ h3 {
   border-left: 4px solid var(--amarillo);
 }
 
+/* Renglones para la etiqueta de la portada Cuaderno. */
+.cuaderno-mini {
+  background-image: repeating-linear-gradient(transparent 0, transparent 31px, var(--border) 31px, var(--border) 32px);
+  line-height: 32px;
+}
+
 /* Los libros de la repisa suben al cargar la página (un solo momento de movimiento). */
 @keyframes subir {
   from {
