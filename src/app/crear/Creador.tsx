@@ -11,6 +11,7 @@ import {
   type ModeloPlantilla,
 } from "@/content/ejemplo";
 import { leerDocumento } from "./leerDocumento";
+import BarraTexto from "./BarraTexto";
 import Personalizar from "./Personalizar";
 import {
   disenos,
@@ -21,6 +22,7 @@ import {
   estiloInicial,
   type DisenoId,
   type Ebook,
+  type ElementoEstilo,
   type Estilo,
   type ParteConImagen,
 } from "./Plantilla";
@@ -109,6 +111,22 @@ function armarEbook(idea: string, modelo: ModeloPlantilla): Ebook {
     capitulos,
     cierre: modelo.cierre,
   };
+}
+
+// Al quitar un capítulo, los estilos de los que siguen se corren un lugar.
+function correrCapitulos<T>(datos: Record<string, T>, quitado: number) {
+  const nuevos: Record<string, T> = {};
+  for (const [clave, valor] of Object.entries(datos)) {
+    const m = clave.match(/^((?:etq:)?cap:)(\d+)(.*)$/);
+    if (!m) {
+      nuevos[clave] = valor;
+      continue;
+    }
+    const n = Number(m[2]);
+    if (n === quitado) continue;
+    nuevos[n > quitado ? `${m[1]}${n - 1}${m[3]}` : clave] = valor;
+  }
+  return nuevos;
 }
 
 const textoDeIdea = (i: IdeaEbook) => `${i.titulo}\n${i.capitulos.join("\n")}`;
@@ -224,6 +242,9 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
   }
 
   function quitarCapitulo(i: number) {
+    setElementos((e) => correrCapitulos(e, i));
+    setTextos((t) => correrCapitulos(t, i));
+    setSeleccion(null);
     setEbook((e) => {
       if (!e) return e;
       const img = e.capitulos[i]?.imagen;
@@ -258,10 +279,25 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
   const [estilo, setEstilo] = useState<Estilo>(estiloInicial);
   const [colores, setColores] = useState<Partial<ModeloPlantilla["portada"]>>({});
 
+  // Cada texto puede tener su propio estilo y los textos pequeños (como "Capítulo 1") se pueden cambiar.
+  const [elementos, setElementos] = useState<Record<string, ElementoEstilo>>({});
+  const [textos, setTextos] = useState<Record<string, string>>({});
+  const [seleccion, setSeleccion] = useState<{ clave: string; nombre: string } | null>(null);
+
   function restablecer() {
     setEstilo(estiloInicial);
     setColores({});
+    setElementos({});
   }
+
+  const contexto: Estilo = {
+    ...estilo,
+    elementos,
+    textos,
+    cambiarTexto: (clave, valor) => setTextos((t) => ({ ...t, [clave]: valor })),
+    seleccionar: (clave, nombre) => setSeleccion({ clave, nombre }),
+    seleccionado: seleccion?.clave ?? null,
+  };
 
   // Descargar: mostramos solo el ebook y abrimos "Imprimir", donde se elige "Guardar como PDF".
   const [imprimiendo, setImprimiendo] = useState(false);
@@ -305,7 +341,7 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
     : null;
 
   return (
-    <div className="flex flex-col gap-16">
+    <div className={`flex flex-col gap-16 ${seleccion ? "pb-64" : ""}`}>
       {/* Escribe tu idea, en una hoja de cuaderno */}
       <section className="flex flex-col gap-6">
         <div>
@@ -431,7 +467,7 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
 
       {/* La plantilla */}
       {vista && (
-        <EstiloContext.Provider value={estilo}>
+        <EstiloContext.Provider value={contexto}>
         <section id="mi-ebook" className="flex scroll-mt-6 flex-col gap-8">
           <div>
             <h2 className="text-[2.2rem] leading-tight md:text-5xl">Tu plantilla de ebook</h2>
@@ -439,7 +475,7 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
               {esEjemplo
                 ? `Ejemplo de ${temaActual.tema.toLowerCase()}: cada parte te dice qué podrías escribir. Toca cualquier texto para cambiarlo.`
                 : "Se arma sola con tu idea. Toca cualquier texto para cambiarlo a tu gusto."}{" "}
-              En cada página puedes agregar una imagen, y al final de los capítulos puedes sumar más.
+              Al tocar un texto aparece abajo una barra para cambiarle la letra, el tamaño y el color. En cada página puedes agregar una imagen, y al final de los capítulos puedes sumar más.
             </p>
           </div>
 
@@ -525,11 +561,28 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
         </EstiloContext.Provider>
       )}
 
+      {seleccion && vista && !imprimiendo && (
+        <BarraTexto
+          clave={seleccion.clave}
+          nombre={seleccion.nombre}
+          valor={elementos[seleccion.clave] ?? {}}
+          cambiar={(e) =>
+            setElementos((antes) => {
+              const nuevos = { ...antes };
+              if (e) nuevos[seleccion.clave] = e;
+              else delete nuevos[seleccion.clave];
+              return nuevos;
+            })
+          }
+          cerrar={() => setSeleccion(null)}
+        />
+      )}
+
       {imprimiendo &&
         vista &&
         createPortal(
           <div id="para-imprimir">
-            <EstiloContext.Provider value={{ ...estilo, soloLectura: true }}>
+            <EstiloContext.Provider value={{ ...contexto, seleccionado: null, soloLectura: true }}>
               <div className="hoja-portada">
                 <Portada ebook={vista} diseno={diseno} cambiar={cambiar} imagen={imagen} />
               </div>

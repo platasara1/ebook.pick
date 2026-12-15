@@ -1,7 +1,18 @@
 import { createContext, useContext } from "react";
 import type { Capitulo, ModeloPlantilla } from "@/content/ejemplo";
 
-// Lo que la persona personaliza como en Canva: letras, tamaño, alineación y colores de las páginas.
+// Estilo de un solo texto (lo que cambias con la barra de edición, como en Canva).
+export type ElementoEstilo = {
+  fontFamily?: string;
+  tamano?: number;
+  color?: string;
+  negrita?: boolean;
+  cursiva?: boolean;
+  alineacion?: "left" | "center" | "right";
+};
+
+// Lo que la persona personaliza: letras, tamaño, alineación y colores, para todo el ebook
+// y también para cada texto por separado.
 export type Estilo = {
   letraTitulo?: string;
   letraTexto?: string;
@@ -10,6 +21,11 @@ export type Estilo = {
   detalles?: string;
   fondoPagina?: string;
   colorTexto?: string;
+  elementos?: Record<string, ElementoEstilo>;
+  textos?: Record<string, string>;
+  cambiarTexto?: (clave: string, valor: string) => void;
+  seleccionar?: (clave: string, nombre: string) => void;
+  seleccionado?: string | null;
   // Para descargar: muestra los textos sin cajitas ni botones.
   soloLectura?: boolean;
 };
@@ -19,8 +35,21 @@ export const EstiloContext = createContext<Estilo>(estiloInicial);
 
 const tamanos = { s: "0.9rem", m: undefined, l: "1.2rem" } as const;
 
-// Texto que se puede editar, o solo leer cuando se descarga.
+function aCss(e: ElementoEstilo | undefined): React.CSSProperties {
+  if (!e) return {};
+  const css: React.CSSProperties = {};
+  if (e.fontFamily) css.fontFamily = e.fontFamily;
+  if (e.tamano) css.fontSize = `${e.tamano}px`;
+  if (e.color) css.color = e.color;
+  if (e.negrita !== undefined) css.fontWeight = e.negrita ? 700 : 400;
+  if (e.cursiva !== undefined) css.fontStyle = e.cursiva ? "italic" : "normal";
+  if (e.alineacion) css.textAlign = e.alineacion;
+  return css;
+}
+
+// Texto que se puede editar (y elegir para darle estilo), o solo leer cuando se descarga.
 function Texto({
+  clave,
   etiqueta,
   valor,
   onChange,
@@ -28,7 +57,9 @@ function Texto({
   rows,
   style,
   linea,
+  enLinea,
 }: {
+  clave: string;
   etiqueta: string;
   valor: string;
   onChange: (v: string) => void;
@@ -36,28 +67,45 @@ function Texto({
   rows?: number;
   style?: React.CSSProperties;
   linea?: boolean;
+  enLinea?: boolean;
 }) {
-  const { soloLectura } = useContext(EstiloContext);
+  const { soloLectura, elementos, seleccionar, seleccionado } = useContext(EstiloContext);
+  const estilo = { ...style, ...aCss(elementos?.[clave]) };
   if (soloLectura) {
+    const Etq = enLinea ? "span" : "p";
     return (
-      <p className={`whitespace-pre-wrap break-words ${className}`} style={style}>
+      <Etq className={`whitespace-pre-wrap break-words ${className}`} style={estilo}>
         {valor}
-      </p>
+      </Etq>
     );
   }
+  const marcado = seleccionado === clave ? "outline-2 outline-dashed outline-offset-2 outline-morado" : "";
+  const comun = {
+    "aria-label": etiqueta,
+    "data-clave": clave,
+    value: valor,
+    onFocus: () => seleccionar?.(clave, etiqueta),
+    className: `${className} ${marcado}`,
+    style: estilo,
+  };
   if (linea) {
-    return (
-      <input aria-label={etiqueta} value={valor} onChange={(e) => onChange(e.target.value)} className={className} style={style} />
-    );
+    return <input {...comun} size={enLinea ? Math.max(2, valor.length) : undefined} onChange={(e) => onChange(e.target.value)} />;
   }
+  return <textarea {...comun} rows={rows} onChange={(e) => onChange(e.target.value)} />;
+}
+
+// Textos pequeños (como "Capítulo 1" o la temática) que también se pueden cambiar.
+function Etiqueta({ clave, defecto, nombre }: { clave: string; defecto: string; nombre: string }) {
+  const { textos, cambiarTexto } = useContext(EstiloContext);
   return (
-    <textarea
-      aria-label={etiqueta}
-      value={valor}
-      onChange={(e) => onChange(e.target.value)}
-      rows={rows}
-      className={className}
-      style={style}
+    <Texto
+      clave={clave}
+      etiqueta={nombre}
+      valor={textos?.[clave] ?? defecto}
+      onChange={(v) => cambiarTexto?.(clave, v)}
+      className="min-w-[2ch] max-w-full rounded bg-transparent p-0 text-inherit outline-none [field-sizing:content] [font:inherit] [letter-spacing:inherit] [text-align:inherit] [text-transform:inherit] hover:bg-black/5"
+      linea
+      enLinea
     />
   );
 }
@@ -190,8 +238,11 @@ export function Portada({
       </span>
     ) : null;
 
+  const tema = <Etiqueta clave="tema" defecto={ebook.modelo.tema} nombre="Temática" />;
+  const temaMin = <Etiqueta clave="tema-min" defecto={ebook.modelo.tema.toLowerCase()} nombre="Temática" />;
   const titulo = (clase: string, rows = 3) => (
     <Texto
+      clave="titulo"
       etiqueta="Título"
       valor={ebook.titulo}
       onChange={(v) => cambiar("titulo", v)}
@@ -202,6 +253,7 @@ export function Portada({
   );
   const subtitulo = (clase: string, rows = 2) => (
     <Texto
+      clave="subtitulo"
       etiqueta="Subtítulo"
       valor={ebook.subtitulo}
       onChange={(v) => cambiar("subtitulo", v)}
@@ -211,6 +263,7 @@ export function Portada({
   );
   const autor = (clase: string) => (
     <Texto
+      clave="autor"
       etiqueta="Autor"
       valor={ebook.autor}
       onChange={(v) => cambiar("autor", v)}
@@ -228,8 +281,8 @@ export function Portada({
         >
           <span className="pointer-events-none absolute inset-3 border opacity-40" style={{ borderColor: texto }} />
           <div className="flex justify-between px-2 text-[10px] font-semibold uppercase tracking-[0.3em] opacity-70">
-            <span>Vol. 01</span>
-            <span>{ebook.modelo.tema}</span>
+            <span><Etiqueta clave="vol" defecto="Vol. 01" nombre="Volumen" /></span>
+            <span>{tema}</span>
           </div>
           <div className="flex flex-col gap-3">
             {marco("mx-2 h-20")}
@@ -245,11 +298,11 @@ export function Portada({
       return (
         <div className={`${portadaBase} rounded-sm px-4 pb-4 pt-3`} style={{ background: fondo, color: texto }}>
           <div className="border-y py-1 text-center" style={{ borderColor: `${texto}55` }}>
-            <span className="font-elegante text-2xl italic">ebook.pick</span>
+            <span className="font-elegante text-2xl italic"><Etiqueta clave="marca" defecto="ebook.pick" nombre="Nombre de la revista" /></span>
           </div>
           <div className="flex justify-between py-1 text-[9px] font-semibold uppercase tracking-[0.25em] opacity-75">
-            <span>N° 01</span>
-            <span>{ebook.modelo.tema}</span>
+            <span><Etiqueta clave="numero" defecto="N° 01" nombre="Número" /></span>
+            <span>{tema}</span>
           </div>
           <div
             className="relative mt-1 flex flex-1 items-center justify-center overflow-hidden rounded-[1.25rem]"
@@ -334,7 +387,7 @@ export function Portada({
             style={{ background: acento, borderRadius: "50% 50% 40% 60% / 60% 40% 60% 40%" }}
           />
           <div className="relative flex items-start justify-between">
-            <span className="font-mano text-xl">{ebook.modelo.tema.toLowerCase()}</span>
+            <span className="font-mano text-xl">{temaMin}</span>
             {marco("h-24 w-24 border-4 border-white/70", { borderRadius: mancha }) ?? emoji("text-5xl")}
           </div>
           <div className="relative">
@@ -379,7 +432,7 @@ export function Portada({
     case "boho":
       return (
         <div className={`${portadaBase} items-center rounded-sm px-5 pb-5 pt-7 text-center`} style={{ background: fondo, color: texto }}>
-          <span className="font-mano text-xl" style={{ color: acento }}>{ebook.modelo.tema.toLowerCase()}</span>
+          <span className="font-mano text-xl" style={{ color: acento }}>{temaMin}</span>
           <div className="w-full flex-1">
             {titulo("text-center font-elegante text-[1.8rem] leading-[1.1]", 3)}
             {subtitulo("text-center font-mano text-lg leading-tight")}
@@ -408,7 +461,7 @@ export function Portada({
           </div>
           <div className="flex flex-1 flex-col justify-between px-5 py-4">
             <div>
-              <span className="mx-2 block text-[10px] font-semibold uppercase tracking-[0.3em] opacity-70">{ebook.modelo.tema}</span>
+              <span className="mx-2 block text-[10px] font-semibold uppercase tracking-[0.3em] opacity-70">{tema}</span>
               {titulo("font-elegante text-[1.65rem] font-semibold leading-[1.05]", 2)}
               {subtitulo("text-xs leading-snug opacity-80", 2)}
             </div>
@@ -445,7 +498,7 @@ export function Portada({
       return (
         <div className={`${portadaBase} justify-between rounded-sm px-4 py-5`} style={{ background: fondo, color: texto }}>
           <div className="flex items-center justify-between px-2">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.3em] opacity-75">{ebook.modelo.tema}</span>
+            <span className="text-[10px] font-semibold uppercase tracking-[0.3em] opacity-75">{tema}</span>
             {marco("h-12 w-12 rounded-full") ?? (
               <span className="text-2xl" aria-hidden="true">{ebook.modelo.emoji}</span>
             )}
@@ -485,7 +538,7 @@ export function Portada({
           style={{ background: fondo, color: texto }}
         >
           <span className="text-[10px] font-semibold uppercase tracking-[0.35em] opacity-75">
-            — {ebook.modelo.tema} —
+            — {tema} —
           </span>
           <div className="relative w-[55%]">
             <span
@@ -565,8 +618,9 @@ export function Paginas({
 }) {
   const l = letras[diseno];
   const estilo = useContext(EstiloContext);
-  const texto = (etiqueta: string, valor: string, onChange: (v: string) => void) => (
+  const texto = (clave: string, etiqueta: string, valor: string, onChange: (v: string) => void) => (
     <Texto
+      clave={clave}
       etiqueta={etiqueta}
       valor={valor}
       onChange={onChange}
@@ -593,12 +647,13 @@ export function Paginas({
       <Pagina
         diseno={diseno}
         etiqueta="Introducción"
+        clave="intro"
         marca="i"
         numero={1}
         imagen={ebook.imagenIntro}
         onImagen={(f) => cambiarImagen("intro", f)}
       >
-        {texto("Introducción", ebook.introduccion, (v) => cambiar("introduccion", v))}
+        {texto("intro", "Introducción", ebook.introduccion, (v) => cambiar("introduccion", v))}
       </Pagina>
 
       {ebook.capitulos.map((c, i) => (
@@ -606,6 +661,7 @@ export function Paginas({
           key={i}
           diseno={diseno}
           etiqueta={`Capítulo ${i + 1}`}
+          clave={`cap:${i}`}
           marca={String(i + 1).padStart(2, "0")}
           numero={i + 2}
           imagen={c.imagen}
@@ -613,6 +669,7 @@ export function Paginas({
           onQuitar={ebook.capitulos.length > 1 ? () => quitarCapitulo(i) : undefined}
         >
           <Texto
+            clave={`cap:${i}:titulo`}
             etiqueta={`Título del capítulo ${i + 1}`}
             valor={c.titulo}
             onChange={(v) => cambiarCapitulo(i, "titulo", v)}
@@ -620,7 +677,7 @@ export function Paginas({
             style={{ fontFamily: estilo.letraTitulo, textAlign: estilo.alineacion, color: estilo.colorTexto }}
             linea
           />
-          {texto(`Texto del capítulo ${i + 1}`, c.texto, (v) => cambiarCapitulo(i, "texto", v))}
+          {texto(`cap:${i}:texto`, `Texto del capítulo ${i + 1}`, c.texto, (v) => cambiarCapitulo(i, "texto", v))}
         </Pagina>
       ))}
 
@@ -637,12 +694,13 @@ export function Paginas({
       <Pagina
         diseno={diseno}
         etiqueta="Cierre"
+        clave="cierre"
         marca="✦"
         numero={ebook.capitulos.length + 2}
         imagen={ebook.imagenCierre}
         onImagen={(f) => cambiarImagen("cierre", f)}
       >
-        {texto("Cierre", ebook.cierre, (v) => cambiar("cierre", v))}
+        {texto("cierre", "Cierre", ebook.cierre, (v) => cambiar("cierre", v))}
       </Pagina>
     </div>
   );
@@ -697,6 +755,7 @@ function Controles({
 function Pagina({
   diseno,
   etiqueta,
+  clave,
   marca,
   numero,
   imagen,
@@ -706,6 +765,7 @@ function Pagina({
 }: {
   diseno: DisenoId;
   etiqueta: string;
+  clave: string;
   marca: string;
   numero: number;
   imagen?: string;
@@ -713,6 +773,7 @@ function Pagina({
   onQuitar?: () => void;
   children: React.ReactNode;
 }) {
+  const etq = <Etiqueta clave={`etq:${clave}`} defecto={etiqueta} nombre={`Nombre de la página (${etiqueta})`} />;
   const centrado = ["clasico", "elegante", "boho", "aura", "botanico"].includes(diseno);
   const num = <span className="self-end px-2 pt-1 text-xs text-muted">{numero}</span>;
   const foto = imagen ? (
@@ -729,7 +790,7 @@ function Pagina({
     case "minimalista":
       return (
         <article className="flex flex-col gap-1 border-t border-border pb-2 pt-6" style={pinta}>
-          <span className="px-2 text-[11px] font-semibold uppercase tracking-[0.3em] text-muted">{etiqueta}</span>
+          <span className="px-2 text-[11px] font-semibold uppercase tracking-[0.3em] text-muted">{etq}</span>
           {foto}
           {children}
           {controles}
@@ -744,7 +805,7 @@ function Pagina({
             {marca}
           </span>
           <div className="flex min-w-0 flex-col gap-1">
-            <span className="px-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-morado">{etiqueta}</span>
+            <span className="px-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-morado">{etq}</span>
             {foto}
             {children}
             {controles}
@@ -761,7 +822,7 @@ function Pagina({
             style={{ background: "repeating-linear-gradient(45deg, var(--amarillo), var(--amarillo) 4px, #fffdfa 4px, #fffdfa 7px)" }}
             aria-hidden="true"
           />
-          <span className="px-2 font-mano text-xl font-bold text-morado">{etiqueta} ♡</span>
+          <span className="px-2 font-mano text-xl font-bold text-morado">{etq} ♡</span>
           {foto}
           {children}
           {controles}
@@ -772,7 +833,7 @@ function Pagina({
     case "elegante":
       return (
         <article className="flex flex-col items-center gap-1 rounded-t-[3rem] border border-border bg-white px-6 pb-6 pt-8" style={pinta}>
-          <span className="text-[11px] uppercase tracking-[0.35em] text-morado">{etiqueta}</span>
+          <span className="text-[11px] uppercase tracking-[0.35em] text-morado">{etq}</span>
           {foto}
           {children}
           {controles}
@@ -791,7 +852,7 @@ function Pagina({
             style={{ borderRadius: mancha }}
             aria-hidden="true"
           />
-          <span className="relative px-2 font-mano text-xl font-bold text-morado">{etiqueta}</span>
+          <span className="relative px-2 font-mano text-xl font-bold text-morado">{etq}</span>
           <div className="relative flex flex-col gap-1">
             {foto}
             {children}
@@ -805,7 +866,7 @@ function Pagina({
       return (
         <article className="relative mt-3 flex flex-col gap-1 rounded-3xl border-2 border-foreground bg-white px-5 pb-3 pt-7 shadow-[5px_5px_0_var(--amarillo)]" style={pinta}>
           <span className="absolute -top-3.5 left-4 -rotate-2 rounded-full border-2 border-foreground bg-amarillo px-3 py-0.5 text-sm font-bold">
-            ✦ {etiqueta}
+            ✦ {etq}
           </span>
           {foto}
           {children}
@@ -818,7 +879,7 @@ function Pagina({
       return (
         <article className="relative flex flex-col items-center gap-1 overflow-hidden rounded-[1.5rem] bg-white px-6 pb-4 pt-6" style={pinta}>
           <Arcoiris className="-bottom-4 -right-6 w-24 opacity-30" colores={["var(--amarillo)", "#fff", "var(--lila)", "#fff"]} />
-          <span className="font-mano text-2xl font-bold text-morado">{etiqueta}</span>
+          <span className="font-mano text-2xl font-bold text-morado">{etq}</span>
           <div className="relative flex w-full flex-col items-center gap-1">
             {foto}
             {children}
@@ -832,7 +893,7 @@ function Pagina({
       return (
         <article className="flex flex-col overflow-hidden rounded-xl bg-white shadow-[0_2px_12px_rgba(58,49,66,0.06)]" style={pinta}>
           <div className="flex items-center justify-between bg-amarillo px-5 py-3">
-            <span className="text-xs font-semibold uppercase tracking-[0.25em]">{etiqueta}</span>
+            <span className="text-xs font-semibold uppercase tracking-[0.25em]">{etq}</span>
             <span className="font-elegante text-2xl">{marca}</span>
           </div>
           <div className="flex flex-col gap-1 px-4 pb-3 pt-3">
@@ -850,7 +911,7 @@ function Pagina({
           className="flex flex-col items-center gap-1 rounded-[2rem] px-6 pb-4 pt-7"
           style={pinta ?? { background: "radial-gradient(circle at 15% 10%, var(--lila) 0, transparent 50%), radial-gradient(circle at 90% 90%, #f6dccb 0, transparent 50%), #fff" }}
         >
-          <span className="rounded-full bg-white/70 px-3 py-0.5 text-xs font-semibold text-morado">{etiqueta}</span>
+          <span className="rounded-full bg-white/70 px-3 py-0.5 text-xs font-semibold text-morado">{etq}</span>
           {foto}
           {children}
           {controles}
@@ -864,7 +925,7 @@ function Pagina({
           <span className="px-2 font-titulos text-5xl font-extrabold leading-none text-lila [-webkit-text-stroke:1.5px_var(--morado)]" aria-hidden="true">
             {marca}
           </span>
-          <span className="px-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-muted">{etiqueta}</span>
+          <span className="px-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-muted">{etq}</span>
           {foto}
           {children}
           {controles}
@@ -878,7 +939,7 @@ function Pagina({
           <Hoja className="-left-1 top-3 h-9 w-5 rotate-[25deg] opacity-50" color="#a9bfa0" />
           <Hoja className="left-3 -top-1 h-8 w-4 -rotate-[25deg] opacity-40" color="#a9bfa0" />
           <Hoja className="-right-1 bottom-3 h-9 w-5 rotate-[200deg] opacity-50" color="#a9bfa0" />
-          <span className="font-elegante text-sm italic text-[#7a8f72]">{etiqueta}</span>
+          <span className="font-elegante text-sm italic text-[#7a8f72]">{etq}</span>
           <div className="relative flex w-full flex-col items-center gap-1">
             {foto}
             {children}
@@ -891,7 +952,7 @@ function Pagina({
     default:
       return (
         <article className="flex flex-col items-center gap-1 rounded-t-[999px] border border-border bg-white px-6 pb-4 pt-12" style={pinta}>
-          <span className="font-mano text-2xl font-bold text-morado">{etiqueta}</span>
+          <span className="font-mano text-2xl font-bold text-morado">{etq}</span>
           {foto}
           {children}
           {controles}

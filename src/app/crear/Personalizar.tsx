@@ -7,7 +7,7 @@ import type { Estilo } from "./Plantilla";
 
 type Colores = ModeloPlantilla["portada"];
 
-const letrasTitulo = [
+export const letrasTitulo = [
   { nombre: "Elegante", valor: "var(--font-elegante)" },
   { nombre: "A mano", valor: "var(--font-mano)" },
   { nombre: "Moderna", valor: "var(--font-titulos)" },
@@ -25,7 +25,7 @@ const letrasTexto = [
 ];
 
 // Colores aesthetic para elegir rápido (además del selector libre).
-const paleta = [
+export const paleta = [
   "#ffffff",
   "#fbf8f4",
   "#f6dccb",
