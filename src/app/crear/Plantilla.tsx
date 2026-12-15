@@ -42,7 +42,7 @@ const campo =
   "w-full rounded-lg bg-transparent px-2 py-1 outline-none transition hover:bg-black/5 focus:bg-white focus:text-[#3a3142] focus:ring-2 focus:ring-morado";
 
 const portadaBase =
-  "relative mx-auto flex aspect-[3/4] w-full max-w-xs flex-col overflow-hidden shadow-[10px_12px_0_var(--lila)] md:sticky md:top-6";
+  "relative mx-auto flex aspect-[3/4] w-full max-w-xs flex-col overflow-hidden shadow-[10px_12px_0_var(--lila)]";
 
 // Forma de mancha suave (como acuarela).
 const mancha = "60% 40% 55% 45% / 55% 45% 60% 40%";
@@ -61,17 +61,31 @@ export function Portada({
   ebook,
   diseno,
   cambiar,
+  imagen,
 }: {
   ebook: Ebook;
   diseno: DisenoId;
   cambiar: Cambiar;
+  imagen: string | null;
 }) {
   const { fondo, acento, texto } = ebook.modelo.portada;
-  const emoji = (clase: string) => (
-    <span className={clase} aria-hidden="true">
-      {ebook.modelo.emoji}
-    </span>
-  );
+  // Si la persona subió una imagen, llena el espacio; si no, va el emoji de la temática.
+  const emoji = (clase: string) =>
+    imagen ? (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img src={imagen} alt="Imagen de la portada" className="absolute inset-0 h-full w-full object-cover" />
+    ) : (
+      <span className={clase} aria-hidden="true">
+        {ebook.modelo.emoji}
+      </span>
+    );
+  // Marco para la imagen en los diseños que no tienen un espacio grande para ella.
+  const marco = (clase: string, estilo?: React.CSSProperties) =>
+    imagen ? (
+      <span className={`relative block shrink-0 overflow-hidden ${clase}`} style={estilo}>
+        {emoji("")}
+      </span>
+    ) : null;
 
   const titulo = (clase: string, rows = 3) => (
     <textarea
@@ -113,7 +127,8 @@ export function Portada({
             <span>{ebook.modelo.tema}</span>
           </div>
           <div className="flex flex-col gap-3">
-            {titulo("font-elegante text-[1.9rem] leading-[1.1]", 3)}
+            {marco("mx-2 h-20")}
+            {titulo(`font-elegante leading-[1.1] ${imagen ? "text-[1.45rem]" : "text-[1.9rem]"}`, 3)}
             <span className="mx-2 block h-px w-12" style={{ background: texto }} />
             {subtitulo("text-[11px] uppercase tracking-[0.2em] opacity-80")}
           </div>
@@ -163,7 +178,7 @@ export function Portada({
           <div className="relative w-3/5 -rotate-3 bg-white p-2 pb-6 shadow-md">
             <span className="absolute -left-4 -top-2 h-5 w-14 -rotate-[30deg] opacity-80" style={{ background: cinta }} aria-hidden="true" />
             <span className="absolute -right-4 -top-2 h-5 w-14 rotate-[30deg] opacity-80" style={{ background: cinta }} aria-hidden="true" />
-            <div className="flex aspect-square items-center justify-center" style={{ background: `${acento}66` }}>
+            <div className="relative flex aspect-square items-center justify-center overflow-hidden" style={{ background: `${acento}66` }}>
               {emoji("text-5xl")}
             </div>
           </div>
@@ -184,9 +199,11 @@ export function Portada({
             className="flex h-full flex-col items-center justify-between rounded-t-full border px-3 pb-4 pt-10 text-center"
             style={{ borderColor: acento }}
           >
-            <span className="text-sm tracking-[0.6em]" style={{ color: acento }} aria-hidden="true">
-              ✦✧✦
-            </span>
+            {marco("-mt-4 h-20 w-16 rounded-t-full") ?? (
+              <span className="text-sm tracking-[0.6em]" style={{ color: acento }} aria-hidden="true">
+                ✦✧✦
+              </span>
+            )}
             <div className="flex w-full flex-col items-center gap-1">
               {titulo("text-center font-elegante text-[1.7rem] italic leading-tight", 3)}
               <span className="font-elegante" style={{ color: acento }} aria-hidden="true">
@@ -213,7 +230,7 @@ export function Portada({
           />
           <div className="relative flex items-start justify-between">
             <span className="font-mano text-xl">{ebook.modelo.tema.toLowerCase()}</span>
-            {emoji("text-5xl")}
+            {marco("h-24 w-24 border-4 border-white/70", { borderRadius: mancha }) ?? emoji("text-5xl")}
           </div>
           <div className="relative">
             {titulo("font-elegante text-[2rem] font-medium leading-[1.05]", 3)}
@@ -237,7 +254,7 @@ export function Portada({
             <span className="absolute right-8 top-6 text-sm" style={{ color: acento }} aria-hidden="true">
               ✧
             </span>
-            {emoji("text-4xl")}
+            {marco("h-20 w-20 rounded-full border-2", { borderColor: texto }) ?? emoji("text-4xl")}
             <div style={{ "--sombra": acento } as React.CSSProperties} className="w-full">
               {titulo(
                 "text-center font-titulos text-[1.8rem] font-black leading-[1.05] [text-shadow:3px_3px_0_var(--sombra)]",
@@ -269,7 +286,7 @@ export function Portada({
               style={{ borderColor: texto, opacity: 0.4 }}
             />
             <div
-              className="relative flex aspect-[4/5] items-center justify-center rounded-t-full"
+              className="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-t-full"
               style={{ background: `${acento}99` }}
             >
               {emoji("text-5xl")}

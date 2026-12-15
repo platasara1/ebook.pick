@@ -75,6 +75,19 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
   const [temaElegido, setTemaElegido] = useState(Boolean(ideaInicial));
   const [ebook, setEbook] = useState<Ebook | null>(null);
   const [diseno, setDiseno] = useState<DisenoId>("clasico");
+  // La imagen de portada se queda solo en este navegador (no se sube a ningún lado).
+  const [imagen, setImagen] = useState<string | null>(null);
+
+  function elegirImagen(archivo: File | undefined) {
+    if (!archivo || !archivo.type.startsWith("image/")) return;
+    if (imagen) URL.revokeObjectURL(imagen);
+    setImagen(URL.createObjectURL(archivo));
+  }
+
+  function quitarImagen() {
+    if (imagen) URL.revokeObjectURL(imagen);
+    setImagen(null);
+  }
 
   function temaParaIdea() {
     // Si la persona no tocó una temática, la adivinamos con las palabras de su idea.
@@ -293,7 +306,32 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
           </div>
 
           <div className="grid items-start gap-8 md:grid-cols-[minmax(0,20rem)_1fr]">
-            <Portada ebook={ebook} diseno={diseno} cambiar={cambiar} />
+            <div className="flex flex-col gap-4 md:sticky md:top-6">
+              <Portada ebook={ebook} diseno={diseno} cambiar={cambiar} imagen={imagen} />
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                <label className="cursor-pointer rounded-full bg-morado px-5 py-2.5 text-sm font-bold text-white shadow-[0_4px_0_#5e4c85] transition focus-within:outline focus-within:outline-3 focus-within:outline-amarillo hover:translate-y-0.5 hover:shadow-[0_2px_0_#5e4c85]">
+                  📷 {imagen ? "Cambiar imagen" : "Agregar imagen"}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="sr-only"
+                    onChange={(e) => {
+                      elegirImagen(e.target.files?.[0]);
+                      e.target.value = "";
+                    }}
+                  />
+                </label>
+                {imagen && (
+                  <button
+                    type="button"
+                    onClick={quitarImagen}
+                    className="rounded-full border-2 border-border px-4 py-2 text-sm font-semibold text-muted hover:border-morado hover:text-foreground"
+                  >
+                    Quitar imagen
+                  </button>
+                )}
+              </div>
+            </div>
             <Paginas
               ebook={ebook}
               diseno={diseno}
