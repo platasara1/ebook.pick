@@ -1,26 +1,44 @@
-// Contenido de la landing. En la Capa 1, Claude cambia este archivo con la información de tu FICHA.md.
+// Contenido de la landing, hecho con la información de FICHA.md.
 // Puedes pedirle cambios con tus palabras: "cambia el título", "agrega un paso", "usa colores más alegres".
 
 export const producto = {
-  nombre: "Tu producto",
+  nombre: "ebook.pick",
   // Frase del proyecto: ¿Qué es? → ¿Para quién? → ¿Qué soluciona?
-  titulo: "Aquí va lo que hace tu producto, en una frase",
+  titulo: "¿No sabes qué ebook crear? ¡Deja que ebook.pick te inspire!",
   subtitulo:
-    "Para quién es y qué problema le soluciona. En la Capa 1 Claude lo escribe con la información de tu ficha.",
-  botonPrincipal: "Pruébalo",
+    "Una app con IA para emprendedores y creadores de contenido que quieren hacer un ebook pero no saben de qué. Te damos ideas y te armamos la plantilla de tu ebook con Claude.",
+  botonPrincipal: "Generar ideas",
   pasos: [
-    { titulo: "Paso 1", texto: "Qué hace la persona primero." },
-    { titulo: "Paso 2", texto: "Qué pasa después." },
-    { titulo: "Paso 3", texto: "Qué consigue al final." },
+    {
+      titulo: "Escribe tu idea",
+      texto: "Cuéntanos con tus palabras de qué te gustaría tu ebook, aunque sea una idea suelta.",
+    },
+    {
+      titulo: "Claude te ayuda",
+      texto: "Recibe una propuesta con título, para quién es y los capítulos de tu ebook.",
+    },
+    {
+      titulo: "Guárdalo en Mis ebooks",
+      texto: "Guarda tu idea y encuentra las plantillas de tus ebooks hechas a tu gusto.",
+    },
   ],
   beneficios: [
-    { titulo: "Beneficio 1", texto: "Por qué alguien lo usaría." },
-    { titulo: "Beneficio 2", texto: "Qué lo hace diferente." },
-    { titulo: "Beneficio 3", texto: "Qué gana quien lo usa." },
+    {
+      titulo: "Adiós a la página en blanco",
+      texto: "Empiezas desde \"no sé qué hacer\" y sales con una idea clara para tu ebook.",
+    },
+    {
+      titulo: "Diseño sin ser diseñador",
+      texto: "Tu ebook llega con una plantilla visual, no solo con texto.",
+    },
+    {
+      titulo: "Todo en un solo lugar",
+      texto: "Tus ideas y tus ebooks quedan guardados en Mis ebooks para seguir cuando quieras.",
+    },
   ],
-  // Colores de tu marca. La base es neutra a propósito: en la Capa 1 se cambian por los tuyos.
+  // Colores de la marca (de la ficha): morado y amarillo.
   colores: {
-    principal: "#111827",
-    secundario: "#6B7280",
+    principal: "#6D28D9",
+    secundario: "#FACC15",
   },
 };

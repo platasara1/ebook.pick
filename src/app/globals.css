@@ -2,11 +2,11 @@
 
 /* Base neutra a propósito: en la Capa 1 cada producto aplica su propia marca. */
 :root {
-  --background: #ffffff;
-  --foreground: #111827;
-  --muted: #6b7280;
-  --card: #f9fafb;
-  --border: #e5e7eb;
+  --background: #fffdf5;
+  --foreground: #1e1033;
+  --muted: #5b4b73;
+  --card: #ffffff;
+  --border: #ede4fb;
 }
 
 @theme inline {
