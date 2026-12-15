@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import PreguntaleAClaude from "../PreguntaleAClaude";
 import {
   ideas,
   modelos,
@@ -86,13 +87,50 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
   const [temaId, setTemaId] = useState(ideaInicial?.temaId ?? modelos[0].id);
   const [temaElegido, setTemaElegido] = useState(Boolean(ideaInicial));
   const [ebook, setEbook] = useState<Ebook | null>(null);
+  const [conClaude, setConClaude] = useState(false);
+  const [errorClaude, setErrorClaude] = useState("");
+
+  function temaParaIdea() {
+    // Si la persona no tocó una temática, la adivinamos con las palabras de su idea.
+    const adivinado = temaElegido ? null : adivinarTema(idea);
+    if (adivinado) setTemaId(adivinado);
+    return modelos.find((m) => m.id === (adivinado ?? temaId)) ?? modelos[0];
+  }
+
+  function mostrarEbook() {
+    setTimeout(() => document.getElementById("mi-ebook")?.scrollIntoView({ behavior: "smooth" }), 50);
+  }
+
+  async function crearConClaude() {
+    if (idea.trim().length < 3) {
+      setErrorClaude("Escribe tu idea primero para que Claude pueda armar tu ebook.");
+      return;
+    }
+    const modelo = temaParaIdea();
+    setConClaude(true);
+    setErrorClaude("");
+    try {
+      const res = await fetch("/api/claude", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ modo: "ebook", idea, tema: modelo.tema }),
+      });
+      const datos = await res.json();
+      if (!res.ok) throw new Error(datos.error ?? "Claude no respondió.");
+      setEbook({ modelo, autor: "Tu nombre", ...datos.ebook });
+      mostrarEbook();
+    } catch (e) {
+      const mensaje = e instanceof Error ? e.message : "Claude no respondió.";
+      setErrorClaude(`${mensaje} Mientras tanto, puedes usar la plantilla rápida.`);
+    } finally {
+      setConClaude(false);
+    }
+  }
 
   function generar() {
     // Si la persona no tocó una temática, la adivinamos con las palabras de su idea.
-    const adivinado = temaElegido ? null : adivinarTema(idea);
-    const idTema = adivinado ?? temaId;
-    if (adivinado) setTemaId(adivinado);
-    const modelo = modelos.find((m) => m.id === idTema) ?? modelos[0];
+    const modelo = temaParaIdea();
+    setErrorClaude("");
 
     const organizada = organizarIdea(idea);
     const capitulos: Capitulo[] =
@@ -117,7 +155,7 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
       capitulos,
       cierre: modelo.cierre,
     });
-    setTimeout(() => document.getElementById("mi-ebook")?.scrollIntoView({ behavior: "smooth" }), 50);
+    mostrarEbook();
   }
 
   function usarIdea(i: IdeaEbook) {
@@ -194,13 +232,29 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
           </div>
         </fieldset>
 
-        <button
-          type="button"
-          onClick={generar}
-          className="self-start rounded-full bg-morado px-8 py-4 text-lg font-bold text-white shadow-[0_6px_0_#4C1D95] transition hover:translate-y-0.5 hover:shadow-[0_4px_0_#4C1D95]"
-        >
-          Generar mi plantilla
-        </button>
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={crearConClaude}
+            disabled={conClaude}
+            className="rounded-full bg-morado px-8 py-4 text-lg font-bold text-white shadow-[0_6px_0_#4C1D95] transition hover:translate-y-0.5 hover:shadow-[0_4px_0_#4C1D95] disabled:translate-y-0.5 disabled:opacity-70"
+          >
+            {conClaude ? "Claude está escribiendo tu ebook…" : "Crear con Claude ✨"}
+          </button>
+          <button
+            type="button"
+            onClick={generar}
+            disabled={conClaude}
+            className="rounded-full border-2 border-foreground px-6 py-3.5 font-bold hover:bg-foreground hover:text-white disabled:opacity-40"
+          >
+            Generar mi plantilla
+          </button>
+        </div>
+        {errorClaude && (
+          <p role="alert" className="rounded-2xl bg-amarillo/30 px-4 py-3 text-foreground">
+            {errorClaude}
+          </p>
+        )}
       </section>
 
       {/* Ideas para inspirarse, como una lista de lecturas */}
@@ -321,8 +375,21 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
           </div>
         </section>
       )}
+
+      <PreguntaleAClaude ebook={ebook ? ebookComoTexto(ebook) : undefined} />
     </div>
   );
+}
+
+function ebookComoTexto(e: Ebook) {
+  return [
+    `Título: ${e.titulo}`,
+    `Subtítulo: ${e.subtitulo}`,
+    `Temática: ${e.modelo.tema}`,
+    `Introducción: ${e.introduccion}`,
+    ...e.capitulos.map((c, i) => `Capítulo ${i + 1}: ${c.titulo} — ${c.texto}`),
+    `Cierre: ${e.cierre}`,
+  ].join("\n");
 }
 
 // Una página del ebook: papel blanco con su número abajo, como un libro de verdad.
