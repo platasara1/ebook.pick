@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   ideas,
   modelos,
@@ -67,13 +67,43 @@ function adivinarTema(idea: string) {
   return mejor;
 }
 
+// Arma el ebook a partir de la idea y la temática (sin botón: se llama mientras la persona escribe).
+function armarEbook(idea: string, modelo: ModeloPlantilla): Ebook {
+  const organizada = organizarIdea(idea);
+  const capitulos: Capitulo[] =
+    organizada.capitulos.length >= 2
+      ? organizada.capitulos.map((c) => ({
+          titulo: mayuscula(c),
+          texto: `Escribe aquí todo sobre ${c.toLowerCase()}: explica, da ejemplos y consejos.`,
+        }))
+      : modelo.capitulos.map((c) => ({ ...c }));
+  const titulo = organizada.titulo
+    ? mayuscula(organizada.titulo)
+    : organizada.capitulos.length >= 2
+      ? `Mi ebook de ${modelo.tema.toLowerCase()}`
+      : tituloDesdeIdea(idea, modelo);
+  return {
+    modelo,
+    titulo,
+    subtitulo: modelo.subtitulo,
+    autor: "Tu nombre",
+    introduccion: modelo.introduccion,
+    capitulos,
+    cierre: modelo.cierre,
+  };
+}
+
+const textoDeIdea = (i: IdeaEbook) => `${i.titulo}\n${i.capitulos.join("\n")}`;
+const modeloPorId = (id: string) => modelos.find((m) => m.id === id) ?? modelos[0];
+
 export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null }) {
-  const [idea, setIdea] = useState(
-    ideaInicial ? `${ideaInicial.titulo}\n${ideaInicial.capitulos.join("\n")}` : "",
-  );
+  const [idea, setIdea] = useState(ideaInicial ? textoDeIdea(ideaInicial) : "");
   const [temaId, setTemaId] = useState(ideaInicial?.temaId ?? modelos[0].id);
   const [temaElegido, setTemaElegido] = useState(Boolean(ideaInicial));
-  const [ebook, setEbook] = useState<Ebook | null>(null);
+  const [ebook, setEbook] = useState<Ebook | null>(() =>
+    ideaInicial ? armarEbook(textoDeIdea(ideaInicial), modeloPorId(ideaInicial.temaId)) : null,
+  );
+  const espera = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [diseno, setDiseno] = useState<DisenoId>("clasico");
   // La imagen de portada se queda solo en este navegador (no se sube a ningún lado).
   const [imagen, setImagen] = useState<string | null>(null);
@@ -89,53 +119,37 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
     setImagen(null);
   }
 
-  function temaParaIdea() {
-    // Si la persona no tocó una temática, la adivinamos con las palabras de su idea.
-    const adivinado = temaElegido ? null : adivinarTema(idea);
+  // Vuelve a armar la plantilla. Si la persona no eligió temática, la adivinamos por las palabras.
+  function construir(texto: string, tema: string, elegido: boolean) {
+    if (texto.trim().length < 3) {
+      setEbook(null);
+      return;
+    }
+    const adivinado = elegido ? null : adivinarTema(texto);
     if (adivinado) setTemaId(adivinado);
-    return modelos.find((m) => m.id === (adivinado ?? temaId)) ?? modelos[0];
+    setEbook(armarEbook(texto, modeloPorId(adivinado ?? tema)));
   }
 
-  function mostrarEbook() {
-    setTimeout(() => document.getElementById("mi-ebook")?.scrollIntoView({ behavior: "smooth" }), 50);
+  // Mientras escribe, esperamos un momentito a que pare para no rearmar en cada letra.
+  function escribir(texto: string) {
+    setIdea(texto);
+    if (espera.current) clearTimeout(espera.current);
+    espera.current = setTimeout(() => construir(texto, temaId, temaElegido), 400);
   }
 
-  function generar() {
-    // Si la persona no tocó una temática, la adivinamos con las palabras de su idea.
-    const modelo = temaParaIdea();
-
-    const organizada = organizarIdea(idea);
-    const capitulos: Capitulo[] =
-      organizada.capitulos.length >= 2
-        ? organizada.capitulos.map((c) => ({
-            titulo: mayuscula(c),
-            texto: `Escribe aquí todo sobre ${c.toLowerCase()}: explica, da ejemplos y consejos.`,
-          }))
-        : modelo.capitulos.map((c) => ({ ...c }));
-    const titulo = organizada.titulo
-      ? mayuscula(organizada.titulo)
-      : organizada.capitulos.length >= 2
-        ? `Mi ebook de ${modelo.tema.toLowerCase()}`
-        : tituloDesdeIdea(idea, modelo);
-
-    setEbook({
-      modelo,
-      titulo,
-      subtitulo: modelo.subtitulo,
-      autor: "Tu nombre",
-      introduccion: modelo.introduccion,
-      capitulos,
-      cierre: modelo.cierre,
-    });
-    mostrarEbook();
+  function elegirTema(id: string) {
+    setTemaId(id);
+    setTemaElegido(true);
+    construir(idea, id, true);
   }
 
   function usarIdea(i: IdeaEbook) {
-    setIdea(`${i.titulo}\n${i.capitulos.join("\n")}`);
+    const texto = textoDeIdea(i);
+    setIdea(texto);
     setTemaId(i.temaId);
     setTemaElegido(true);
-    setEbook(null);
-    document.getElementById("idea")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    construir(texto, i.temaId, true);
+    setTimeout(() => document.getElementById("mi-ebook")?.scrollIntoView({ behavior: "smooth" }), 50);
   }
 
   const ideasDelTema = ideas.filter((i) => i.temaId === temaId);
@@ -172,7 +186,7 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
           id="idea"
           aria-describedby="tip-idea"
           value={idea}
-          onChange={(e) => setIdea(e.target.value)}
+          onChange={(e) => escribir(e.target.value)}
           rows={7}
           placeholder={"Postres saludables para vender\nIngredientes saludables\nPostres sin horno\nCómo empacarlos bonito"}
           className="cuaderno w-full resize-y rounded-r-xl border border-l-0 border-border px-5 py-1 text-lg shadow-[0_2px_0_var(--border)] outline-none placeholder:text-[#b8adbf] focus:border-morado"
@@ -191,10 +205,7 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
                   key={m.id}
                   type="button"
                   aria-pressed={activo}
-                  onClick={() => {
-                    setTemaId(m.id);
-                    setTemaElegido(true);
-                  }}
+                  onClick={() => elegirTema(m.id)}
                   className={`rounded-full border-[1.5px] px-4 py-2 text-sm font-semibold transition ${
                     activo
                       ? "border-morado bg-morado text-white"
@@ -241,44 +252,18 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
           </div>
         </fieldset>
 
-        <div>
-          <button
-            type="button"
-            onClick={generar}
-            className="boton-principal text-lg"
-          >
-            Generar mi plantilla ✦
-          </button>
-        </div>
-      </section>
-
-      {/* Ideas para inspirarse, como una lista de lecturas */}
-      <section className="rounded-[2.5rem] bg-lila px-5 py-9 md:px-10 md:py-12">
-        <h2 className="text-[1.9rem] leading-tight md:text-4xl">¿Sin ideas? Elige una</h2>
-        <p className="mt-1 text-muted">
-          Ideas de {temaActual.tema.toLowerCase()}. Cambia la temática para ver otras.
+        <p role="status" className="flex items-center gap-2 font-mano text-2xl text-morado">
+          {ebook ? (
+            <>
+              ✦ Tu plantilla se armó sola.
+              <a href="#mi-ebook" className="underline decoration-amarillo decoration-2 underline-offset-4">
+                Verla
+              </a>
+            </>
+          ) : (
+            "✦ Empieza a escribir y tu plantilla se arma sola."
+          )}
         </p>
-        <ul className="mt-6 divide-y divide-[#ddd0e6]">
-          {ideasDelTema.map((i) => (
-            <li key={i.titulo}>
-              <button
-                type="button"
-                onClick={() => usarIdea(i)}
-                className="group flex w-full flex-col gap-1 py-4 text-left sm:flex-row sm:items-center sm:gap-6"
-              >
-                <span className="flex-1">
-                  <span className="block font-elegante text-xl group-hover:text-morado">
-                    {i.titulo}
-                  </span>
-                  <span className="block text-sm text-muted">{i.capitulos.join(", ")}</span>
-                </span>
-                <span className="mt-2 shrink-0 self-start rounded-full border-[1.5px] border-morado px-4 py-1.5 text-sm font-semibold text-morado transition group-hover:bg-morado group-hover:text-white sm:mt-0 sm:self-center">
-                  Usar idea
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
       </section>
 
       {/* La plantilla */}
@@ -286,7 +271,9 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
         <section id="mi-ebook" className="flex scroll-mt-6 flex-col gap-8">
           <div>
             <h2 className="text-[2.2rem] leading-tight md:text-5xl">Tu plantilla de ebook</h2>
-            <p className="mt-1 text-muted">Toca cualquier texto para cambiarlo a tu gusto.</p>
+            <p className="mt-1 text-muted">
+              Se arma sola con tu idea. Toca cualquier texto para cambiarlo a tu gusto.
+            </p>
           </div>
 
           <div
@@ -348,6 +335,35 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
           </div>
         </section>
       )}
+
+      {/* Ideas para inspirarse, como una lista de lecturas */}
+      <section className="rounded-[2.5rem] bg-lila px-5 py-9 md:px-10 md:py-12">
+        <h2 className="text-[1.9rem] leading-tight md:text-4xl">¿Sin ideas? Elige una</h2>
+        <p className="mt-1 text-muted">
+          Ideas de {temaActual.tema.toLowerCase()}. Cambia la temática para ver otras.
+        </p>
+        <ul className="mt-6 divide-y divide-[#ddd0e6]">
+          {ideasDelTema.map((i) => (
+            <li key={i.titulo}>
+              <button
+                type="button"
+                onClick={() => usarIdea(i)}
+                className="group flex w-full flex-col gap-1 py-4 text-left sm:flex-row sm:items-center sm:gap-6"
+              >
+                <span className="flex-1">
+                  <span className="block font-elegante text-xl group-hover:text-morado">
+                    {i.titulo}
+                  </span>
+                  <span className="block text-sm text-muted">{i.capitulos.join(", ")}</span>
+                </span>
+                <span className="mt-2 shrink-0 self-start rounded-full border-[1.5px] border-morado px-4 py-1.5 text-sm font-semibold text-morado transition group-hover:bg-morado group-hover:text-white sm:mt-0 sm:self-center">
+                  Usar idea
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }

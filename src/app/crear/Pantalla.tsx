@@ -15,7 +15,7 @@ export default function Pantalla({ ideaInicial }: { ideaInicial: IdeaEbook | nul
             Tu ebook ideal está por llegar
           </h1>
           <p className="max-w-2xl text-lg text-muted">
-            Escribe tu idea, elige la temática y te armamos una plantilla básica que puedes editar.
+            Escribe tu idea y mira cómo tu plantilla se arma sola mientras escribes. Después elige el diseño y cambia lo que quieras.
           </p>
         </div>
 
