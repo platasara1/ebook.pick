@@ -9,7 +9,16 @@ import {
   type IdeaEbook,
   type ModeloPlantilla,
 } from "@/content/ejemplo";
-import { disenos, MiniPortada, Paginas, Portada, type DisenoId, type Ebook } from "./Plantilla";
+import { leerDocumento } from "./leerDocumento";
+import {
+  disenos,
+  MiniPortada,
+  Paginas,
+  Portada,
+  type DisenoId,
+  type Ebook,
+  type ParteConImagen,
+} from "./Plantilla";
 
 function tituloDesdeIdea(idea: string, modelo: ModeloPlantilla) {
   const limpia = idea.trim().replace(/\s+/g, " ");
@@ -168,6 +177,76 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
     setTimeout(() => document.getElementById("mi-ebook")?.scrollIntoView({ behavior: "smooth" }), 50);
   }
 
+  // Subir un documento (PDF, Word o texto): lo leemos aquí mismo en el navegador y llenamos el ebook.
+  const [leyendo, setLeyendo] = useState(false);
+  const [errorDoc, setErrorDoc] = useState<string | null>(null);
+
+  async function subirDocumento(archivo: File | undefined) {
+    if (!archivo) return;
+    setErrorDoc(null);
+    setLeyendo(true);
+    try {
+      const doc = await leerDocumento(archivo);
+      const adivinado = temaElegido ? null : adivinarTema(`${doc.titulo}\n${doc.textoCompleto}`);
+      const tema = adivinado ?? temaId;
+      const modelo = modeloPorId(tema);
+      if (espera.current) clearTimeout(espera.current);
+      setTemaId(tema);
+      setIdea([doc.titulo, ...doc.capitulos.map((c) => c.titulo)].join("\n"));
+      setEbook({
+        modelo,
+        titulo: doc.titulo,
+        subtitulo: modelo.subtitulo,
+        autor: "Tu nombre",
+        introduccion: doc.introduccion || modelo.introduccion,
+        capitulos: doc.capitulos.length ? doc.capitulos : modelo.capitulos.map((c) => ({ ...c })),
+        cierre: doc.cierre || modelo.cierre,
+      });
+      setTimeout(() => document.getElementById("mi-ebook")?.scrollIntoView({ behavior: "smooth" }), 50);
+    } catch (e) {
+      setErrorDoc(e instanceof Error ? e.message : "No pudimos leer ese archivo. Prueba con otro.");
+    } finally {
+      setLeyendo(false);
+    }
+  }
+
+  function agregarCapitulo() {
+    setEbook((e) =>
+      e ? { ...e, capitulos: [...e.capitulos, { titulo: "Nuevo capítulo", texto: "Escribe aquí lo que vas a contar en este capítulo." }] } : e,
+    );
+  }
+
+  function quitarCapitulo(i: number) {
+    setEbook((e) => {
+      if (!e) return e;
+      const img = e.capitulos[i]?.imagen;
+      if (img) URL.revokeObjectURL(img);
+      return { ...e, capitulos: e.capitulos.filter((_, j) => j !== i) };
+    });
+  }
+
+  // Las imágenes de las páginas también se quedan solo en este navegador.
+  function cambiarImagen(parte: ParteConImagen, archivo: File | null) {
+    if (archivo && !archivo.type.startsWith("image/")) return;
+    const nueva = archivo ? URL.createObjectURL(archivo) : undefined;
+    setEbook((e) => {
+      if (!e) return e;
+      if (parte === "intro" || parte === "cierre") {
+        const clave = parte === "intro" ? "imagenIntro" : "imagenCierre";
+        if (e[clave]) URL.revokeObjectURL(e[clave]);
+        return { ...e, [clave]: nueva };
+      }
+      return {
+        ...e,
+        capitulos: e.capitulos.map((c, j) => {
+          if (j !== parte) return c;
+          if (c.imagen) URL.revokeObjectURL(c.imagen);
+          return { ...c, imagen: nueva };
+        }),
+      };
+    });
+  }
+
   const ideasDelTema = ideas.filter((i) => i.temaId === temaId);
 
   function cambiar<K extends keyof Ebook>(clave: K, valor: Ebook[K]) {
@@ -209,6 +288,31 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
           placeholder={"Postres saludables para vender\nIngredientes saludables\nPostres sin horno\nCómo empacarlos bonito"}
           className="cuaderno w-full resize-y rounded-r-xl border border-l-0 border-border px-5 py-1 text-lg shadow-[0_2px_0_var(--border)] outline-none placeholder:text-[#b8adbf] focus:border-morado"
         />
+        <div className="-mt-2 flex flex-col gap-2">
+          <div className="flex flex-wrap items-center gap-3">
+            <label
+              className={`inline-flex cursor-pointer items-center gap-2 rounded-full border-2 border-dashed border-morado/50 bg-white/70 px-5 py-2.5 font-semibold text-morado transition hover:border-morado focus-within:outline focus-within:outline-3 focus-within:outline-amarillo ${leyendo ? "pointer-events-none opacity-60" : ""}`}
+            >
+              📄 {leyendo ? "Leyendo tu documento…" : "Subir documento"}
+              <input
+                type="file"
+                accept=".pdf,.docx,.txt,.md,application/pdf,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                className="sr-only"
+                disabled={leyendo}
+                onChange={(e) => {
+                  subirDocumento(e.target.files?.[0]);
+                  e.target.value = "";
+                }}
+              />
+            </label>
+            <span className="text-sm text-muted">PDF, Word (.docx) o texto. Llenamos tu ebook con lo que tenga.</span>
+          </div>
+          {errorDoc && (
+            <p role="alert" className="text-sm font-semibold text-[#b0475f]">
+              {errorDoc}
+            </p>
+          )}
+        </div>
 
         <fieldset>
           <legend className="mb-4 flex items-baseline gap-3 font-elegante text-[1.75rem]">
@@ -353,6 +457,9 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
               diseno={diseno}
               cambiar={cambiar}
               cambiarCapitulo={cambiarCapitulo}
+              agregarCapitulo={agregarCapitulo}
+              quitarCapitulo={quitarCapitulo}
+              cambiarImagen={cambiarImagen}
             />
           </div>
         </section>

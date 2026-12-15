@@ -12,6 +12,8 @@ export type Ebook = {
   introduccion: string;
   capitulos: Capitulo[];
   cierre: string;
+  imagenIntro?: string;
+  imagenCierre?: string;
 };
 
 export type DisenoId =
@@ -316,16 +318,35 @@ const letras: Record<DisenoId, { titulo: string; texto: string }> = {
   divertido: { titulo: "font-titulos text-xl font-black", texto: "text-muted" },
 };
 
+// Forma de la imagen dentro de cada página, según el diseño.
+const formaImagen: Record<DisenoId, string> = {
+  clasico: "mx-auto aspect-[4/3] w-3/4 rounded-t-[999px]",
+  minimalista: "aspect-[16/9] w-full",
+  revista: "aspect-[16/9] w-full rounded-xl",
+  cuaderno: "mx-auto aspect-[4/3] w-11/12 rotate-1 border-8 border-b-[1.75rem] border-white shadow-md",
+  elegante: "mx-auto aspect-[4/5] w-1/2 rounded-t-[999px]",
+  bloques: "aspect-[16/9] w-full rounded-[1.5rem_2.5rem_1.5rem_2.5rem]",
+  divertido: "aspect-[16/9] w-full rounded-2xl border-2 border-foreground",
+};
+
+export type ParteConImagen = "intro" | "cierre" | number;
+
 export function Paginas({
   ebook,
   diseno,
   cambiar,
   cambiarCapitulo,
+  agregarCapitulo,
+  quitarCapitulo,
+  cambiarImagen,
 }: {
   ebook: Ebook;
   diseno: DisenoId;
   cambiar: Cambiar;
   cambiarCapitulo: CambiarCapitulo;
+  agregarCapitulo: () => void;
+  quitarCapitulo: (i: number) => void;
+  cambiarImagen: (parte: ParteConImagen, archivo: File | null) => void;
 }) {
   const l = letras[diseno];
   const texto = (etiqueta: string, valor: string, onChange: (v: string) => void) => (
@@ -334,13 +355,20 @@ export function Paginas({
       value={valor}
       onChange={(e) => onChange(e.target.value)}
       rows={3}
-      className={`${campo} resize-y ${l.texto}`}
+      className={`${campo} min-h-[5.5rem] resize-y [field-sizing:content] ${l.texto}`}
     />
   );
 
   return (
     <div className={`flex flex-col ${diseno === "minimalista" ? "gap-2" : "gap-5"}`}>
-      <Pagina diseno={diseno} etiqueta="Introducción" marca="i" numero={1}>
+      <Pagina
+        diseno={diseno}
+        etiqueta="Introducción"
+        marca="i"
+        numero={1}
+        imagen={ebook.imagenIntro}
+        onImagen={(f) => cambiarImagen("intro", f)}
+      >
         {texto("Introducción", ebook.introduccion, (v) => cambiar("introduccion", v))}
       </Pagina>
 
@@ -351,6 +379,9 @@ export function Paginas({
           etiqueta={`Capítulo ${i + 1}`}
           marca={String(i + 1).padStart(2, "0")}
           numero={i + 2}
+          imagen={c.imagen}
+          onImagen={(f) => cambiarImagen(i, f)}
+          onQuitar={ebook.capitulos.length > 1 ? () => quitarCapitulo(i) : undefined}
         >
           <input
             aria-label={`Título del capítulo ${i + 1}`}
@@ -362,9 +393,70 @@ export function Paginas({
         </Pagina>
       ))}
 
-      <Pagina diseno={diseno} etiqueta="Cierre" marca="✦" numero={ebook.capitulos.length + 2}>
+      <button
+        type="button"
+        onClick={agregarCapitulo}
+        className="rounded-2xl border-2 border-dashed border-morado/50 px-5 py-4 font-semibold text-morado transition hover:border-morado hover:bg-white"
+      >
+        ＋ Agregar capítulo
+      </button>
+
+      <Pagina
+        diseno={diseno}
+        etiqueta="Cierre"
+        marca="✦"
+        numero={ebook.capitulos.length + 2}
+        imagen={ebook.imagenCierre}
+        onImagen={(f) => cambiarImagen("cierre", f)}
+      >
         {texto("Cierre", ebook.cierre, (v) => cambiar("cierre", v))}
       </Pagina>
+    </div>
+  );
+}
+
+// Botones de cada página: poner o quitar imagen, y quitar el capítulo.
+function Controles({
+  etiqueta,
+  imagen,
+  onImagen,
+  onQuitar,
+  centrado,
+}: {
+  etiqueta: string;
+  imagen?: string;
+  onImagen: (archivo: File | null) => void;
+  onQuitar?: () => void;
+  centrado: boolean;
+}) {
+  const boton =
+    "rounded-full border border-border bg-white/80 px-3 py-1 text-xs font-semibold text-muted transition hover:border-morado hover:text-foreground";
+  return (
+    <div className={`flex flex-wrap items-center gap-2 px-2 pt-2 ${centrado ? "justify-center" : ""}`}>
+      <label className={`${boton} cursor-pointer focus-within:outline focus-within:outline-3 focus-within:outline-amarillo`}>
+        📷 {imagen ? "Cambiar imagen" : "Agregar imagen"}
+        <span className="sr-only"> en {etiqueta}</span>
+        <input
+          type="file"
+          accept="image/*"
+          className="sr-only"
+          onChange={(e) => {
+            const archivo = e.target.files?.[0];
+            if (archivo) onImagen(archivo);
+            e.target.value = "";
+          }}
+        />
+      </label>
+      {imagen && (
+        <button type="button" onClick={() => onImagen(null)} className={boton}>
+          Quitar imagen
+        </button>
+      )}
+      {onQuitar && (
+        <button type="button" onClick={onQuitar} className={boton} aria-label={`Quitar ${etiqueta}`}>
+          ✕ Quitar capítulo
+        </button>
+      )}
     </div>
   );
 }
@@ -374,22 +466,38 @@ function Pagina({
   etiqueta,
   marca,
   numero,
+  imagen,
+  onImagen,
+  onQuitar,
   children,
 }: {
   diseno: DisenoId;
   etiqueta: string;
   marca: string;
   numero: number;
+  imagen?: string;
+  onImagen: (archivo: File | null) => void;
+  onQuitar?: () => void;
   children: React.ReactNode;
 }) {
+  const centrado = diseno === "clasico" || diseno === "elegante";
   const num = <span className="self-end px-2 pt-1 text-xs text-muted">{numero}</span>;
+  const foto = imagen ? (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={imagen} alt={`Imagen de ${etiqueta}`} className={`my-2 object-cover ${formaImagen[diseno]}`} />
+  ) : null;
+  const controles = (
+    <Controles etiqueta={etiqueta} imagen={imagen} onImagen={onImagen} onQuitar={onQuitar} centrado={centrado} />
+  );
 
   switch (diseno) {
     case "minimalista":
       return (
         <article className="flex flex-col gap-1 border-t border-border pb-2 pt-6">
           <span className="px-2 text-[11px] font-semibold uppercase tracking-[0.3em] text-muted">{etiqueta}</span>
+          {foto}
           {children}
+          {controles}
           {num}
         </article>
       );
@@ -402,7 +510,9 @@ function Pagina({
           </span>
           <div className="flex min-w-0 flex-col gap-1">
             <span className="px-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-morado">{etiqueta}</span>
+            {foto}
             {children}
+            {controles}
             {num}
           </div>
         </article>
@@ -417,7 +527,9 @@ function Pagina({
             aria-hidden="true"
           />
           <span className="px-2 font-mano text-xl font-bold text-morado">{etiqueta} ♡</span>
+          {foto}
           {children}
+          {controles}
           {num}
         </article>
       );
@@ -426,7 +538,9 @@ function Pagina({
       return (
         <article className="flex flex-col items-center gap-1 rounded-t-[3rem] border border-border bg-white px-6 pb-6 pt-8">
           <span className="text-[11px] uppercase tracking-[0.35em] text-morado">{etiqueta}</span>
+          {foto}
           {children}
+          {controles}
           <span className="font-elegante text-morado" aria-hidden="true">
             — ❦ —
           </span>
@@ -443,7 +557,11 @@ function Pagina({
             aria-hidden="true"
           />
           <span className="relative px-2 font-mano text-xl font-bold text-morado">{etiqueta}</span>
-          <div className="relative flex flex-col gap-1">{children}</div>
+          <div className="relative flex flex-col gap-1">
+            {foto}
+            {children}
+            {controles}
+          </div>
           {num}
         </article>
       );
@@ -454,7 +572,9 @@ function Pagina({
           <span className="absolute -top-3.5 left-4 -rotate-2 rounded-full border-2 border-foreground bg-amarillo px-3 py-0.5 text-sm font-bold">
             ✦ {etiqueta}
           </span>
+          {foto}
           {children}
+          {controles}
           {num}
         </article>
       );
@@ -463,7 +583,9 @@ function Pagina({
       return (
         <article className="flex flex-col items-center gap-1 rounded-t-[999px] border border-border bg-white px-6 pb-4 pt-12">
           <span className="font-mano text-2xl font-bold text-morado">{etiqueta}</span>
+          {foto}
           {children}
+          {controles}
           <span className="pt-1 text-xs text-muted">{numero}</span>
         </article>
       );
