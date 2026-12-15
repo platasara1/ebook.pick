@@ -11,7 +11,7 @@ export default function Pantalla({ ideaInicial }: { ideaInicial: IdeaEbook | nul
 
       <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-8 px-5 pb-20 md:px-8">
         <div className="flex flex-col gap-4 pt-6 md:pt-10">
-          <h1 className="text-[2.4rem] font-extrabold leading-[1.05] md:text-6xl">
+          <h1 className="text-[2.5rem] leading-[1.05] md:text-6xl">
             Tu ebook ideal está por llegar
           </h1>
           <p className="max-w-2xl text-lg text-muted">

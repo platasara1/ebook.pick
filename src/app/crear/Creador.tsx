@@ -159,7 +159,8 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
       {/* Escribe tu idea, en una hoja de cuaderno */}
       <section className="flex flex-col gap-6">
         <div>
-          <label htmlFor="idea" className="font-titulos text-2xl font-bold">
+          <label htmlFor="idea" className="flex items-baseline gap-3 font-elegante text-[1.75rem]">
+            <span className="font-mano text-4xl leading-none text-morado" aria-hidden="true">1.</span>
             Escribe tu idea
           </label>
           <p id="tip-idea" className="mt-1 text-muted">
@@ -178,7 +179,10 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
         />
 
         <fieldset>
-          <legend className="mb-3 font-titulos text-lg font-bold">Temática</legend>
+          <legend className="mb-4 flex items-baseline gap-3 font-elegante text-[1.75rem]">
+            <span className="font-mano text-4xl leading-none text-morado" aria-hidden="true">2.</span>
+            Elige la temática
+          </legend>
           <div className="flex flex-wrap gap-2">
             {modelos.map((m) => {
               const activo = m.id === temaId;
@@ -191,10 +195,10 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
                     setTemaId(m.id);
                     setTemaElegido(true);
                   }}
-                  className={`rounded-full border-2 px-4 py-2 text-sm font-semibold transition ${
+                  className={`rounded-full border-[1.5px] px-4 py-2 text-sm font-semibold transition ${
                     activo
-                      ? "border-foreground bg-foreground text-white"
-                      : "border-border text-muted hover:border-morado hover:text-foreground"
+                      ? "border-morado bg-morado text-white"
+                      : "border-border bg-white/70 text-muted hover:border-morado hover:text-foreground"
                   }`}
                 >
                   {m.emoji} {m.tema}
@@ -205,7 +209,10 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
         </fieldset>
 
         <fieldset>
-          <legend className="font-titulos text-lg font-bold">Diseño</legend>
+          <legend className="flex items-baseline gap-3 font-elegante text-[1.75rem]">
+            <span className="font-mano text-4xl leading-none text-morado" aria-hidden="true">3.</span>
+            Elige el diseño
+          </legend>
           <p className="mb-3 text-sm text-muted">
             Los colores son los de tu temática. Elige cómo se acomoda tu ebook (puedes cambiarlo
             después).
@@ -220,10 +227,10 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
                   aria-pressed={activo}
                   onClick={() => setDiseno(d.id)}
                   title={d.descripcion}
-                  className={`flex flex-col items-center gap-2 rounded-2xl border-2 p-2 text-sm font-semibold transition ${
+                  className={`flex flex-col items-center gap-2 rounded-2xl border-[1.5px] p-2 text-sm font-semibold transition ${
                     activo
-                      ? "border-morado bg-card text-foreground"
-                      : "border-transparent text-muted hover:border-border hover:text-foreground"
+                      ? "border-morado bg-white text-foreground shadow-[0_10px_24px_-14px_rgba(94,76,133,0.6)]"
+                      : "border-transparent text-muted hover:border-border hover:bg-white/60 hover:text-foreground"
                   }`}
                 >
                   <MiniPortada diseno={d.id} portada={temaActual.portada} />
@@ -238,20 +245,20 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
           <button
             type="button"
             onClick={generar}
-            className="rounded-full bg-morado px-8 py-4 text-lg font-bold text-white shadow-[0_6px_0_#5e4c85] transition hover:translate-y-0.5 hover:shadow-[0_4px_0_#5e4c85]"
+            className="boton-principal text-lg"
           >
-            Generar mi plantilla
+            Generar mi plantilla ✦
           </button>
         </div>
       </section>
 
       {/* Ideas para inspirarse, como una lista de lecturas */}
-      <section className="rounded-[2rem] bg-card px-5 py-8 md:px-10 md:py-10">
-        <h2 className="text-2xl font-extrabold md:text-3xl">¿Sin ideas? Elige una</h2>
+      <section className="rounded-[2.5rem] bg-lila px-5 py-9 md:px-10 md:py-12">
+        <h2 className="text-[1.9rem] leading-tight md:text-4xl">¿Sin ideas? Elige una</h2>
         <p className="mt-1 text-muted">
           Ideas de {temaActual.tema.toLowerCase()}. Cambia la temática para ver otras.
         </p>
-        <ul className="mt-6 divide-y divide-border">
+        <ul className="mt-6 divide-y divide-[#ddd0e6]">
           {ideasDelTema.map((i) => (
             <li key={i.titulo}>
               <button
@@ -260,12 +267,12 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
                 className="group flex w-full flex-col gap-1 py-4 text-left sm:flex-row sm:items-center sm:gap-6"
               >
                 <span className="flex-1">
-                  <span className="block font-titulos text-lg font-bold group-hover:text-morado">
+                  <span className="block font-elegante text-xl group-hover:text-morado">
                     {i.titulo}
                   </span>
                   <span className="block text-sm text-muted">{i.capitulos.join(", ")}</span>
                 </span>
-                <span className="mt-2 shrink-0 self-start rounded-full border-2 border-foreground px-4 py-1.5 text-sm font-semibold group-hover:bg-foreground group-hover:text-white sm:mt-0 sm:self-center">
+                <span className="mt-2 shrink-0 self-start rounded-full border-[1.5px] border-morado px-4 py-1.5 text-sm font-semibold text-morado transition group-hover:bg-morado group-hover:text-white sm:mt-0 sm:self-center">
                   Usar idea
                 </span>
               </button>
@@ -278,7 +285,7 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
       {ebook && (
         <section id="mi-ebook" className="flex scroll-mt-6 flex-col gap-8">
           <div>
-            <h2 className="text-3xl font-extrabold md:text-4xl">Tu plantilla de ebook</h2>
+            <h2 className="text-[2.2rem] leading-tight md:text-5xl">Tu plantilla de ebook</h2>
             <p className="mt-1 text-muted">Toca cualquier texto para cambiarlo a tu gusto.</p>
           </div>
 
@@ -294,10 +301,10 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
                 role="radio"
                 aria-checked={d.id === diseno}
                 onClick={() => setDiseno(d.id)}
-                className={`shrink-0 rounded-full border-2 px-4 py-1.5 text-sm font-semibold transition ${
+                className={`shrink-0 rounded-full border-[1.5px] px-4 py-1.5 text-sm font-semibold transition ${
                   d.id === diseno
-                    ? "border-foreground bg-foreground text-white"
-                    : "border-border text-muted hover:border-morado hover:text-foreground"
+                    ? "border-morado bg-morado text-white"
+                    : "border-border bg-white/70 text-muted hover:border-morado hover:text-foreground"
                 }`}
               >
                 {d.nombre}
@@ -309,7 +316,7 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
             <div className="flex flex-col gap-4 md:sticky md:top-6">
               <Portada ebook={ebook} diseno={diseno} cambiar={cambiar} imagen={imagen} />
               <div className="flex flex-wrap items-center justify-center gap-2">
-                <label className="cursor-pointer rounded-full bg-morado px-5 py-2.5 text-sm font-bold text-white shadow-[0_4px_0_#5e4c85] transition focus-within:outline focus-within:outline-3 focus-within:outline-amarillo hover:translate-y-0.5 hover:shadow-[0_2px_0_#5e4c85]">
+                <label className="boton-principal cursor-pointer px-5 py-2.5 text-sm focus-within:outline focus-within:outline-3 focus-within:outline-amarillo">
                   📷 {imagen ? "Cambiar imagen" : "Agregar imagen"}
                   <input
                     type="file"
