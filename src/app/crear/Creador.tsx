@@ -279,16 +279,7 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
             será un capítulo.
           </p>
         </div>
-        <textarea
-          id="idea"
-          aria-describedby="tip-idea"
-          value={idea}
-          onChange={(e) => escribir(e.target.value)}
-          rows={7}
-          placeholder={"Postres saludables para vender\nIngredientes saludables\nPostres sin horno\nCómo empacarlos bonito"}
-          className="cuaderno w-full resize-y rounded-r-xl border border-l-0 border-border px-5 py-1 text-lg shadow-[0_2px_0_var(--border)] outline-none placeholder:text-[#b8adbf] focus:border-morado"
-        />
-        <div className="-mt-2 flex flex-col gap-2">
+        <div className="flex flex-col gap-2">
           <div className="flex flex-wrap items-center gap-3">
             <label
               className={`inline-flex cursor-pointer items-center gap-2 rounded-full border-2 border-dashed border-morado/50 bg-white/70 px-5 py-2.5 font-semibold text-morado transition hover:border-morado focus-within:outline focus-within:outline-3 focus-within:outline-amarillo ${leyendo ? "pointer-events-none opacity-60" : ""}`}
@@ -305,7 +296,7 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
                 }}
               />
             </label>
-            <span className="text-sm text-muted">PDF, Word (.docx) o texto. Llenamos tu ebook con lo que tenga.</span>
+            <span className="text-sm text-muted">¿Ya lo tienes escrito? Sube tu PDF, Word o texto y lo llenamos solo.</span>
           </div>
           {errorDoc && (
             <p role="alert" className="text-sm font-semibold text-[#b0475f]">
@@ -313,6 +304,15 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
             </p>
           )}
         </div>
+        <textarea
+          id="idea"
+          aria-describedby="tip-idea"
+          value={idea}
+          onChange={(e) => escribir(e.target.value)}
+          rows={7}
+          placeholder={"Postres saludables para vender\nIngredientes saludables\nPostres sin horno\nCómo empacarlos bonito"}
+          className="cuaderno w-full resize-y rounded-r-xl border border-l-0 border-border px-5 py-1 text-lg shadow-[0_2px_0_var(--border)] outline-none placeholder:text-[#b8adbf] focus:border-morado"
+        />
 
         <fieldset>
           <legend className="mb-4 flex items-baseline gap-3 font-elegante text-[1.75rem]">
