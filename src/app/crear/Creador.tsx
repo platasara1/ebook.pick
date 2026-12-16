@@ -14,6 +14,7 @@ import { leerDocumento } from "./leerDocumento";
 import { guardarEbook } from "./acciones";
 import type { DatosEbook, EbookGuardado } from "./guardado";
 import BarraTexto from "./BarraTexto";
+import { medir } from "@/lib/medir";
 import BotonPublicar from "./BotonPublicar";
 import Personalizar from "./Personalizar";
 import {
@@ -217,6 +218,7 @@ export default function Creador({
     }
     if (espera.current) clearTimeout(espera.current);
     construir(idea, temaId, temaElegido);
+    medir("ebook_generado", { tema: temaId });
     setTimeout(
       () =>
         document
@@ -408,6 +410,7 @@ export default function Creador({
     try {
       const r = await guardarEbook(ebookId, datos);
       if ("error" in r) throw new Error(r.error);
+      medir("ebook_guardado", { nuevo: !ebookId, diseno });
       setEbookId(r.id);
       setGuardando("listo");
       // La dirección cambia a la de este ebook, para poder volver a abrirlo.

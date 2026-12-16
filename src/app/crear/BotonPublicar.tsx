@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { medir } from "@/lib/medir";
 import { despublicarEbook, publicarEbook } from "./acciones";
 
 const RECUERDO = "ebookpick-autor";
@@ -33,6 +34,7 @@ export default function BotonPublicar({
       const r = await publicarEbook(id, nombre);
       if ("error" in r) return setError(r.error);
       localStorage.setItem(RECUERDO, nombre.trim());
+      medir("ebook_publicado");
       setPublicado(true);
       setPidiendo(false);
     });

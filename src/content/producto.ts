@@ -11,21 +11,25 @@ export const producto = {
   pasos: [
     {
       titulo: "Escribe tu idea",
-      texto: "Cuéntanos con tus palabras de qué te gustaría tu ebook, aunque sea una idea suelta.",
+      texto:
+        "Cuéntanos con tus palabras de qué te gustaría tu ebook, aunque sea una idea suelta.",
     },
     {
       titulo: "Elige tu diseño",
-      texto: "Recibe tu ebook organizado por capítulos y escoge entre 12 diseños de plantilla.",
+      texto:
+        "Recibe tu ebook organizado por capítulos y escoge entre 12 diseños de plantilla.",
     },
     {
       titulo: "Guárdalo en Mis ebooks",
-      texto: "Guarda tu idea y encuentra las plantillas de tus ebooks hechas a tu gusto.",
+      texto:
+        "Guarda tu idea y encuentra las plantillas de tus ebooks hechas a tu gusto.",
     },
   ],
   beneficios: [
     {
       titulo: "Adiós a la página en blanco",
-      texto: "Empiezas desde \"no sé qué hacer\" y sales con una idea clara para tu ebook.",
+      texto:
+        'Empiezas desde "no sé qué hacer" y sales con una idea clara para tu ebook.',
     },
     {
       titulo: "Diseño sin ser diseñador",
@@ -33,7 +37,8 @@ export const producto = {
     },
     {
       titulo: "Todo en un solo lugar",
-      texto: "Tus ideas y tus ebooks quedan guardados en Mis ebooks para seguir cuando quieras.",
+      texto:
+        "Tus ideas y tus ebooks quedan guardados en Mis ebooks para seguir cuando quieras.",
     },
   ],
   // Colores de la marca (de la ficha): morado y amarillo.

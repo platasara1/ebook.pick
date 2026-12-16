@@ -31,9 +31,7 @@ export async function listarPublicos(): Promise<EbookPublico[]> {
   }));
 }
 
-export async function leerPublico(
-  id: string,
-): Promise<{
+export async function leerPublico(id: string): Promise<{
   id: string;
   titulo: string;
   autor: string;

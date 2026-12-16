@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect } from "react";
+import { medir } from "@/lib/medir";
 import {
   EstiloContext,
   Paginas,
@@ -13,6 +15,10 @@ const nada = () => {};
 
 // Muestra un ebook publicado tal como lo diseñó su autor, pero sin nada para editar.
 export default function LectorEbook({ datos }: { datos: DatosLectura }) {
+  useEffect(() => {
+    medir("ebook_leido", { diseno: datos.diseno });
+  }, [datos.diseno]);
+
   const ebook: Ebook = {
     ...datos.ebook,
     modelo: {
