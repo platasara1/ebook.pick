@@ -495,155 +495,163 @@ export default function Creador({
 
   return (
     <div className={`flex flex-col gap-16 ${seleccion ? "pb-64" : ""}`}>
-      {/* Escribe tu idea, en una hoja de cuaderno */}
-      <section className="flex flex-col gap-6">
-        <div>
-          <label
-            htmlFor="idea"
-            className="flex items-baseline gap-3 font-elegante text-[1.75rem]"
-          >
-            <span
-              className="font-mano text-4xl leading-none text-morado"
-              aria-hidden="true"
-            >
-              1.
-            </span>
-            Escribe tu idea
-          </label>
-          <p id="tip-idea" className="mt-1 text-muted">
-            Pon el título en la primera línea y un tema por línea (o separados
-            por comas). Cada tema será un capítulo.
-          </p>
-        </div>
-        <div className="flex flex-col gap-2">
-          <div className="flex flex-wrap items-center gap-3">
-            <label
-              className={`inline-flex cursor-pointer items-center gap-2 rounded-full border-2 border-dashed border-morado/50 bg-white/70 px-5 py-2.5 font-semibold text-morado transition hover:border-morado focus-within:outline focus-within:outline-3 focus-within:outline-amarillo ${leyendo ? "pointer-events-none opacity-60" : ""}`}
-            >
-              📄 {leyendo ? "Leyendo tu documento…" : "Subir documento"}
-              <input
-                type="file"
-                accept=".pdf,.docx,.txt,.md,application/pdf,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-                className="sr-only"
-                disabled={leyendo}
-                onChange={(e) => {
-                  subirDocumento(e.target.files?.[0]);
-                  e.target.value = "";
-                }}
-              />
-            </label>
-            <span className="text-sm text-muted">
-              ¿Ya lo tienes escrito? Sube tu PDF, Word o texto y lo llenamos
-              solo.
-            </span>
-          </div>
-          {errorDoc && (
-            <p role="alert" className="text-sm font-semibold text-[#b0475f]">
-              {errorDoc}
-            </p>
-          )}
-        </div>
-        <textarea
-          id="idea"
-          aria-describedby="tip-idea"
-          value={idea}
-          onChange={(e) => escribir(e.target.value)}
-          rows={7}
-          placeholder={
-            "Postres saludables para vender\nIngredientes saludables\nPostres sin horno\nCómo empacarlos bonito"
-          }
-          className="cuaderno w-full resize-y rounded-r-xl border border-l-0 border-border px-5 py-1 text-lg shadow-[0_2px_0_var(--border)] outline-none placeholder:text-[#b8adbf] focus:border-morado"
-        />
-
-        <fieldset>
-          <legend className="mb-4 flex items-baseline gap-3 font-elegante text-[1.75rem]">
-            <span
-              className="font-mano text-4xl leading-none text-morado"
-              aria-hidden="true"
-            >
-              2.
-            </span>
-            Elige la temática
-          </legend>
-          <div className="flex flex-wrap gap-2">
-            {modelos.map((m) => {
-              const activo = m.id === temaId;
-              return (
-                <button
-                  key={m.id}
-                  type="button"
-                  aria-pressed={activo}
-                  onClick={() => elegirTema(m.id)}
-                  className={`rounded-full border-[1.5px] px-4 py-2 text-sm font-semibold transition ${
-                    activo
-                      ? "border-morado bg-morado text-white"
-                      : "border-border bg-white/70 text-muted hover:border-morado hover:text-foreground"
-                  }`}
+      {/* Al editar un ebook guardado vamos directo a la plantilla */}
+      {!guardado && (
+        <>
+          {/* Escribe tu idea, en una hoja de cuaderno */}
+          <section className="flex flex-col gap-6">
+            <div>
+              <label
+                htmlFor="idea"
+                className="flex items-baseline gap-3 font-elegante text-[1.75rem]"
+              >
+                <span
+                  className="font-mano text-4xl leading-none text-morado"
+                  aria-hidden="true"
                 >
-                  {m.emoji} {m.tema}
-                </button>
-              );
-            })}
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend className="flex items-baseline gap-3 font-elegante text-[1.75rem]">
-            <span
-              className="font-mano text-4xl leading-none text-morado"
-              aria-hidden="true"
-            >
-              3.
-            </span>
-            Elige el diseño
-          </legend>
-          <p className="mb-3 text-sm text-muted">
-            Los colores son los de tu temática. Elige cómo se acomoda tu ebook
-            (puedes cambiarlo después).
-          </p>
-          <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6">
-            {disenos.map((d) => {
-              const activo = d.id === diseno;
-              return (
-                <button
-                  key={d.id}
-                  type="button"
-                  aria-pressed={activo}
-                  onClick={() => setDiseno(d.id)}
-                  title={d.descripcion}
-                  className={`flex flex-col items-center gap-2 rounded-2xl border-[1.5px] p-2 text-sm font-semibold transition ${
-                    activo
-                      ? "border-morado bg-white text-foreground shadow-[0_10px_24px_-14px_rgba(94,76,133,0.6)]"
-                      : "border-transparent text-muted hover:border-border hover:bg-white/60 hover:text-foreground"
-                  }`}
+                  1.
+                </span>
+                Escribe tu idea
+              </label>
+              <p id="tip-idea" className="mt-1 text-muted">
+                Pon el título en la primera línea y un tema por línea (o
+                separados por comas). Cada tema será un capítulo.
+              </p>
+            </div>
+            <div className="flex flex-col gap-2">
+              <div className="flex flex-wrap items-center gap-3">
+                <label
+                  className={`inline-flex cursor-pointer items-center gap-2 rounded-full border-2 border-dashed border-morado/50 bg-white/70 px-5 py-2.5 font-semibold text-morado transition hover:border-morado focus-within:outline focus-within:outline-3 focus-within:outline-amarillo ${leyendo ? "pointer-events-none opacity-60" : ""}`}
                 >
-                  <MiniPortada diseno={d.id} portada={temaActual.portada} />
-                  {d.nombre}
-                </button>
-              );
-            })}
-          </div>
-        </fieldset>
+                  📄 {leyendo ? "Leyendo tu documento…" : "Subir documento"}
+                  <input
+                    type="file"
+                    accept=".pdf,.docx,.txt,.md,application/pdf,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                    className="sr-only"
+                    disabled={leyendo}
+                    onChange={(e) => {
+                      subirDocumento(e.target.files?.[0]);
+                      e.target.value = "";
+                    }}
+                  />
+                </label>
+                <span className="text-sm text-muted">
+                  ¿Ya lo tienes escrito? Sube tu PDF, Word o texto y lo llenamos
+                  solo.
+                </span>
+              </div>
+              {errorDoc && (
+                <p
+                  role="alert"
+                  className="text-sm font-semibold text-[#b0475f]"
+                >
+                  {errorDoc}
+                </p>
+              )}
+            </div>
+            <textarea
+              id="idea"
+              aria-describedby="tip-idea"
+              value={idea}
+              onChange={(e) => escribir(e.target.value)}
+              rows={7}
+              placeholder={
+                "Postres saludables para vender\nIngredientes saludables\nPostres sin horno\nCómo empacarlos bonito"
+              }
+              className="cuaderno w-full resize-y rounded-r-xl border border-l-0 border-border px-5 py-1 text-lg shadow-[0_2px_0_var(--border)] outline-none placeholder:text-[#b8adbf] focus:border-morado"
+            />
 
-        <div className="flex flex-col items-start gap-3">
-          <button
-            type="button"
-            onClick={generarAhora}
-            className="boton-principal text-lg"
-          >
-            Genera ebook ✦
-          </button>
-          <p role="status" className="font-mano text-xl text-morado">
-            {esEjemplo
-              ? `Abajo tienes una plantilla de ejemplo de ${temaActual.tema.toLowerCase()}. Escribe tu idea para hacerla tuya.`
-              : ebook
-                ? "Tu plantilla también se arma sola mientras escribes."
-                : idea.trim().length > 0 && idea.trim().length < 3
-                  ? "Escribe un poquito más de tu idea."
-                  : "Escribe tu idea arriba y tócalo, o mira cómo se arma sola."}
-          </p>
-        </div>
-      </section>
+            <fieldset>
+              <legend className="mb-4 flex items-baseline gap-3 font-elegante text-[1.75rem]">
+                <span
+                  className="font-mano text-4xl leading-none text-morado"
+                  aria-hidden="true"
+                >
+                  2.
+                </span>
+                Elige la temática
+              </legend>
+              <div className="flex flex-wrap gap-2">
+                {modelos.map((m) => {
+                  const activo = m.id === temaId;
+                  return (
+                    <button
+                      key={m.id}
+                      type="button"
+                      aria-pressed={activo}
+                      onClick={() => elegirTema(m.id)}
+                      className={`rounded-full border-[1.5px] px-4 py-2 text-sm font-semibold transition ${
+                        activo
+                          ? "border-morado bg-morado text-white"
+                          : "border-border bg-white/70 text-muted hover:border-morado hover:text-foreground"
+                      }`}
+                    >
+                      {m.emoji} {m.tema}
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend className="flex items-baseline gap-3 font-elegante text-[1.75rem]">
+                <span
+                  className="font-mano text-4xl leading-none text-morado"
+                  aria-hidden="true"
+                >
+                  3.
+                </span>
+                Elige el diseño
+              </legend>
+              <p className="mb-3 text-sm text-muted">
+                Los colores son los de tu temática. Elige cómo se acomoda tu
+                ebook (puedes cambiarlo después).
+              </p>
+              <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6">
+                {disenos.map((d) => {
+                  const activo = d.id === diseno;
+                  return (
+                    <button
+                      key={d.id}
+                      type="button"
+                      aria-pressed={activo}
+                      onClick={() => setDiseno(d.id)}
+                      title={d.descripcion}
+                      className={`flex flex-col items-center gap-2 rounded-2xl border-[1.5px] p-2 text-sm font-semibold transition ${
+                        activo
+                          ? "border-morado bg-white text-foreground shadow-[0_10px_24px_-14px_rgba(94,76,133,0.6)]"
+                          : "border-transparent text-muted hover:border-border hover:bg-white/60 hover:text-foreground"
+                      }`}
+                    >
+                      <MiniPortada diseno={d.id} portada={temaActual.portada} />
+                      {d.nombre}
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
+
+            <div className="flex flex-col items-start gap-3">
+              <button
+                type="button"
+                onClick={generarAhora}
+                className="boton-principal text-lg"
+              >
+                Genera ebook ✦
+              </button>
+              <p role="status" className="font-mano text-xl text-morado">
+                {esEjemplo
+                  ? `Abajo tienes una plantilla de ejemplo de ${temaActual.tema.toLowerCase()}. Escribe tu idea para hacerla tuya.`
+                  : ebook
+                    ? "Tu plantilla también se arma sola mientras escribes."
+                    : idea.trim().length > 0 && idea.trim().length < 3
+                      ? "Escribe un poquito más de tu idea."
+                      : "Escribe tu idea arriba y tócalo, o mira cómo se arma sola."}
+              </p>
+            </div>
+          </section>
+        </>
+      )}
 
       {/* La plantilla */}
       {vista && (
@@ -842,39 +850,43 @@ export default function Creador({
           document.body,
         )}
 
-      {/* Ideas para inspirarse, como una lista de lecturas */}
-      <section className="rounded-[2.5rem] bg-lila px-5 py-9 md:px-10 md:py-12">
-        <h2 className="text-[1.9rem] leading-tight md:text-4xl">
-          ¿Sin ideas? Elige una
-        </h2>
-        <p className="mt-1 text-muted">
-          Ideas de {temaActual.tema.toLowerCase()}. Cambia la temática para ver
-          otras.
-        </p>
-        <ul className="mt-6 divide-y divide-[#ddd0e6]">
-          {ideasDelTema.map((i) => (
-            <li key={i.titulo}>
-              <button
-                type="button"
-                onClick={() => usarIdea(i)}
-                className="group flex w-full flex-col gap-1 py-4 text-left sm:flex-row sm:items-center sm:gap-6"
-              >
-                <span className="flex-1">
-                  <span className="block font-elegante text-xl group-hover:text-morado">
-                    {i.titulo}
-                  </span>
-                  <span className="block text-sm text-muted">
-                    {i.capitulos.join(", ")}
-                  </span>
-                </span>
-                <span className="mt-2 shrink-0 self-start rounded-full border-[1.5px] border-morado px-4 py-1.5 text-sm font-semibold text-morado transition group-hover:bg-morado group-hover:text-white sm:mt-0 sm:self-center">
-                  Usar idea
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {!guardado && (
+        <>
+          {/* Ideas para inspirarse, como una lista de lecturas */}
+          <section className="rounded-[2.5rem] bg-lila px-5 py-9 md:px-10 md:py-12">
+            <h2 className="text-[1.9rem] leading-tight md:text-4xl">
+              ¿Sin ideas? Elige una
+            </h2>
+            <p className="mt-1 text-muted">
+              Ideas de {temaActual.tema.toLowerCase()}. Cambia la temática para
+              ver otras.
+            </p>
+            <ul className="mt-6 divide-y divide-[#ddd0e6]">
+              {ideasDelTema.map((i) => (
+                <li key={i.titulo}>
+                  <button
+                    type="button"
+                    onClick={() => usarIdea(i)}
+                    className="group flex w-full flex-col gap-1 py-4 text-left sm:flex-row sm:items-center sm:gap-6"
+                  >
+                    <span className="flex-1">
+                      <span className="block font-elegante text-xl group-hover:text-morado">
+                        {i.titulo}
+                      </span>
+                      <span className="block text-sm text-muted">
+                        {i.capitulos.join(", ")}
+                      </span>
+                    </span>
+                    <span className="mt-2 shrink-0 self-start rounded-full border-[1.5px] border-morado px-4 py-1.5 text-sm font-semibold text-morado transition group-hover:bg-morado group-hover:text-white sm:mt-0 sm:self-center">
+                      Usar idea
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </>
+      )}
     </div>
   );
 }
