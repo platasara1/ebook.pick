@@ -8,7 +8,19 @@ export default async function proxy(request: NextRequest) {
 
   // Sin cuenta, solo se ve la pantalla de inicio con el cuadro para entrar.
   if (pathname.startsWith("/crear") && !session.user) {
-    return handleAuthkitHeaders(request, headers, { redirect: "/#entrar" });
+    const respuesta = handleAuthkitHeaders(request, headers, {
+      redirect: "/#entrar",
+    });
+    // Recordamos la idea que tocó para llevarla ahí después de entrar.
+    if (pathname.startsWith("/crear/idea/")) {
+      respuesta.cookies.set("volver", pathname, {
+        path: "/",
+        maxAge: 60 * 30,
+        httpOnly: true,
+        sameSite: "lax",
+      });
+    }
+    return respuesta;
   }
   // Con cuenta, la pantalla de inicio te lleva directo a crear.
   if (pathname === "/" && session.user) {
