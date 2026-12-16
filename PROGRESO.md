@@ -21,5 +21,5 @@ Cada idea pasa por `/coding-agent` y su prompt queda en la carpeta `prompts/`.
 
 ## Notas
 
-- Capa 2: login con WorkOS (correo y Google) solo para "Mi cuenta"; el resto de la página sigue abierta. Falta probarlo en el link publicado.
+- Capa 2: primero se entra con WorkOS (Google o correo) y después se abre la página para crear el ebook.
 

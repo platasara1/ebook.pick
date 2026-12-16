@@ -8,7 +8,7 @@ export async function GET(request: NextRequest) {
   const correo = request.nextUrl.searchParams.get("correo")?.trim() || undefined;
   const conGoogle = request.nextUrl.searchParams.get("con") === "google";
 
-  const url = new URL(await getSignInUrl({ loginHint: correo, returnTo: "/mi-cuenta" }));
+  const url = new URL(await getSignInUrl({ loginHint: correo, returnTo: "/crear" }));
   if (conGoogle) url.searchParams.set("provider", "GoogleOAuth");
   redirect(url.toString());
 }

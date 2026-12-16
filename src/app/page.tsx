@@ -20,10 +20,8 @@ export default function Home() {
             <p className="max-w-[32rem] text-lg leading-relaxed text-muted">
               {producto.subtitulo}
             </p>
+            <Entrar />
             <div className="flex flex-wrap items-center gap-5 pt-2">
-              <Link href="/crear" className="boton-principal text-lg">
-                {producto.botonPrincipal}
-              </Link>
               <a
                 href="#como-funciona"
                 className="font-semibold underline decoration-amarillo decoration-[3px] underline-offset-[6px] hover:decoration-morado"
@@ -31,7 +29,6 @@ export default function Home() {
                 Ver cómo funciona
               </a>
             </div>
-            <Entrar />
           </div>
           <Moodboard />
         </section>
@@ -102,7 +99,7 @@ export default function Home() {
               Escribe tu idea y ebook.pick te ayuda a convertirla en tu próximo
               ebook.
             </p>
-            <Link href="/crear" className="boton-principal mt-2 text-lg">
+            <Link href="#entrar" className="boton-principal mt-2 text-lg">
               {producto.botonPrincipal}
             </Link>
           </div>
