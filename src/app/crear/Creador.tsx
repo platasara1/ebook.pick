@@ -30,7 +30,8 @@ import {
 function tituloDesdeIdea(idea: string, modelo: ModeloPlantilla) {
   const limpia = idea.trim().replace(/\s+/g, " ");
   if (!limpia) return `Mi ebook de ${modelo.tema.toLowerCase()}`;
-  const corta = limpia.length > 60 ? `${limpia.slice(0, 57).trimEnd()}…` : limpia;
+  const corta =
+    limpia.length > 60 ? `${limpia.slice(0, 57).trimEnd()}…` : limpia;
   return corta.charAt(0).toUpperCase() + corta.slice(1);
 }
 
@@ -113,6 +114,17 @@ function armarEbook(idea: string, modelo: ModeloPlantilla): Ebook {
   };
 }
 
+// Al agregar una página en el medio, los estilos de las que siguen se corren un lugar hacia adelante.
+function abrirEspacio<T>(datos: Record<string, T>, desde: number) {
+  const nuevos: Record<string, T> = {};
+  for (const [clave, valor] of Object.entries(datos)) {
+    const m = clave.match(/^((?:etq:)?cap:)(\d+)(.*)$/);
+    const n = m ? Number(m[2]) : -1;
+    nuevos[m && n >= desde ? `${m[1]}${n + 1}${m[3]}` : clave] = valor;
+  }
+  return nuevos;
+}
+
 // Al quitar un capítulo, los estilos de los que siguen se corren un lugar.
 function correrCapitulos<T>(datos: Record<string, T>, quitado: number) {
   const nuevos: Record<string, T> = {};
@@ -130,14 +142,21 @@ function correrCapitulos<T>(datos: Record<string, T>, quitado: number) {
 }
 
 const textoDeIdea = (i: IdeaEbook) => `${i.titulo}\n${i.capitulos.join("\n")}`;
-const modeloPorId = (id: string) => modelos.find((m) => m.id === id) ?? modelos[0];
+const modeloPorId = (id: string) =>
+  modelos.find((m) => m.id === id) ?? modelos[0];
 
-export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null }) {
+export default function Creador({
+  ideaInicial,
+}: {
+  ideaInicial: IdeaEbook | null;
+}) {
   const [idea, setIdea] = useState(ideaInicial ? textoDeIdea(ideaInicial) : "");
   const [temaId, setTemaId] = useState(ideaInicial?.temaId ?? modelos[0].id);
   const [temaElegido, setTemaElegido] = useState(Boolean(ideaInicial));
   const [ebook, setEbook] = useState<Ebook | null>(() =>
-    ideaInicial ? armarEbook(textoDeIdea(ideaInicial), modeloPorId(ideaInicial.temaId)) : null,
+    ideaInicial
+      ? armarEbook(textoDeIdea(ideaInicial), modeloPorId(ideaInicial.temaId))
+      : null,
   );
   const espera = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [diseno, setDiseno] = useState<DisenoId>("clasico");
@@ -171,7 +190,10 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
   function escribir(texto: string) {
     setIdea(texto);
     if (espera.current) clearTimeout(espera.current);
-    espera.current = setTimeout(() => construir(texto, temaId, temaElegido), 400);
+    espera.current = setTimeout(
+      () => construir(texto, temaId, temaElegido),
+      400,
+    );
   }
 
   // Botón "Generar ebook con tu idea": arma la plantilla ya mismo y lleva a verla.
@@ -182,7 +204,13 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
     }
     if (espera.current) clearTimeout(espera.current);
     construir(idea, temaId, temaElegido);
-    setTimeout(() => document.getElementById("mi-ebook")?.scrollIntoView({ behavior: "smooth" }), 50);
+    setTimeout(
+      () =>
+        document
+          .getElementById("mi-ebook")
+          ?.scrollIntoView({ behavior: "smooth" }),
+      50,
+    );
   }
 
   function elegirTema(id: string) {
@@ -199,7 +227,13 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
     setTemaId(i.temaId);
     setTemaElegido(true);
     construir(texto, i.temaId, true);
-    setTimeout(() => document.getElementById("mi-ebook")?.scrollIntoView({ behavior: "smooth" }), 50);
+    setTimeout(
+      () =>
+        document
+          .getElementById("mi-ebook")
+          ?.scrollIntoView({ behavior: "smooth" }),
+      50,
+    );
   }
 
   // Subir un documento (PDF, Word o texto): lo leemos aquí mismo en el navegador y llenamos el ebook.
@@ -212,7 +246,9 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
     setLeyendo(true);
     try {
       const doc = await leerDocumento(archivo);
-      const adivinado = temaElegido ? null : adivinarTema(`${doc.titulo}\n${doc.textoCompleto}`);
+      const adivinado = temaElegido
+        ? null
+        : adivinarTema(`${doc.titulo}\n${doc.textoCompleto}`);
       const tema = adivinado ?? temaId;
       const modelo = modeloPorId(tema);
       if (espera.current) clearTimeout(espera.current);
@@ -224,12 +260,24 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
         subtitulo: modelo.subtitulo,
         autor: "Tu nombre",
         introduccion: doc.introduccion || modelo.introduccion,
-        capitulos: doc.capitulos.length ? doc.capitulos : modelo.capitulos.map((c) => ({ ...c })),
+        capitulos: doc.capitulos.length
+          ? doc.capitulos
+          : modelo.capitulos.map((c) => ({ ...c })),
         cierre: doc.cierre || modelo.cierre,
       });
-      setTimeout(() => document.getElementById("mi-ebook")?.scrollIntoView({ behavior: "smooth" }), 50);
+      setTimeout(
+        () =>
+          document
+            .getElementById("mi-ebook")
+            ?.scrollIntoView({ behavior: "smooth" }),
+        50,
+      );
     } catch (e) {
-      setErrorDoc(e instanceof Error ? e.message : "No pudimos leer ese archivo. Prueba con otro.");
+      setErrorDoc(
+        e instanceof Error
+          ? e.message
+          : "No pudimos leer ese archivo. Prueba con otro.",
+      );
     } finally {
       setLeyendo(false);
     }
@@ -237,8 +285,37 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
 
   function agregarCapitulo() {
     setEbook((e) =>
-      e ? { ...e, capitulos: [...e.capitulos, { titulo: "Nuevo capítulo", texto: "Escribe aquí lo que vas a contar en este capítulo." }] } : e,
+      e
+        ? {
+            ...e,
+            capitulos: [
+              ...e.capitulos,
+              {
+                titulo: "Nuevo capítulo",
+                texto: "Escribe aquí lo que vas a contar en este capítulo.",
+              },
+            ],
+          }
+        : e,
     );
+  }
+
+  // Agrega una página en blanco justo después de la página "despues" (-1 = después de la introducción).
+  function agregarPagina(despues: number) {
+    const lugar = despues + 1;
+    setElementos((e) => abrirEspacio(e, lugar));
+    setTextos((t) => abrirEspacio(t, lugar));
+    setSeleccion(null);
+    setEbook((e) => {
+      if (!e) return e;
+      const capitulos = [...e.capitulos];
+      capitulos.splice(lugar, 0, {
+        titulo: "",
+        texto: "Sigue escribiendo aquí…",
+        extra: true,
+      });
+      return { ...e, capitulos };
+    });
   }
 
   function quitarCapitulo(i: number) {
@@ -277,12 +354,19 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
 
   // Personalización estilo Canva. Se guarda aparte para que no se borre mientras escribes.
   const [estilo, setEstilo] = useState<Estilo>(estiloInicial);
-  const [colores, setColores] = useState<Partial<ModeloPlantilla["portada"]>>({});
+  const [colores, setColores] = useState<Partial<ModeloPlantilla["portada"]>>(
+    {},
+  );
 
   // Cada texto puede tener su propio estilo y los textos pequeños (como "Capítulo 1") se pueden cambiar.
-  const [elementos, setElementos] = useState<Record<string, ElementoEstilo>>({});
+  const [elementos, setElementos] = useState<Record<string, ElementoEstilo>>(
+    {},
+  );
   const [textos, setTextos] = useState<Record<string, string>>({});
-  const [seleccion, setSeleccion] = useState<{ clave: string; nombre: string } | null>(null);
+  const [seleccion, setSeleccion] = useState<{
+    clave: string;
+    nombre: string;
+  } | null>(null);
 
   function restablecer() {
     setEstilo(estiloInicial);
@@ -294,7 +378,8 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
     ...estilo,
     elementos,
     textos,
-    cambiarTexto: (clave, valor) => setTextos((t) => ({ ...t, [clave]: valor })),
+    cambiarTexto: (clave, valor) =>
+      setTextos((t) => ({ ...t, [clave]: valor })),
     seleccionar: (clave, nombre) => setSeleccion({ clave, nombre }),
     seleccionado: seleccion?.clave ?? null,
   };
@@ -327,7 +412,12 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
   function cambiarCapitulo(i: number, clave: keyof Capitulo, valor: string) {
     setEbook((e) =>
       e
-        ? { ...e, capitulos: e.capitulos.map((c, j) => (j === i ? { ...c, [clave]: valor } : c)) }
+        ? {
+            ...e,
+            capitulos: e.capitulos.map((c, j) =>
+              j === i ? { ...c, [clave]: valor } : c,
+            ),
+          }
         : e,
     );
   }
@@ -337,7 +427,13 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
   const temaActual = modelos.find((m) => m.id === temaId) ?? modelos[0];
   // El ebook con los colores que la persona eligió encima de los de la temática.
   const vista: Ebook | null = ebook
-    ? { ...ebook, modelo: { ...ebook.modelo, portada: { ...ebook.modelo.portada, ...colores } } }
+    ? {
+        ...ebook,
+        modelo: {
+          ...ebook.modelo,
+          portada: { ...ebook.modelo.portada, ...colores },
+        },
+      }
     : null;
 
   return (
@@ -345,13 +441,21 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
       {/* Escribe tu idea, en una hoja de cuaderno */}
       <section className="flex flex-col gap-6">
         <div>
-          <label htmlFor="idea" className="flex items-baseline gap-3 font-elegante text-[1.75rem]">
-            <span className="font-mano text-4xl leading-none text-morado" aria-hidden="true">1.</span>
+          <label
+            htmlFor="idea"
+            className="flex items-baseline gap-3 font-elegante text-[1.75rem]"
+          >
+            <span
+              className="font-mano text-4xl leading-none text-morado"
+              aria-hidden="true"
+            >
+              1.
+            </span>
             Escribe tu idea
           </label>
           <p id="tip-idea" className="mt-1 text-muted">
-            Pon el título en la primera línea y un tema por línea (o separados por comas). Cada tema
-            será un capítulo.
+            Pon el título en la primera línea y un tema por línea (o separados
+            por comas). Cada tema será un capítulo.
           </p>
         </div>
         <div className="flex flex-col gap-2">
@@ -371,7 +475,10 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
                 }}
               />
             </label>
-            <span className="text-sm text-muted">¿Ya lo tienes escrito? Sube tu PDF, Word o texto y lo llenamos solo.</span>
+            <span className="text-sm text-muted">
+              ¿Ya lo tienes escrito? Sube tu PDF, Word o texto y lo llenamos
+              solo.
+            </span>
           </div>
           {errorDoc && (
             <p role="alert" className="text-sm font-semibold text-[#b0475f]">
@@ -385,13 +492,20 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
           value={idea}
           onChange={(e) => escribir(e.target.value)}
           rows={7}
-          placeholder={"Postres saludables para vender\nIngredientes saludables\nPostres sin horno\nCómo empacarlos bonito"}
+          placeholder={
+            "Postres saludables para vender\nIngredientes saludables\nPostres sin horno\nCómo empacarlos bonito"
+          }
           className="cuaderno w-full resize-y rounded-r-xl border border-l-0 border-border px-5 py-1 text-lg shadow-[0_2px_0_var(--border)] outline-none placeholder:text-[#b8adbf] focus:border-morado"
         />
 
         <fieldset>
           <legend className="mb-4 flex items-baseline gap-3 font-elegante text-[1.75rem]">
-            <span className="font-mano text-4xl leading-none text-morado" aria-hidden="true">2.</span>
+            <span
+              className="font-mano text-4xl leading-none text-morado"
+              aria-hidden="true"
+            >
+              2.
+            </span>
             Elige la temática
           </legend>
           <div className="flex flex-wrap gap-2">
@@ -418,12 +532,17 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
 
         <fieldset>
           <legend className="flex items-baseline gap-3 font-elegante text-[1.75rem]">
-            <span className="font-mano text-4xl leading-none text-morado" aria-hidden="true">3.</span>
+            <span
+              className="font-mano text-4xl leading-none text-morado"
+              aria-hidden="true"
+            >
+              3.
+            </span>
             Elige el diseño
           </legend>
           <p className="mb-3 text-sm text-muted">
-            Los colores son los de tu temática. Elige cómo se acomoda tu ebook (puedes cambiarlo
-            después).
+            Los colores son los de tu temática. Elige cómo se acomoda tu ebook
+            (puedes cambiarlo después).
           </p>
           <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6">
             {disenos.map((d) => {
@@ -450,17 +569,21 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
         </fieldset>
 
         <div className="flex flex-col items-start gap-3">
-          <button type="button" onClick={generarAhora} className="boton-principal text-lg">
+          <button
+            type="button"
+            onClick={generarAhora}
+            className="boton-principal text-lg"
+          >
             Genera ebook ✦
           </button>
           <p role="status" className="font-mano text-xl text-morado">
             {esEjemplo
               ? `Abajo tienes una plantilla de ejemplo de ${temaActual.tema.toLowerCase()}. Escribe tu idea para hacerla tuya.`
               : ebook
-              ? "Tu plantilla también se arma sola mientras escribes."
-              : idea.trim().length > 0 && idea.trim().length < 3
-                ? "Escribe un poquito más de tu idea."
-                : "Escribe tu idea arriba y tócalo, o mira cómo se arma sola."}
+                ? "Tu plantilla también se arma sola mientras escribes."
+                : idea.trim().length > 0 && idea.trim().length < 3
+                  ? "Escribe un poquito más de tu idea."
+                  : "Escribe tu idea arriba y tócalo, o mira cómo se arma sola."}
           </p>
         </div>
       </section>
@@ -468,96 +591,111 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
       {/* La plantilla */}
       {vista && (
         <EstiloContext.Provider value={contexto}>
-        <section id="mi-ebook" className="flex scroll-mt-6 flex-col gap-8">
-          <div>
-            <h2 className="text-[2.2rem] leading-tight md:text-5xl">Tu plantilla de ebook</h2>
-            <p className="mt-1 text-muted">
-              {esEjemplo
-                ? `Ejemplo de ${temaActual.tema.toLowerCase()}: cada parte te dice qué podrías escribir. Toca cualquier texto para cambiarlo.`
-                : "Se arma sola con tu idea. Toca cualquier texto para cambiarlo a tu gusto."}{" "}
-              Al tocar un texto aparece abajo una barra para cambiarle la letra, el tamaño y el color. En cada página puedes agregar una imagen, y al final de los capítulos puedes sumar más.
-            </p>
-          </div>
-
-          <div
-            role="radiogroup"
-            aria-label="Cambiar diseño"
-            className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1"
-          >
-            {disenos.map((d) => (
-              <button
-                key={d.id}
-                type="button"
-                role="radio"
-                aria-checked={d.id === diseno}
-                onClick={() => setDiseno(d.id)}
-                className={`shrink-0 rounded-full border-[1.5px] px-4 py-1.5 text-sm font-semibold transition ${
-                  d.id === diseno
-                    ? "border-morado bg-morado text-white"
-                    : "border-border bg-white/70 text-muted hover:border-morado hover:text-foreground"
-                }`}
-              >
-                {d.nombre}
-              </button>
-            ))}
-          </div>
-
-          <Personalizar
-            estilo={estilo}
-            setEstilo={setEstilo}
-            colores={vista.modelo.portada}
-            setColores={(c) => setColores((antes) => ({ ...antes, ...c }))}
-            restablecer={restablecer}
-          />
-
-          <div className="grid items-start gap-8 md:grid-cols-[minmax(0,20rem)_1fr]">
-            <div className="flex flex-col gap-4 md:sticky md:top-6">
-              <Portada ebook={vista} diseno={diseno} cambiar={cambiar} imagen={imagen} />
-              <div className="flex flex-wrap items-center justify-center gap-2">
-                <label className="boton-principal cursor-pointer px-5 py-2.5 text-sm focus-within:outline focus-within:outline-3 focus-within:outline-amarillo">
-                  📷 {imagen ? "Cambiar imagen" : "Agregar imagen"}
-                  <input
-                    type="file"
-                    accept="image/*"
-                    className="sr-only"
-                    onChange={(e) => {
-                      elegirImagen(e.target.files?.[0]);
-                      e.target.value = "";
-                    }}
-                  />
-                </label>
-                {imagen && (
-                  <button
-                    type="button"
-                    onClick={quitarImagen}
-                    className="rounded-full border-2 border-border px-4 py-2 text-sm font-semibold text-muted hover:border-morado hover:text-foreground"
-                  >
-                    Quitar imagen
-                  </button>
-                )}
-              </div>
+          <section id="mi-ebook" className="flex scroll-mt-6 flex-col gap-8">
+            <div>
+              <h2 className="text-[2.2rem] leading-tight md:text-5xl">
+                Tu plantilla de ebook
+              </h2>
+              <p className="mt-1 text-muted">
+                {esEjemplo
+                  ? `Ejemplo de ${temaActual.tema.toLowerCase()}: cada parte te dice qué podrías escribir. Toca cualquier texto para cambiarlo.`
+                  : "Se arma sola con tu idea. Toca cualquier texto para cambiarlo a tu gusto."}{" "}
+                Al tocar un texto aparece abajo una barra para cambiarle la
+                letra, el tamaño y el color. En cada página puedes agregar una
+                imagen, y al final de los capítulos puedes sumar más.
+              </p>
             </div>
-            <Paginas
-              ebook={vista}
-              diseno={diseno}
-              cambiar={cambiar}
-              cambiarCapitulo={cambiarCapitulo}
-              agregarCapitulo={agregarCapitulo}
-              quitarCapitulo={quitarCapitulo}
-              cambiarImagen={cambiarImagen}
-            />
-          </div>
 
-          <div className="flex flex-col items-center gap-2 rounded-[2rem] bg-[#f6dccb] px-5 py-8 text-center">
-            <h3 className="text-2xl md:text-3xl">¿Te gusta cómo quedó?</h3>
-            <p className="max-w-md text-muted">
-              Descárgalo en PDF. Cuando se abra la ventana, elige <strong>Guardar como PDF</strong>.
-            </p>
-            <button type="button" onClick={descargar} className="boton-principal mt-2 text-lg">
-              Descargar mi ebook ⬇
-            </button>
-          </div>
-        </section>
+            <div
+              role="radiogroup"
+              aria-label="Cambiar diseño"
+              className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1"
+            >
+              {disenos.map((d) => (
+                <button
+                  key={d.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={d.id === diseno}
+                  onClick={() => setDiseno(d.id)}
+                  className={`shrink-0 rounded-full border-[1.5px] px-4 py-1.5 text-sm font-semibold transition ${
+                    d.id === diseno
+                      ? "border-morado bg-morado text-white"
+                      : "border-border bg-white/70 text-muted hover:border-morado hover:text-foreground"
+                  }`}
+                >
+                  {d.nombre}
+                </button>
+              ))}
+            </div>
+
+            <Personalizar
+              estilo={estilo}
+              setEstilo={setEstilo}
+              colores={vista.modelo.portada}
+              setColores={(c) => setColores((antes) => ({ ...antes, ...c }))}
+              restablecer={restablecer}
+            />
+
+            <div className="grid items-start gap-8 md:grid-cols-[minmax(0,20rem)_1fr]">
+              <div className="flex flex-col gap-4 md:sticky md:top-6">
+                <Portada
+                  ebook={vista}
+                  diseno={diseno}
+                  cambiar={cambiar}
+                  imagen={imagen}
+                />
+                <div className="flex flex-wrap items-center justify-center gap-2">
+                  <label className="boton-principal cursor-pointer px-5 py-2.5 text-sm focus-within:outline focus-within:outline-3 focus-within:outline-amarillo">
+                    📷 {imagen ? "Cambiar imagen" : "Agregar imagen"}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="sr-only"
+                      onChange={(e) => {
+                        elegirImagen(e.target.files?.[0]);
+                        e.target.value = "";
+                      }}
+                    />
+                  </label>
+                  {imagen && (
+                    <button
+                      type="button"
+                      onClick={quitarImagen}
+                      className="rounded-full border-2 border-border px-4 py-2 text-sm font-semibold text-muted hover:border-morado hover:text-foreground"
+                    >
+                      Quitar imagen
+                    </button>
+                  )}
+                </div>
+              </div>
+              <Paginas
+                ebook={vista}
+                diseno={diseno}
+                cambiar={cambiar}
+                cambiarCapitulo={cambiarCapitulo}
+                agregarCapitulo={agregarCapitulo}
+                agregarPagina={agregarPagina}
+                quitarCapitulo={quitarCapitulo}
+                cambiarImagen={cambiarImagen}
+              />
+            </div>
+
+            <div className="flex flex-col items-center gap-2 rounded-[2rem] bg-[#f6dccb] px-5 py-8 text-center">
+              <h3 className="text-2xl md:text-3xl">¿Te gusta cómo quedó?</h3>
+              <p className="max-w-md text-muted">
+                Descárgalo en PDF. Cuando se abra la ventana, elige{" "}
+                <strong>Guardar como PDF</strong>.
+              </p>
+              <button
+                type="button"
+                onClick={descargar}
+                className="boton-principal mt-2 text-lg"
+              >
+                Descargar mi ebook ⬇
+              </button>
+            </div>
+          </section>
         </EstiloContext.Provider>
       )}
 
@@ -582,9 +720,16 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
         vista &&
         createPortal(
           <div id="para-imprimir">
-            <EstiloContext.Provider value={{ ...contexto, seleccionado: null, soloLectura: true }}>
+            <EstiloContext.Provider
+              value={{ ...contexto, seleccionado: null, soloLectura: true }}
+            >
               <div className="hoja-portada">
-                <Portada ebook={vista} diseno={diseno} cambiar={cambiar} imagen={imagen} />
+                <Portada
+                  ebook={vista}
+                  diseno={diseno}
+                  cambiar={cambiar}
+                  imagen={imagen}
+                />
               </div>
               <Paginas
                 ebook={vista}
@@ -592,6 +737,7 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
                 cambiar={cambiar}
                 cambiarCapitulo={cambiarCapitulo}
                 agregarCapitulo={agregarCapitulo}
+                agregarPagina={agregarPagina}
                 quitarCapitulo={quitarCapitulo}
                 cambiarImagen={cambiarImagen}
               />
@@ -602,9 +748,12 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
 
       {/* Ideas para inspirarse, como una lista de lecturas */}
       <section className="rounded-[2.5rem] bg-lila px-5 py-9 md:px-10 md:py-12">
-        <h2 className="text-[1.9rem] leading-tight md:text-4xl">¿Sin ideas? Elige una</h2>
+        <h2 className="text-[1.9rem] leading-tight md:text-4xl">
+          ¿Sin ideas? Elige una
+        </h2>
         <p className="mt-1 text-muted">
-          Ideas de {temaActual.tema.toLowerCase()}. Cambia la temática para ver otras.
+          Ideas de {temaActual.tema.toLowerCase()}. Cambia la temática para ver
+          otras.
         </p>
         <ul className="mt-6 divide-y divide-[#ddd0e6]">
           {ideasDelTema.map((i) => (
@@ -618,7 +767,9 @@ export default function Creador({ ideaInicial }: { ideaInicial: IdeaEbook | null
                   <span className="block font-elegante text-xl group-hover:text-morado">
                     {i.titulo}
                   </span>
-                  <span className="block text-sm text-muted">{i.capitulos.join(", ")}</span>
+                  <span className="block text-sm text-muted">
+                    {i.capitulos.join(", ")}
+                  </span>
                 </span>
                 <span className="mt-2 shrink-0 self-start rounded-full border-[1.5px] border-morado px-4 py-1.5 text-sm font-semibold text-morado transition group-hover:bg-morado group-hover:text-white sm:mt-0 sm:self-center">
                   Usar idea

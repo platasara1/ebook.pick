@@ -143,3 +143,17 @@ h3 {
     zoom: 1.5;
   }
 }
+
+/* Cada página del ebook es una hoja entera, como un libro. */
+@layer base {
+  .libro > article {
+    width: 100%;
+    max-width: 30rem;
+    min-height: 0;
+    aspect-ratio: 3 / 4;
+    margin-inline: auto;
+    padding: 1.5rem 1.25rem;
+    background-color: #fffdfa;
+    box-shadow: 0 14px 34px -20px rgba(58, 49, 66, 0.45);
+  }
+}

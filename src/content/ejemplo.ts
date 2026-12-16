@@ -1,7 +1,8 @@
 // Modelos de plantilla de ejemplo por temática.
 // En la Capa 3 estas plantillas se guardarán de verdad.
 
-export type Capitulo = { titulo: string; texto: string; imagen?: string };
+// extra: página que sigue al capítulo anterior, sin título propio.
+export type Capitulo = { titulo: string; texto: string; imagen?: string; extra?: boolean };
 
 export type ModeloPlantilla = {
   id: string;
