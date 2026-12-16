@@ -9,6 +9,10 @@ export async function GET(request: NextRequest) {
   const conGoogle = request.nextUrl.searchParams.get("con") === "google";
 
   const url = new URL(await getSignInUrl({ loginHint: correo, returnTo: "/crear" }));
-  if (conGoogle) url.searchParams.set("provider", "GoogleOAuth");
+  if (conGoogle) {
+    url.searchParams.set("provider", "GoogleOAuth");
+    // WorkOS no acepta "screen_hint" cuando se entra directo con Google.
+    url.searchParams.delete("screen_hint");
+  }
   redirect(url.toString());
 }
