@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   ideas,
@@ -198,7 +198,21 @@ export default function Creador({
     const adivinado = elegido ? null : adivinarTema(texto);
     if (adivinado) setTemaId(adivinado);
     setEbook(armarEbook(texto, modeloPorId(adivinado ?? tema)));
+    contarEbookNuevo("escribiendo");
   }
+
+  // Contamos una vez por visita que alguien convirtió su idea en un ebook (la acción principal).
+  const contado = useRef(false);
+  function contarEbookNuevo(como: string) {
+    if (contado.current || guardado) return;
+    contado.current = true;
+    medir("ebook_generado", { como });
+  }
+  useEffect(() => {
+    if (ideaInicial && !guardado) contarEbookNuevo("idea");
+    // Solo al abrir la pantalla con una idea de la repisa.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Mientras escribe, esperamos un momentito a que pare para no rearmar en cada letra.
   function escribir(texto: string) {
@@ -218,7 +232,6 @@ export default function Creador({
     }
     if (espera.current) clearTimeout(espera.current);
     construir(idea, temaId, temaElegido);
-    medir("ebook_generado", { tema: temaId });
     setTimeout(
       () =>
         document
