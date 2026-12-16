@@ -1,7 +1,10 @@
 // Lee un documento (PDF, Word o texto) EN EL NAVEGADOR y lo convierte en las partes del ebook.
 // El archivo nunca sale del computador o celular de la persona.
 
-export type Bloque = { tipo: "titulo" | "subtitulo" | "parrafo"; texto: string };
+export type Bloque = {
+  tipo: "titulo" | "subtitulo" | "parrafo";
+  texto: string;
+};
 
 export type Documento = {
   titulo: string;
@@ -18,13 +21,21 @@ export async function leerDocumento(archivo: File): Promise<Documento> {
     bloques = await leerPdf(archivo);
   } else if (nombre.endsWith(".docx")) {
     bloques = await leerWord(archivo);
-  } else if (archivo.type.startsWith("text/") || nombre.endsWith(".txt") || nombre.endsWith(".md")) {
+  } else if (
+    archivo.type.startsWith("text/") ||
+    nombre.endsWith(".txt") ||
+    nombre.endsWith(".md")
+  ) {
     bloques = deTexto(await archivo.text());
   } else {
-    throw new Error("Ese tipo de archivo no lo puedo leer. Sube un PDF, un Word (.docx) o un .txt.");
+    throw new Error(
+      "Ese tipo de archivo no lo puedo leer. Sube un PDF, un Word (.docx) o un .txt.",
+    );
   }
   if (bloques.length === 0) {
-    throw new Error("No encontré texto en el documento. Si es un PDF escaneado (una foto), no se puede leer.");
+    throw new Error(
+      "No encontré texto en el documento. Si es un PDF escaneado (una foto), no se puede leer.",
+    );
   }
   return organizar(bloques, archivo.name);
 }
@@ -35,7 +46,9 @@ type Linea = { texto: string; tam: number; y: number };
 
 async function leerPdf(archivo: File): Promise<Bloque[]> {
   const { getDocumentProxy } = await import("unpdf");
-  const pdf = await getDocumentProxy(new Uint8Array(await archivo.arrayBuffer()));
+  const pdf = await getDocumentProxy(
+    new Uint8Array(await archivo.arrayBuffer()),
+  );
   const lineas: Linea[] = [];
 
   for (let n = 1; n <= pdf.numPages; n++) {
@@ -68,9 +81,13 @@ async function leerPdf(archivo: File): Promise<Bloque[]> {
   if (limpias.length === 0) return [];
 
   // El tamaño "normal" es el de las líneas largas (el cuerpo del texto).
-  const tamCuerpo = mediana(limpias.filter((l) => l.texto.length > 40).map((l) => l.tam)) ?? mediana(limpias.map((l) => l.tam)) ?? 12;
+  const tamCuerpo =
+    mediana(limpias.filter((l) => l.texto.length > 40).map((l) => l.tam)) ??
+    mediana(limpias.map((l) => l.tam)) ??
+    12;
   const hayTitulosGrandes = limpias.some((l) => l.tam > tamCuerpo * 1.15);
-  if (!hayTitulosGrandes) return deTexto(limpias.map((l) => l.texto).join("\n"));
+  if (!hayTitulosGrandes)
+    return deTexto(limpias.map((l) => l.texto).join("\n"));
 
   const bloques: Bloque[] = [];
   let anterior: Linea | null = null;
@@ -80,12 +97,23 @@ async function leerPdf(archivo: File): Promise<Bloque[]> {
     const salto = anterior ? Math.abs(anterior.y - l.y) : 0;
     if (esTitulo) {
       // Un título que ocupa dos líneas se junta.
-      if (ultimo && ultimo.tipo === "subtitulo" && anterior && Math.abs(anterior.tam - l.tam) < 0.5 && salto < l.tam * 1.6) {
+      if (
+        ultimo &&
+        ultimo.tipo === "subtitulo" &&
+        anterior &&
+        Math.abs(anterior.tam - l.tam) < 0.5 &&
+        salto < l.tam * 1.6
+      ) {
         ultimo.texto += " " + l.texto;
       } else {
         bloques.push({ tipo: "subtitulo", texto: l.texto });
       }
-    } else if (ultimo && ultimo.tipo === "parrafo" && anterior && salto < l.tam * 1.9) {
+    } else if (
+      ultimo &&
+      ultimo.tipo === "parrafo" &&
+      anterior &&
+      salto < l.tam * 1.9
+    ) {
       ultimo.texto += " " + l.texto;
     } else {
       bloques.push({ tipo: "parrafo", texto: l.texto });
@@ -107,7 +135,12 @@ async function leerWord(archivo: File): Promise<Bloque[]> {
   const mammoth = (await import("mammoth")).default;
   const { value: html } = await mammoth.convertToHtml(
     { arrayBuffer: await archivo.arrayBuffer() },
-    { styleMap: ["p[style-name='Title'] => h1:fresh", "p[style-name='Subtitle'] => h2:fresh"] },
+    {
+      styleMap: [
+        "p[style-name='Title'] => h1:fresh",
+        "p[style-name='Subtitle'] => h2:fresh",
+      ],
+    },
   );
   const doc = new DOMParser().parseFromString(html, "text/html");
   const bloques: Bloque[] = [];
@@ -121,15 +154,21 @@ async function leerWord(archivo: File): Promise<Bloque[]> {
       hayTitulo = true;
       bloques.push({ tipo: "titulo", texto });
     } else if (etiqueta === "h1") bloques.push({ tipo: "subtitulo", texto });
-    else if (/^h[2-6]$/.test(etiqueta)) bloques.push({ tipo: "subtitulo", texto });
+    else if (/^h[2-6]$/.test(etiqueta))
+      bloques.push({ tipo: "subtitulo", texto });
     else if (etiqueta === "ul" || etiqueta === "ol") {
-      const items = Array.from(el.querySelectorAll("li")).map((li) => `• ${li.textContent?.trim()}`);
+      const items = Array.from(el.querySelectorAll("li")).map(
+        (li) => `• ${li.textContent?.trim()}`,
+      );
       bloques.push({ tipo: "parrafo", texto: items.join("\n") });
     } else {
       // Un párrafo corto todo en negrita también funciona como subtítulo.
       const negrita = el.querySelector("strong");
       const todoNegrita = negrita && negrita.textContent?.trim() === texto;
-      bloques.push({ tipo: todoNegrita && texto.length < 90 ? "subtitulo" : "parrafo", texto });
+      bloques.push({
+        tipo: todoNegrita && texto.length < 90 ? "subtitulo" : "parrafo",
+        texto,
+      });
     }
   }
   return bloques;
@@ -147,19 +186,26 @@ function deTexto(texto: string): Bloque[] {
       .filter(Boolean);
     let parrafo: string[] = [];
     const cerrarParrafo = () => {
-      if (parrafo.length) bloques.push({ tipo: "parrafo", texto: parrafo.join(" ") });
+      if (parrafo.length)
+        bloques.push({ tipo: "parrafo", texto: parrafo.join(" ") });
       parrafo = [];
     };
     lineas.forEach((linea, i) => {
       const md = linea.match(/^(#{1,6})\s+(.*)$/);
       if (md) {
         cerrarParrafo();
-        bloques.push({ tipo: md[1].length === 1 ? "titulo" : "subtitulo", texto: md[2] });
+        bloques.push({
+          tipo: md[1].length === 1 ? "titulo" : "subtitulo",
+          texto: md[2],
+        });
         return;
       }
       const pareceTitulo =
         /^cap[ií]tulo\s+\d+/i.test(linea) ||
-        (linea.length < 70 && !/[.,;]$/.test(linea) && (lineas.length === 1 || i === 0) && grupos.length > 1);
+        (linea.length < 70 &&
+          !/[.,;]$/.test(linea) &&
+          (lineas.length === 1 || i === 0) &&
+          grupos.length > 1);
       if (pareceTitulo) {
         cerrarParrafo();
         bloques.push({ tipo: "subtitulo", texto: linea.replace(/:$/, "") });
@@ -178,10 +224,13 @@ function recortar(texto: string, max: number) {
   if (texto.length <= max) return texto;
   const corte = texto.slice(0, max);
   const punto = corte.lastIndexOf(". ");
-  return (punto > max * 0.5 ? corte.slice(0, punto + 1) : corte.trimEnd() + "…").trim();
+  return (
+    punto > max * 0.5 ? corte.slice(0, punto + 1) : corte.trimEnd() + "…"
+  ).trim();
 }
 
-const esCierre = (t: string) => /conclusi|cierre|despedida|palabras finales|para terminar|final/i.test(t);
+const esCierre = (t: string) =>
+  /conclusi|cierre|despedida|palabras finales|para terminar|final/i.test(t);
 
 function organizar(bloques: Bloque[], nombreArchivo: string): Documento {
   const textoCompleto = bloques.map((b) => b.texto).join("\n");
@@ -196,7 +245,8 @@ function organizar(bloques: Bloque[], nombreArchivo: string): Documento {
 
   // Lo que hay antes del primer subtítulo es la introducción.
   const intro: string[] = [];
-  while (copia.length && copia[0].tipo !== "subtitulo") intro.push(copia.shift()!.texto);
+  while (copia.length && copia[0].tipo !== "subtitulo")
+    intro.push(copia.shift()!.texto);
 
   let capitulos: { titulo: string; texto: string }[] = [];
   for (const b of copia) {
@@ -231,7 +281,12 @@ function organizar(bloques: Bloque[], nombreArchivo: string): Documento {
   return {
     titulo: recortar(titulo, 120),
     introduccion: introduccion ? recortar(introduccion, 900) : undefined,
-    capitulos: capitulos.slice(0, 20).map((c) => ({ titulo: recortar(c.titulo, 100), texto: recortar(c.texto, 1600) })),
+    capitulos: capitulos
+      .slice(0, 20)
+      .map((c) => ({
+        titulo: recortar(c.titulo, 100),
+        texto: recortar(c.texto, 1600),
+      })),
     cierre,
     textoCompleto,
   };

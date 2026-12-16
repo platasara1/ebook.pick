@@ -933,7 +933,9 @@ export function Paginas({
   const l = letras[diseno];
   const capitulosReales = ebook.capitulos.filter((c) => !c.extra).length;
   // Número de capítulo de cada página (las páginas extra no cuentan).
-  const numeros = ebook.capitulos.map((_, i) => ebook.capitulos.slice(0, i + 1).filter((c) => !c.extra).length);
+  const numeros = ebook.capitulos.map(
+    (_, i) => ebook.capitulos.slice(0, i + 1).filter((c) => !c.extra).length,
+  );
   const estilo = useContext(EstiloContext);
   const texto = (
     clave: string,

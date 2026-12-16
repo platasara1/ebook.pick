@@ -13,7 +13,11 @@ export const metadata: Metadata = {
   title: `Crea tu ebook · ${producto.nombre}`,
 };
 
-export default async function CrearConIdea({ params }: { params: Promise<{ n: string }> }) {
+export default async function CrearConIdea({
+  params,
+}: {
+  params: Promise<{ n: string }>;
+}) {
   const { n } = await params;
   const idea = ideas[Number(n)];
   if (!idea) notFound();

@@ -25,8 +25,14 @@ async function MiCuenta() {
         <strong className="text-foreground">{user.email}</strong>.
       </p>
       <div className="flex flex-wrap items-center gap-3">
-        <Link href="/crear" className="boton-principal text-lg">
-          Crear mi ebook ✦
+        <Link href="/mis-ebooks" className="boton-principal text-lg">
+          Ver Mis ebooks 📚
+        </Link>
+        <Link
+          href="/crear"
+          className="rounded-full border-[1.5px] border-foreground bg-white px-5 py-2.5 font-semibold transition hover:bg-foreground hover:text-white"
+        >
+          Crear un ebook ✦
         </Link>
         <form
           action={async () => {

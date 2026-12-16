@@ -7,7 +7,10 @@ export default async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Sin cuenta, solo se ve la pantalla de inicio con el cuadro para entrar.
-  if (pathname.startsWith("/crear") && !session.user) {
+  if (
+    (pathname.startsWith("/crear") || pathname.startsWith("/mis-ebooks")) &&
+    !session.user
+  ) {
     const respuesta = handleAuthkitHeaders(request, headers, {
       redirect: "/#entrar",
     });
@@ -29,4 +32,6 @@ export default async function proxy(request: NextRequest) {
   return handleAuthkitHeaders(request, headers);
 }
 
-export const config = { matcher: ["/", "/crear/:path*", "/mi-cuenta/:path*"] };
+export const config = {
+  matcher: ["/", "/crear/:path*", "/mi-cuenta/:path*", "/mis-ebooks/:path*"],
+};

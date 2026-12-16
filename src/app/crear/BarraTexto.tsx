@@ -18,18 +18,24 @@ export default function BarraTexto({
   cambiar: (e: ElementoEstilo | null) => void;
   cerrar: () => void;
 }) {
-  const poner = (cambio: Partial<ElementoEstilo>) => cambiar({ ...valor, ...cambio });
+  const poner = (cambio: Partial<ElementoEstilo>) =>
+    cambiar({ ...valor, ...cambio });
 
   // Para agrandar o achicar partimos del tamaño que el texto tiene ahora en pantalla.
   function tamano(paso: number) {
-    const el = document.querySelector<HTMLElement>(`[data-clave="${CSS.escape(clave)}"]`);
-    const actual = valor.tamano ?? (el ? parseFloat(getComputedStyle(el).fontSize) : 16);
+    const el = document.querySelector<HTMLElement>(
+      `[data-clave="${CSS.escape(clave)}"]`,
+    );
+    const actual =
+      valor.tamano ?? (el ? parseFloat(getComputedStyle(el).fontSize) : 16);
     poner({ tamano: Math.min(80, Math.max(8, Math.round(actual + paso))) });
   }
 
   const boton = (activo: boolean) =>
     `flex h-10 min-w-10 shrink-0 items-center justify-center rounded-xl border-[1.5px] px-2.5 text-base transition ${
-      activo ? "border-morado bg-morado text-white" : "border-border bg-white text-foreground hover:border-morado"
+      activo
+        ? "border-morado bg-morado text-white"
+        : "border-border bg-white text-foreground hover:border-morado"
     }`;
 
   return (
@@ -55,19 +61,32 @@ export default function BarraTexto({
             >
               Quitar cambios
             </button>
-            <button type="button" onClick={cerrar} className="rounded-full bg-morado px-4 py-1.5 text-sm font-semibold text-white">
+            <button
+              type="button"
+              onClick={cerrar}
+              className="rounded-full bg-morado px-4 py-1.5 text-sm font-semibold text-white"
+            >
               Listo ✓
             </button>
           </div>
         </div>
 
-        <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1" role="group" aria-label="Letra">
+        <div
+          className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1"
+          role="group"
+          aria-label="Letra"
+        >
           {letrasTitulo.map((l) => (
             <button
               key={l.nombre}
               type="button"
               aria-pressed={valor.fontFamily === l.valor}
-              onClick={() => poner({ fontFamily: valor.fontFamily === l.valor ? undefined : l.valor })}
+              onClick={() =>
+                poner({
+                  fontFamily:
+                    valor.fontFamily === l.valor ? undefined : l.valor,
+                })
+              }
               className={boton(valor.fontFamily === l.valor)}
               style={{ fontFamily: l.valor }}
             >
@@ -77,14 +96,29 @@ export default function BarraTexto({
         </div>
 
         <div className="-mx-1 flex items-center gap-2 overflow-x-auto px-1 pb-1">
-          <button type="button" onClick={() => tamano(-2)} className={boton(false)} aria-label="Letra más pequeña">
+          <button
+            type="button"
+            onClick={() => tamano(-2)}
+            className={boton(false)}
+            aria-label="Letra más pequeña"
+          >
             A−
           </button>
-          <span className="w-9 shrink-0 text-center text-sm tabular-nums text-muted">{valor.tamano ?? "–"}</span>
-          <button type="button" onClick={() => tamano(2)} className={boton(false)} aria-label="Letra más grande">
+          <span className="w-9 shrink-0 text-center text-sm tabular-nums text-muted">
+            {valor.tamano ?? "–"}
+          </span>
+          <button
+            type="button"
+            onClick={() => tamano(2)}
+            className={boton(false)}
+            aria-label="Letra más grande"
+          >
             A+
           </button>
-          <span className="mx-1 h-6 w-px shrink-0 bg-border" aria-hidden="true" />
+          <span
+            className="mx-1 h-6 w-px shrink-0 bg-border"
+            aria-hidden="true"
+          />
           <button
             type="button"
             aria-pressed={Boolean(valor.negrita)}
@@ -103,10 +137,17 @@ export default function BarraTexto({
           >
             I
           </button>
-          <span className="mx-1 h-6 w-px shrink-0 bg-border" aria-hidden="true" />
+          <span
+            className="mx-1 h-6 w-px shrink-0 bg-border"
+            aria-hidden="true"
+          />
           {(
             [
-              ["left", "Alinear a la izquierda", "M3 5h14M3 9h9M3 13h14M3 17h9"],
+              [
+                "left",
+                "Alinear a la izquierda",
+                "M3 5h14M3 9h9M3 13h14M3 17h9",
+              ],
               ["center", "Centrar", "M3 5h14M6 9h8M3 13h14M6 17h8"],
               ["right", "Alinear a la derecha", "M3 5h14M8 9h9M3 13h14M8 17h9"],
             ] as const
@@ -116,17 +157,31 @@ export default function BarraTexto({
               type="button"
               aria-pressed={valor.alineacion === a}
               aria-label={etiqueta}
-              onClick={() => poner({ alineacion: valor.alineacion === a ? undefined : a })}
+              onClick={() =>
+                poner({ alineacion: valor.alineacion === a ? undefined : a })
+              }
               className={boton(valor.alineacion === a)}
             >
-              <svg viewBox="0 0 20 22" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <svg
+                viewBox="0 0 20 22"
+                className="h-5 w-5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
                 <path d={d} />
               </svg>
             </button>
           ))}
         </div>
 
-        <div className="-mx-1 flex items-center gap-1.5 overflow-x-auto px-1 pb-1" role="group" aria-label="Color de la letra">
+        <div
+          className="-mx-1 flex items-center gap-1.5 overflow-x-auto px-1 pb-1"
+          role="group"
+          aria-label="Color de la letra"
+        >
           {paleta.map((c) => (
             <button
               key={c}
@@ -135,20 +190,29 @@ export default function BarraTexto({
               aria-pressed={valor.color === c}
               onClick={() => poner({ color: c })}
               className={`h-8 w-8 shrink-0 rounded-full border ${
-                valor.color === c ? "ring-2 ring-morado ring-offset-2" : "border-border"
+                valor.color === c
+                  ? "ring-2 ring-morado ring-offset-2"
+                  : "border-border"
               }`}
               style={{ background: c }}
             />
           ))}
           <label
             className="relative flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border text-sm"
-            style={{ background: "conic-gradient(#f3c9b1, #f1d3d8, #e3daf0, #cfe3ea, #dce4d3, #f1e3c8, #f3c9b1)" }}
+            style={{
+              background:
+                "conic-gradient(#f3c9b1, #f1d3d8, #e3daf0, #cfe3ea, #dce4d3, #f1e3c8, #f3c9b1)",
+            }}
           >
             <span aria-hidden="true">＋</span>
             <span className="sr-only">Otro color</span>
             <input
               type="color"
-              value={valor.color && /^#[0-9a-f]{6}$/i.test(valor.color) ? valor.color : "#3a3142"}
+              value={
+                valor.color && /^#[0-9a-f]{6}$/i.test(valor.color)
+                  ? valor.color
+                  : "#3a3142"
+              }
               onChange={(e) => poner({ color: e.target.value })}
               className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
             />

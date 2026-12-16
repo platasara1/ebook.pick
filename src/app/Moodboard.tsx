@@ -42,11 +42,19 @@ export default function Moodboard() {
               className={`relative flex aspect-[3/4] flex-col gap-1.5 overflow-hidden rounded-[6px] p-3 shadow-[0_14px_30px_-14px_rgba(58,49,66,0.45)] transition-transform duration-200 group-hover:-translate-y-2 group-focus-visible:-translate-y-2 md:p-4 ${
                 p.adorno === "polaroid" ? "bg-white pb-8" : ""
               }`}
-              style={p.adorno === "polaroid" ? undefined : { background: fondo, color: texto }}
+              style={
+                p.adorno === "polaroid"
+                  ? undefined
+                  : { background: fondo, color: texto }
+              }
             >
               {p.adorno === "polaroid" ? (
                 <>
-                  <span className="flex flex-1 items-center justify-center text-4xl" style={{ background: fondo }} aria-hidden="true">
+                  <span
+                    className="flex flex-1 items-center justify-center text-4xl"
+                    style={{ background: fondo }}
+                    aria-hidden="true"
+                  >
                     {modelo.emoji}
                   </span>
                   <span className="absolute inset-x-3 bottom-1.5 line-clamp-1 text-center font-mano text-lg text-[#3a3142]">
@@ -56,12 +64,18 @@ export default function Moodboard() {
               ) : (
                 <>
                   {p.adorno === "marco" && (
-                    <span className="pointer-events-none absolute inset-2 border opacity-40" style={{ borderColor: texto }} />
+                    <span
+                      className="pointer-events-none absolute inset-2 border opacity-40"
+                      style={{ borderColor: texto }}
+                    />
                   )}
                   {p.adorno === "mancha" && (
                     <span
                       className="absolute -right-8 -top-8 h-24 w-24 opacity-60"
-                      style={{ background: acento, borderRadius: "60% 40% 55% 45% / 55% 45% 60% 40%" }}
+                      style={{
+                        background: acento,
+                        borderRadius: "60% 40% 55% 45% / 55% 45% 60% 40%",
+                      }}
                       aria-hidden="true"
                     />
                   )}

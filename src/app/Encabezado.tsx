@@ -19,6 +19,12 @@ export default function Encabezado({ enCrear = false }: { enCrear?: boolean }) {
           {enCrear ? (
             <>
               <a
+                href="/mis-ebooks"
+                className="whitespace-nowrap rounded-full px-2 py-2 text-muted hover:text-foreground"
+              >
+                Mis ebooks
+              </a>
+              <a
                 href="/mi-cuenta"
                 className="whitespace-nowrap rounded-full px-2 py-2 text-muted hover:text-foreground"
               >

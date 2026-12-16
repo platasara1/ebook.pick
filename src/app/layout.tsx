@@ -39,9 +39,21 @@ const mano = Caveat({
 });
 
 // Más letras para personalizar el ebook como en Canva.
-const pacifico = Pacifico({ variable: "--font-pacifico", subsets: ["latin"], weight: "400" });
-const abril = Abril_Fatface({ variable: "--font-abril", subsets: ["latin"], weight: "400" });
-const quicksand = Quicksand({ variable: "--font-quicksand", subsets: ["latin"], weight: ["400", "600"] });
+const pacifico = Pacifico({
+  variable: "--font-pacifico",
+  subsets: ["latin"],
+  weight: "400",
+});
+const abril = Abril_Fatface({
+  variable: "--font-abril",
+  subsets: ["latin"],
+  weight: "400",
+});
+const quicksand = Quicksand({
+  variable: "--font-quicksand",
+  subsets: ["latin"],
+  weight: ["400", "600"],
+});
 
 export const metadata: Metadata = {
   title: producto.nombre,
@@ -50,7 +62,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${titulos.variable} ${texto.variable} ${elegante.variable} ${mano.variable} ${pacifico.variable} ${abril.variable} ${quicksand.variable} h-full antialiased`}>
+    <html
+      lang="es"
+      className={`${titulos.variable} ${texto.variable} ${elegante.variable} ${mano.variable} ${pacifico.variable} ${abril.variable} ${quicksand.variable} h-full antialiased`}
+    >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

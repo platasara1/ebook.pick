@@ -2,9 +2,16 @@ import type { IdeaEbook } from "@/content/ejemplo";
 import Encabezado from "../Encabezado";
 import PieDePagina from "../PieDePagina";
 import Creador from "./Creador";
+import type { EbookGuardado } from "./guardado";
 
 // La pantalla "Crear tu ebook". Puede empezar vacía o con una idea de la repisa.
-export default function Pantalla({ ideaInicial }: { ideaInicial: IdeaEbook | null }) {
+export default function Pantalla({
+  ideaInicial,
+  guardado = null,
+}: {
+  ideaInicial: IdeaEbook | null;
+  guardado?: EbookGuardado | null;
+}) {
   return (
     <div className="flex min-h-screen flex-col">
       <Encabezado enCrear />
@@ -15,11 +22,16 @@ export default function Pantalla({ ideaInicial }: { ideaInicial: IdeaEbook | nul
             Tu ebook ideal está por llegar
           </h1>
           <p className="max-w-2xl text-lg text-muted">
-            Escribe tu idea y mira cómo tu plantilla se arma sola mientras escribes. Después elige el diseño y cambia lo que quieras.
+            Escribe tu idea y mira cómo tu plantilla se arma sola mientras
+            escribes. Después elige el diseño y cambia lo que quieras.
           </p>
         </div>
 
-        <Creador ideaInicial={ideaInicial} />
+        <Creador
+          ideaInicial={ideaInicial}
+          guardado={guardado}
+          key={guardado?.id ?? "nuevo"}
+        />
       </main>
 
       <PieDePagina />

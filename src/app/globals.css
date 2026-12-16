@@ -55,7 +55,9 @@ h3 {
   font-weight: 700;
   padding: 0.95rem 2rem;
   box-shadow: 0 10px 24px -12px rgba(94, 76, 133, 0.75);
-  transition: background-color 0.2s, transform 0.2s;
+  transition:
+    background-color 0.2s,
+    transform 0.2s;
 }
 .boton-principal:hover {
   background: #6a5794;
@@ -70,7 +72,12 @@ h3 {
 /* Hoja de cuaderno para escribir la idea. */
 .cuaderno {
   background-color: #fffdfa;
-  background-image: repeating-linear-gradient(#fffdfa 0, #fffdfa 31px, var(--border) 31px, var(--border) 32px);
+  background-image: repeating-linear-gradient(
+    #fffdfa 0,
+    #fffdfa 31px,
+    var(--border) 31px,
+    var(--border) 32px
+  );
   background-attachment: local;
   line-height: 32px;
   border-left: 4px solid var(--amarillo);
@@ -78,7 +85,12 @@ h3 {
 
 /* Renglones para la etiqueta de la portada Cuaderno. */
 .cuaderno-mini {
-  background-image: repeating-linear-gradient(transparent 0, transparent 31px, var(--border) 31px, var(--border) 32px);
+  background-image: repeating-linear-gradient(
+    transparent 0,
+    transparent 31px,
+    var(--border) 31px,
+    var(--border) 32px
+  );
   line-height: 32px;
 }
 

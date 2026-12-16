@@ -11,6 +11,8 @@ import {
   type ModeloPlantilla,
 } from "@/content/ejemplo";
 import { leerDocumento } from "./leerDocumento";
+import { guardarEbook } from "./acciones";
+import type { DatosEbook, EbookGuardado } from "./guardado";
 import BarraTexto from "./BarraTexto";
 import Personalizar from "./Personalizar";
 import {
@@ -147,19 +149,29 @@ const modeloPorId = (id: string) =>
 
 export default function Creador({
   ideaInicial,
+  guardado = null,
 }: {
   ideaInicial: IdeaEbook | null;
+  guardado?: EbookGuardado | null;
 }) {
-  const [idea, setIdea] = useState(ideaInicial ? textoDeIdea(ideaInicial) : "");
-  const [temaId, setTemaId] = useState(ideaInicial?.temaId ?? modelos[0].id);
-  const [temaElegido, setTemaElegido] = useState(Boolean(ideaInicial));
+  // Si abre un ebook de "Mis ebooks", empezamos con todo lo que había guardado.
+  const g = guardado?.datos;
+  const [idea, setIdea] = useState(
+    g?.idea ?? (ideaInicial ? textoDeIdea(ideaInicial) : ""),
+  );
+  const [temaId, setTemaId] = useState(
+    g?.temaId ?? ideaInicial?.temaId ?? modelos[0].id,
+  );
+  const [temaElegido, setTemaElegido] = useState(Boolean(g || ideaInicial));
   const [ebook, setEbook] = useState<Ebook | null>(() =>
-    ideaInicial
-      ? armarEbook(textoDeIdea(ideaInicial), modeloPorId(ideaInicial.temaId))
-      : null,
+    g
+      ? g.ebook
+      : ideaInicial
+        ? armarEbook(textoDeIdea(ideaInicial), modeloPorId(ideaInicial.temaId))
+        : null,
   );
   const espera = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [diseno, setDiseno] = useState<DisenoId>("clasico");
+  const [diseno, setDiseno] = useState<DisenoId>(g?.diseno ?? "clasico");
   // La imagen de portada se queda solo en este navegador (no se sube a ningún lado).
   const [imagen, setImagen] = useState<string | null>(null);
 
@@ -353,16 +365,61 @@ export default function Creador({
   }
 
   // Personalización estilo Canva. Se guarda aparte para que no se borre mientras escribes.
-  const [estilo, setEstilo] = useState<Estilo>(estiloInicial);
+  const [estilo, setEstilo] = useState<Estilo>(g?.estilo ?? estiloInicial);
   const [colores, setColores] = useState<Partial<ModeloPlantilla["portada"]>>(
-    {},
+    g?.colores ?? {},
   );
 
   // Cada texto puede tener su propio estilo y los textos pequeños (como "Capítulo 1") se pueden cambiar.
   const [elementos, setElementos] = useState<Record<string, ElementoEstilo>>(
-    {},
+    g?.elementos ?? {},
   );
-  const [textos, setTextos] = useState<Record<string, string>>({});
+  const [textos, setTextos] = useState<Record<string, string>>(g?.textos ?? {});
+
+  // Guardar en "Mis ebooks" (Supabase). Las imágenes todavía no se guardan: solo viven en este navegador.
+  const [ebookId, setEbookId] = useState<string | null>(guardado?.id ?? null);
+  const [guardando, setGuardando] = useState<
+    "no" | "guardando" | "listo" | "error"
+  >("no");
+  const [errorGuardar, setErrorGuardar] = useState("");
+
+  async function guardar() {
+    if (!ebook) return;
+    setGuardando("guardando");
+    const sinImagenes: Ebook = {
+      ...ebook,
+      imagenIntro: undefined,
+      imagenCierre: undefined,
+      capitulos: ebook.capitulos.map((c) => ({ ...c, imagen: undefined })),
+    };
+    const datos: DatosEbook = JSON.parse(
+      JSON.stringify({
+        idea,
+        temaId,
+        ebook: sinImagenes,
+        diseno,
+        estilo,
+        colores,
+        elementos,
+        textos,
+      }),
+    );
+    try {
+      const r = await guardarEbook(ebookId, datos);
+      if ("error" in r) throw new Error(r.error);
+      setEbookId(r.id);
+      setGuardando("listo");
+      // La dirección cambia a la de este ebook, para poder volver a abrirlo.
+      window.history.replaceState(null, "", `/crear/ebook/${r.id}`);
+    } catch (e) {
+      setErrorGuardar(
+        e instanceof Error && e.message.startsWith("No pudimos")
+          ? e.message
+          : "No pudimos guardar tu ebook. Revisa que sigas con tu cuenta abierta e inténtalo otra vez.",
+      );
+      setGuardando("error");
+    }
+  }
   const [seleccion, setSeleccion] = useState<{
     clave: string;
     nombre: string;
@@ -684,16 +741,55 @@ export default function Creador({
             <div className="flex flex-col items-center gap-2 rounded-[2rem] bg-[#f6dccb] px-5 py-8 text-center">
               <h3 className="text-2xl md:text-3xl">¿Te gusta cómo quedó?</h3>
               <p className="max-w-md text-muted">
-                Descárgalo en PDF. Cuando se abra la ventana, elige{" "}
-                <strong>Guardar como PDF</strong>.
+                Guárdalo en tu cuenta para seguir otro día, o descárgalo en PDF
+                (en la ventana elige <strong>Guardar como PDF</strong>).
               </p>
-              <button
-                type="button"
-                onClick={descargar}
-                className="boton-principal mt-2 text-lg"
-              >
-                Descargar mi ebook ⬇
-              </button>
+              <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={guardar}
+                  disabled={guardando === "guardando"}
+                  className="boton-principal text-lg disabled:opacity-60"
+                >
+                  {guardando === "guardando"
+                    ? "Guardando…"
+                    : ebookId
+                      ? "Guardar cambios 💾"
+                      : "Guardar en Mis ebooks 💾"}
+                </button>
+                <button
+                  type="button"
+                  onClick={descargar}
+                  className="rounded-full border-[1.5px] border-foreground bg-white px-6 py-3 text-lg font-semibold transition hover:bg-foreground hover:text-white"
+                >
+                  Descargar PDF ⬇
+                </button>
+              </div>
+              <p role="status" className="min-h-6 text-sm">
+                {guardando === "listo" && (
+                  <span className="font-semibold text-morado">
+                    ¡Guardado! Lo encuentras en{" "}
+                    <a href="/mis-ebooks" className="underline">
+                      Mis ebooks
+                    </a>
+                    .
+                  </span>
+                )}
+                {guardando === "error" && (
+                  <span className="font-semibold text-[#b3261e]">
+                    {errorGuardar}
+                  </span>
+                )}
+              </p>
+              {(imagen ||
+                ebook?.imagenIntro ||
+                ebook?.imagenCierre ||
+                ebook?.capitulos.some((c) => c.imagen)) && (
+                <p className="max-w-md text-xs text-muted">
+                  Las fotos todavía no se guardan: solo el texto, los colores y
+                  el diseño.
+                </p>
+              )}
             </div>
           </section>
         </EstiloContext.Provider>
