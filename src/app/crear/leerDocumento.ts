@@ -281,12 +281,10 @@ function organizar(bloques: Bloque[], nombreArchivo: string): Documento {
   return {
     titulo: recortar(titulo, 120),
     introduccion: introduccion ? recortar(introduccion, 900) : undefined,
-    capitulos: capitulos
-      .slice(0, 20)
-      .map((c) => ({
-        titulo: recortar(c.titulo, 100),
-        texto: recortar(c.texto, 1600),
-      })),
+    capitulos: capitulos.slice(0, 20).map((c) => ({
+      titulo: recortar(c.titulo, 100),
+      texto: recortar(c.texto, 1600),
+    })),
     cierre,
     textoCompleto,
   };

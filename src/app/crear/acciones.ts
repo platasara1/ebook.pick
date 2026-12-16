@@ -61,7 +61,7 @@ export async function listarEbooks(): Promise<ResumenEbook[]> {
   const { data, error } = await supabaseServidor()
     .from("ebooks")
     .select(
-      "id, titulo, diseno, actualizado, portada:datos->ebook->modelo->portada, colores:datos->colores",
+      "id, titulo, diseno, actualizado, publicado, autor, portada:datos->ebook->modelo->portada, colores:datos->colores",
     )
     .eq("user_id", userId)
     .order("actualizado", { ascending: false });
@@ -75,6 +75,8 @@ export async function listarEbooks(): Promise<ResumenEbook[]> {
       ...(f.colores as object),
     },
     actualizado: f.actualizado,
+    publicado: f.publicado,
+    autor: f.autor,
   }));
 }
 
@@ -83,11 +85,18 @@ export async function cargarEbook(id: string): Promise<EbookGuardado | null> {
   const userId = await usuario();
   const { data } = await supabaseServidor()
     .from("ebooks")
-    .select("id, datos")
+    .select("id, datos, publicado, autor")
     .eq("id", id)
     .eq("user_id", userId)
     .maybeSingle();
-  return data ? { id: data.id, datos: data.datos as DatosEbook } : null;
+  return data
+    ? {
+        id: data.id,
+        datos: data.datos as DatosEbook,
+        publicado: data.publicado,
+        autor: data.autor,
+      }
+    : null;
 }
 
 export async function borrarEbook(id: string) {
@@ -99,4 +108,58 @@ export async function borrarEbook(id: string) {
     .eq("id", id)
     .eq("user_id", userId);
   revalidatePath("/mis-ebooks");
+}
+
+// Publicar: el ebook aparece en "Leer" con el nombre de autor que la persona eligió.
+export async function publicarEbook(
+  id: string,
+  autor: string,
+): Promise<{ ok: true } | { error: string }> {
+  const nombre = autor.replace(/\s+/g, " ").trim();
+  if (nombre.length < 2 || nombre.length > 40)
+    return { error: "Tu nombre de autor debe tener entre 2 y 40 letras." };
+  if (nombre.includes("@")) return { error: "Usa un apodo, no tu correo." };
+  if (!esId(id)) return { error: "No encontramos ese ebook." };
+  try {
+    const userId = await usuario();
+    const { data, error } = await supabaseServidor()
+      .from("ebooks")
+      .update({
+        publicado: true,
+        autor: nombre,
+        publicado_en: new Date().toISOString(),
+      })
+      .eq("id", id)
+      .eq("user_id", userId)
+      .select("id");
+    if (error) throw error;
+    if (!data?.length) return { error: "Primero guarda tu ebook." };
+    revalidatePath("/mis-ebooks");
+    revalidatePath("/leer");
+    return { ok: true };
+  } catch (e) {
+    console.error("[ebooks] No se pudo publicar:", e);
+    return { error: "No pudimos publicar tu ebook. Inténtalo otra vez." };
+  }
+}
+
+export async function despublicarEbook(
+  id: string,
+): Promise<{ ok: true } | { error: string }> {
+  if (!esId(id)) return { error: "No encontramos ese ebook." };
+  try {
+    const userId = await usuario();
+    const { error } = await supabaseServidor()
+      .from("ebooks")
+      .update({ publicado: false })
+      .eq("id", id)
+      .eq("user_id", userId);
+    if (error) throw error;
+    revalidatePath("/mis-ebooks");
+    revalidatePath("/leer");
+    return { ok: true };
+  } catch (e) {
+    console.error("[ebooks] No se pudo despublicar:", e);
+    return { error: "No pudimos quitarlo de Leer. Inténtalo otra vez." };
+  }
 }

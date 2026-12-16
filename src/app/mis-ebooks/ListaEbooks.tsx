@@ -3,6 +3,7 @@
 import { useTransition } from "react";
 import { MiniPortada } from "../crear/Plantilla";
 import { borrarEbook } from "../crear/acciones";
+import BotonPublicar from "../crear/BotonPublicar";
 import type { ResumenEbook } from "../crear/guardado";
 
 const fecha = (iso: string) =>
@@ -36,6 +37,12 @@ export default function ListaEbooks({ ebooks }: { ebooks: ResumenEbook[] }) {
             </span>
           </a>
           <span className="text-xs text-muted">{fecha(e.actualizado)}</span>
+          <BotonPublicar
+            id={e.id}
+            publicado={e.publicado}
+            autor={e.autor}
+            pequeno
+          />
           <button
             type="button"
             onClick={() => {

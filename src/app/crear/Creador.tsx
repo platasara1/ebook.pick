@@ -14,6 +14,7 @@ import { leerDocumento } from "./leerDocumento";
 import { guardarEbook } from "./acciones";
 import type { DatosEbook, EbookGuardado } from "./guardado";
 import BarraTexto from "./BarraTexto";
+import BotonPublicar from "./BotonPublicar";
 import Personalizar from "./Personalizar";
 import {
   disenos,
@@ -789,6 +790,19 @@ export default function Creador({
                   </span>
                 )}
               </p>
+              {ebookId && (
+                <div className="flex flex-col items-center gap-1">
+                  <p className="max-w-md text-sm text-muted">
+                    ¿Quieres que otras personas lo lean? Publícalo en Leer.
+                  </p>
+                  <BotonPublicar
+                    key={ebookId}
+                    id={ebookId}
+                    publicado={guardado?.id === ebookId && guardado.publicado}
+                    autor={guardado?.id === ebookId ? guardado.autor : null}
+                  />
+                </div>
+              )}
               {(imagen ||
                 ebook?.imagenIntro ||
                 ebook?.imagenCierre ||

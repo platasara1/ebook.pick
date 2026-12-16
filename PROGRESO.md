@@ -23,4 +23,5 @@ Cada idea pasa por `/coding-agent` y su prompt queda en la carpeta `prompts/`.
 
 - Capa 2: login con WorkOS (Google o correo) funcionando en el link publicado. Primero se entra y después se crea el ebook.
 - Capa 3: "Mis ebooks" con Supabase. Cada persona guarda, abre y borra sus ebooks (las fotos todavía no se guardan).
+- Publicar y Leer: los autores publican sus ebooks con un apodo y cualquiera los lee en /leer, sin cuenta.
 

@@ -18,6 +18,12 @@ export default function Encabezado({ enCrear = false }: { enCrear?: boolean }) {
         <nav className="flex items-center gap-1 text-sm font-semibold sm:gap-2">
           {enCrear ? (
             <>
+              <Link
+                href="/leer"
+                className="whitespace-nowrap rounded-full px-2 py-2 text-muted hover:text-foreground"
+              >
+                Leer
+              </Link>
               <a
                 href="/mis-ebooks"
                 className="whitespace-nowrap rounded-full px-2 py-2 text-muted hover:text-foreground"
@@ -33,14 +39,20 @@ export default function Encabezado({ enCrear = false }: { enCrear?: boolean }) {
             </>
           ) : (
             <>
-              <a
-                href="#como-funciona"
+              <Link
+                href="/leer"
+                className="whitespace-nowrap rounded-full px-2 py-2 text-muted hover:text-foreground"
+              >
+                Leer
+              </Link>
+              <Link
+                href="/#como-funciona"
                 className="hidden rounded-full px-4 py-2 text-muted hover:text-foreground sm:block"
               >
                 Cómo funciona
-              </a>
+              </Link>
               <Link
-                href="#entrar"
+                href="/#entrar"
                 className="whitespace-nowrap rounded-full border-[1.5px] border-foreground px-4 py-2 transition hover:bg-foreground hover:text-white"
               >
                 Crear mi ebook

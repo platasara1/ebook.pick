@@ -21,6 +21,18 @@ export default function Home() {
               {producto.subtitulo}
             </p>
             <Entrar />
+            <div className="flex w-full max-w-sm flex-col gap-2 rounded-[2rem] bg-lila px-6 py-5">
+              <p className="font-semibold">¿Solo quieres leer?</p>
+              <Link
+                href="/leer"
+                className="flex w-full items-center justify-center rounded-full border-[1.5px] border-morado bg-white px-5 py-3 font-semibold text-morado transition hover:bg-morado hover:text-white"
+              >
+                Entrar como lector 📖
+              </Link>
+              <p className="text-center text-xs text-muted">
+                Sin cuenta: lee los ebooks que publica la comunidad.
+              </p>
+            </div>
             <div className="flex flex-wrap items-center gap-5 pt-2">
               <a
                 href="#como-funciona"

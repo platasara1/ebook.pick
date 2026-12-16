@@ -13,7 +13,26 @@ export type DatosEbook = {
   textos: Record<string, string>;
 };
 
-export type EbookGuardado = { id: string; datos: DatosEbook };
+export type EbookGuardado = {
+  id: string;
+  datos: DatosEbook;
+  publicado?: boolean;
+  autor?: string | null;
+};
+
+// Lo que se comparte de un ebook publicado: nunca el correo ni la cuenta de quien lo hizo.
+export type DatosLectura = Pick<
+  DatosEbook,
+  "ebook" | "diseno" | "estilo" | "colores" | "elementos" | "textos"
+>;
+
+export type EbookPublico = {
+  id: string;
+  titulo: string;
+  autor: string;
+  diseno: DisenoId;
+  portada: ModeloPlantilla["portada"];
+};
 
 export type ResumenEbook = {
   id: string;
@@ -21,4 +40,6 @@ export type ResumenEbook = {
   diseno: DisenoId;
   portada: ModeloPlantilla["portada"];
   actualizado: string;
+  publicado: boolean;
+  autor: string | null;
 };
