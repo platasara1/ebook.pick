@@ -2,6 +2,7 @@ import posthog from "posthog-js";
 
 // Los momentos importantes de ebook.pick. Solo datos sin nombres ni correos.
 type Evento =
+  | "generar_ideas"
   | "ebook_generado"
   | "ebook_guardado"
   | "ebook_publicado"

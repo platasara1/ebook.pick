@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { producto } from "@/content/producto";
+import BotonGenerarIdeas from "./BotonGenerarIdeas";
 import Encabezado from "./Encabezado";
 import Entrar from "./Entrar";
 import Moodboard from "./Moodboard";
@@ -111,9 +112,7 @@ export default function Home() {
               Escribe tu idea y ebook.pick te ayuda a convertirla en tu próximo
               ebook.
             </p>
-            <Link href="#entrar" className="boton-principal mt-2 text-lg">
-              {producto.botonPrincipal}
-            </Link>
+            <BotonGenerarIdeas texto={producto.botonPrincipal} />
           </div>
         </section>
       </main>
