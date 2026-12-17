@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { withAuth } from "@workos-inc/authkit-nextjs";
 import Encabezado from "../Encabezado";
+import AsesorVoz from "../AsesorVoz";
 import PieDePagina from "../PieDePagina";
 import { producto } from "@/content/producto";
 import { listarEbooks } from "../crear/acciones";
@@ -57,6 +58,7 @@ export default function MisEbooks() {
         </Suspense>
       </main>
       <PieDePagina />
+      <AsesorVoz />
     </div>
   );
 }

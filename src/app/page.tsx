@@ -4,6 +4,7 @@ import BotonGenerarIdeas from "./BotonGenerarIdeas";
 import Encabezado from "./Encabezado";
 import Entrar from "./Entrar";
 import Moodboard from "./Moodboard";
+import AsesorVoz from "./AsesorVoz";
 import PieDePagina from "./PieDePagina";
 
 export default function Home() {
@@ -118,6 +119,7 @@ export default function Home() {
       </main>
 
       <PieDePagina />
+      <AsesorVoz />
     </div>
   );
 }

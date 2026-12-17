@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import Encabezado from "../Encabezado";
+import AsesorVoz from "../AsesorVoz";
 import PieDePagina from "../PieDePagina";
 import { producto } from "@/content/producto";
 import ListaLectura from "./ListaLectura";
@@ -59,6 +60,7 @@ export default function Leer() {
         </Suspense>
       </main>
       <PieDePagina />
+      <AsesorVoz />
     </div>
   );
 }
