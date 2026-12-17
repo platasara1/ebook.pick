@@ -4,6 +4,7 @@
 // cada ebook tiene un id fijo, así que se actualiza en vez de duplicarse.
 // Para borrarlos todos: delete from ebooks where user_id = 'ejemplo-ebookpick';
 import { createHash } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
 import { modelos } from "../src/content/ejemplo.ts";
 import {
   ebooksEjemplo,
@@ -24,7 +25,18 @@ function idFijo(clave) {
 
 const texto = (s) => `'${String(s).replace(/'/g, "''")}'`;
 
-const filas = ebooksEjemplo.map((e, i) => {
+// --solo clave1,clave2 arma el SQL solo de esos ebooks.
+const iSolo = process.argv.indexOf("--solo");
+const solo = iSolo > 0 ? process.argv[iSolo + 1].split(",") : null;
+// Borradores largos opcionales: src/content/ebooks-largos/<clave>.json
+const largo = (clave) => {
+  const f = new URL(`../src/content/ebooks-largos/${clave}.json`, import.meta.url);
+  return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : {};
+};
+
+const filas = ebooksEjemplo.flatMap((e0, i) => {
+  if (solo && !solo.includes(e0.clave)) return [];
+  const e = { ...e0, ...largo(e0.clave) };
   const m = modelos.find((x) => x.id === e.temaId);
   if (!m) throw new Error(`Tema desconocido: ${e.temaId}`);
   // Para leer solo se usa el tema, el emoji y los colores (estos ebooks no se editan).
@@ -62,7 +74,7 @@ const filas = ebooksEjemplo.map((e, i) => {
     elementos: {},
     textos: {},
   };
-  return `(${texto(idFijo(e.clave))}, ${texto(USUARIO)}, ${texto(e.titulo)}, ${texto(diseno)}, ${texto(JSON.stringify(datos))}::jsonb, ${texto(e.autor)}, true, ${texto(fecha.toISOString())})`;
+  return [`(${texto(idFijo(e.clave))}, ${texto(USUARIO)}, ${texto(e.titulo)}, ${texto(diseno)}, ${texto(JSON.stringify(datos))}::jsonb, ${texto(e.autor)}, true, ${texto(fecha.toISOString())})`];
 });
 
 console.log(`insert into ebooks (id, user_id, titulo, diseno, datos, autor, publicado, publicado_en) values
