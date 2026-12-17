@@ -6,9 +6,10 @@
 1. En `src/content/ebooks-ejemplo.ts`, reescribe los **primeros 10 ebooks** de la lista (los 3 de negocios, los 2 de cocina, los 2 de salud, los 2 de educación y "Instagram para tu emprendimiento").
 2. Cada uno de esos 10 ebooks queda con **8 capítulos**. Mantén los capítulos que ya tiene y agrega 4 nuevos que sigan el mismo tema.
 3. Cada capítulo tiene unos 3 párrafos: un consejo claro, un ejemplo real con un emprendedor joven inventado y pasos numerados para aplicarlo hoy.
-4. Alarga también la introducción, a unos 2 párrafos, y el cierre, con un reto final.
-5. Mantén el mismo título, subtítulo, autor, diseño y colores de cada ebook, para que se reconozcan.
-6. Vuelve a cargarlos en Supabase con el script `scripts/ebooks-ejemplo.mjs`. Como cada ebook tiene un id fijo, se actualizan sin duplicarse.
+4. **Cada página queda llena de texto**, como en la captura del editor: unas 250 palabras por página, sin espacios vacíos. Si un capítulo tiene más texto, sigue en una página extra justo después (las páginas `extra: true` que ya existen, sin título propio).
+5. Alarga también la introducción, a unos 2 párrafos, y el cierre, con un reto final.
+6. Mantén el mismo título, subtítulo, autor, diseño y colores de cada ebook, para que se reconozcan.
+7. Vuelve a cargarlos en Supabase con el script `scripts/ebooks-ejemplo.mjs`. Como cada ebook tiene un id fijo, se actualizan sin duplicarse.
 
 **D · Destinatario:** Emprendedores jóvenes y lectores de la sección Leer de ebook.pick que quieren aprender algo útil de verdad.
 
@@ -21,7 +22,7 @@
 - Mantén el pie de página "Hecho en NEXT" y que se vea bien en celular.
 
 **E · Estructura y cómo sabremos que quedó:**
-- En https://ebook-pick.vercel.app/leer abro "Emprende desde tu casa con poco dinero" y veo 8 capítulos largos, con consejos, ejemplos y pasos.
+- En https://ebook-pick.vercel.app/leer abro "Emprende desde tu casa con poco dinero" y veo 8 capítulos largos, con consejos, ejemplos y pasos, y cada página está llena de texto.
 - Los otros 20 ebooks de ejemplo siguen como estaban.
 - Al terminar: verifica con npm run build, haz commit con un mensaje corto en español y git push. Explícame en 2 líneas qué cambió.
 
