@@ -8,7 +8,7 @@ Las skills de cada capa actualizan este archivo. Escribe `/mi-progreso` para ver
 - [x] Pantalla principal (tiempo de producto) — `/coding-agent`
 - [x] Capa 3 · Datos reales (Supabase) — `/capa-3-datos`
 - [x] Capa 4 · Métricas (PostHog) — `/capa-4-metricas`
-- [ ] Capa 5 · Agente de voz (ElevenLabs) — `/capa-5-voz`
+- [x] Capa 5 · Agente de voz (ElevenLabs) — `/capa-5-voz`
 - [ ] Pitch — `/pitch`
 
 ## Link publicado
@@ -26,3 +26,4 @@ Cada idea pasa por `/coding-agent` y su prompt queda en la carpeta `prompts/`.
 - Publicar y Leer: los autores publican sus ebooks con un apodo y cualquiera los lee en /leer, sin cuenta.
 - Capa 4: PostHog cuenta visitas y los momentos clave (ebook creado, guardado, publicado y leído), sin datos personales.
 
+- Capa 5: Pick, asesor de voz con ElevenLabs (amable y divertido), en inicio, Leer y Mis ebooks. Solo habla de ebook.pick y ya respondió preguntas reales.
