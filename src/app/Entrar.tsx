@@ -1,3 +1,7 @@
+"use client";
+
+import { medir } from "@/lib/medir";
+
 // Tarjeta para entrar: con el correo (te llega un código) o con Google.
 export default function Entrar() {
   return (
@@ -12,6 +16,7 @@ export default function Entrar() {
 
       <a
         href="/entrar?con=google"
+        onClick={() => medir("empezar_ebook", { con: "google" }, true)}
         className="mt-6 flex w-full items-center justify-center gap-3 rounded-full border-[1.5px] border-border bg-white px-5 py-3 font-semibold transition hover:border-morado"
       >
         <svg viewBox="0 0 48 48" className="h-5 w-5" aria-hidden="true">
@@ -40,7 +45,12 @@ export default function Entrar() {
         <span className="h-px flex-1 bg-border" />
       </div>
 
-      <form action="/entrar" method="get" className="flex flex-col gap-3">
+      <form
+        action="/entrar"
+        method="get"
+        onSubmit={() => medir("empezar_ebook", { con: "correo" }, true)}
+        className="flex flex-col gap-3"
+      >
         <label htmlFor="correo" className="text-sm font-semibold">
           Tu correo
         </label>
