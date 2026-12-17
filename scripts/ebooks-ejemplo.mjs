@@ -40,6 +40,21 @@ const largo = (clave) => {
 const filas = ebooksEjemplo.flatMap((e0, i) => {
   if (solo && !solo.includes(e0.clave)) return [];
   const e = { ...e0, ...largo(e0.clave) };
+  // Los "Pasos para hoy" van en una página aparte, justo después del capítulo.
+  const SEP = "\n\nPasos para hoy:";
+  e.capitulos = e.capitulos.flatMap((c) => {
+    const k = c.texto.indexOf(SEP);
+    return k < 0
+      ? [c]
+      : [
+          { titulo: c.titulo, texto: c.texto.slice(0, k) },
+          { titulo: "", extra: true, texto: c.texto.slice(k + 2) },
+        ];
+  });
+  // Texto alineado a la izquierda, como en un libro (los títulos quedan como están).
+  const izquierda = { alineacion: "left" };
+  const elementos = { intro: izquierda, cierre: izquierda };
+  e.capitulos.forEach((_, n) => (elementos[`cap:${n}:texto`] = izquierda));
   const m = modelos.find((x) => x.id === e.temaId);
   if (!m) throw new Error(`Tema desconocido: ${e.temaId}`);
   // Para leer solo se usa el tema, el emoji y los colores (estos ebooks no se editan).
@@ -74,7 +89,7 @@ const filas = ebooksEjemplo.flatMap((e0, i) => {
     diseno,
     estilo: { tamano: "m" },
     colores,
-    elementos: {},
+    elementos,
     textos: {},
   };
   return [
