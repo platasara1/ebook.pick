@@ -1062,31 +1062,99 @@ export const ebooksEjemplo: EbookEjemplo[] = [
     subtitulo: "Nombre, colores y voz de tu negocio",
     autor: "Mila Branding",
     introduccion:
-      "Una marca no es solo un logo: es lo que la gente siente cuando piensa en ti. Vamos a construirla paso a paso.",
+      "Cuando empecé a ayudar a pequeños negocios, me di cuenta de algo: muchos tenían productos buenísimos, pero nadie los recordaba. Vendían una vez y luego el cliente se olvidaba de su nombre, de su perfil y hasta de dónde había comprado. No era un problema de calidad, era un problema de marca. Una marca no es solo un logo bonito: es lo que la gente siente y recuerda cuando piensa en ti, en tu forma de atender y en tu manera de hablar.\n\nEn este ebook vamos a construir tu marca paso a paso, sin gastar mucho dinero y sin necesidad de ser diseñador. Vas a elegir un nombre que funcione, unos colores que te representen, una voz propia y una historia que conecte. Cada capítulo trae un consejo claro, el ejemplo de un emprendedor joven como tú y pasos que puedes hacer hoy mismo. Toma un cuaderno, porque al final vas a tener tu propia guía de marca.",
     capitulos: [
       {
         titulo: "Un nombre corto",
         texto:
-          "Elige un nombre fácil de decir, escribir y buscar. Revisa que esté libre en redes antes de enamorarte de él.",
+          "El nombre es lo primero que la gente conoce de tu negocio, así que tiene que ser fácil de decir, de escribir y de buscar. Si alguien lo escucha en una conversación y no sabe cómo escribirlo, ya perdiste un cliente. Los mejores nombres son cortos, de una o dos palabras, y dan una pista de lo que haces o de cómo te quieres sentir. Evita letras raras, números difíciles o palabras en otro idioma que tus clientes no pronuncian bien. Antes de enamorarte de un nombre, revisa que esté libre en Instagram, TikTok y WhatsApp Business, y que nadie cerca de ti lo esté usando.\n\nValentina, de Bucaramanga, empezó vendiendo aretes hechos a mano con el nombre “Accesorios y Detalles Valentina Creaciones”. Era tan largo que nadie lo recordaba y en Instagram aparecía cortado. Probó con cinco opciones más cortas y se las dijo en voz alta a diez amigas. La que todas recordaron al día siguiente fue “Brillito”. La revisó en redes, estaba libre, y en dos meses la gente empezó a etiquetarla sin que ella lo pidiera.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Escribe una lista de diez nombres posibles, sin juzgarlos todavía.\n2. Tacha los que tengan más de dos palabras o sean difíciles de escribir.\n3. Busca los que quedan en Instagram y TikTok para ver si están libres.\n4. Dile tus tres favoritos a cinco personas y pregúntales al día siguiente cuál recuerdan.",
       },
       {
         titulo: "Tus colores",
         texto:
-          "Escoge dos o tres colores que transmitan lo que quieres: calma, energía o elegancia. Úsalos siempre igual.",
+          "Los colores comunican antes que las palabras. Un verde suave transmite calma y naturaleza, un rojo da energía y urgencia, un negro con dorado se siente elegante y un amarillo se ve alegre y juvenil. Escoge dos o tres colores principales que vayan con lo que quieres que la gente sienta y úsalos siempre igual: en tus publicaciones, tus empaques, tus etiquetas y hasta en tu foto de perfil. Si cambias de colores cada semana, la gente no te reconoce cuando aparece tu publicación en su pantalla. Guarda el código exacto de cada color para no improvisar.\n\nMateo, de Arequipa, vende granola casera. Al principio cada publicación tenía colores distintos según el filtro del día. Un amigo le preguntó si eran tres negocios diferentes. Mateo eligió un café claro, un verde oliva y un blanco crema, porque quería que su granola se sintiera natural y casera. Cambió sus etiquetas, su perfil y sus historias. Ahora sus clientes le dicen que reconocen sus publicaciones antes de leer el nombre, y eso le trae pedidos sin pagar publicidad.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Escribe tres emociones que quieres que tu marca transmita.\n2. Elige dos o tres colores que vayan con esas emociones.\n3. Guarda el código de cada color en las notas de tu celular.\n4. Cambia tu foto de perfil y tu próxima publicación usando solo esos colores.",
       },
       {
         titulo: "Tu forma de hablar",
         texto:
-          "Decide si tu marca habla cercana, divertida o seria. Escribe tres palabras que la describan y respétalas en cada mensaje.",
+          "Tu marca también tiene una voz, y se nota en cada mensaje, cada descripción y cada respuesta por WhatsApp. Puede ser cercana como una amiga, divertida y llena de chistes, o seria y profesional. Ninguna es mejor que otra; lo importante es que vaya con tus clientes y que sea siempre la misma. Escribe tres palabras que describan cómo habla tu marca, por ejemplo “alegre, clara y cálida”, y antes de publicar algo pregúntate si suena así. Decide también qué palabras nunca usarías y si tratas a la gente de tú o de usted.\n\nSofía, de Guadalajara, hace galletas decoradas para cumpleaños. Respondía a veces con muchos emojis y a veces con frases muy formales, según su ánimo. Sus clientas no sabían qué esperar. Decidió que su marca sería “dulce, divertida y atenta”. Creó saludos fijos como “¡Hola! Qué emoción que celebres con nosotras” y una despedida con su emoji favorito. Ahora sus mensajes se sienten de la misma persona siempre, y varias clientas le dicen que escribirle es lo más bonito del pedido.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Escribe tres palabras que describan la voz de tu marca.\n2. Decide si tratas a tus clientes de tú o de usted.\n3. Crea un saludo y una despedida fijos para WhatsApp.\n4. Reescribe la descripción de tu perfil para que suene con esa voz.",
       },
       {
         titulo: "Sé constante",
         texto:
-          "La gente reconoce una marca cuando la ve repetida. Mismos colores, mismo tono y misma calidad en todo.",
+          "La gente reconoce una marca cuando la ve repetida muchas veces de la misma forma. Por eso la constancia vale más que la perfección. Mismos colores, mismo tono, misma calidad y misma frecuencia en todo lo que haces. Si un día publicas con un estilo elegante y al otro con uno infantil, confundes a tus clientes. Lo mismo pasa con tu producto: si una vez lo entregas impecable y la siguiente llega descuidado, tu marca pierde fuerza. Ser constante no es aburrido; es lo que hace que la gente confíe en ti y te recomiende.\n\nAndrés, de Cuenca, vende camisetas estampadas. Publicaba diez veces una semana y luego desaparecía un mes. Cuando volvía, sus seguidores ya lo habían olvidado. Decidió publicar solo tres veces por semana, siempre lunes, miércoles y viernes, con el mismo estilo de foto y el mismo fondo gris. También empacó todas sus camisetas con la misma bolsa y una nota escrita a mano. Tres meses después, sus seguidores esperaban sus publicaciones y sus ventas se volvieron más estables.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Decide cuántas veces por semana vas a publicar y qué días.\n2. Elige un mismo fondo o estilo para las fotos de tus productos.\n3. Define cómo empacas cada pedido para que siempre sea igual.\n4. Anota en un calendario tus publicaciones de las próximas dos semanas.",
+      },
+      {
+        titulo: "Tu logo sencillo",
+        texto:
+          "No necesitas pagar mucho por un logo para empezar. Un buen logo es sencillo, se entiende en tamaño pequeño y funciona en blanco y negro. Piensa en tu foto de perfil: se ve del tamaño de una uña, así que un dibujo lleno de detalles se vuelve una mancha. Muchas marcas fuertes usan solo su nombre con una letra bonita o un símbolo simple. Puedes hacerlo tú mismo en una aplicación gratuita de diseño, usando tus colores y una o dos tipografías. Lo importante es que lo uses siempre igual y no lo cambies cada mes.\n\nDaniela, de Santiago, tiene un emprendimiento de velas aromáticas. Su primer logo tenía flores, una vela, su nombre completo y una frase, y en el perfil no se leía nada. Lo simplificó: dejó solo la palabra “Lumi” con una letra redonda y una pequeña llama encima de la i. Lo hizo en una tarde con una aplicación gratuita. Ahora lo pone en sus etiquetas, sus historias y sus stickers, y la gente lo reconoce incluso cuando lo ve en pequeño.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Mira los logos de cinco marcas que te gusten y anota qué tienen en común.\n2. Dibuja en papel tres versiones sencillas de tu logo.\n3. Pasa tu favorita a una aplicación gratuita usando tus colores.\n4. Pruébalo como foto de perfil y revisa que se entienda en tamaño pequeño.",
+      },
+      {
+        titulo: "Tu historia de marca",
+        texto:
+          "Las personas no compran solo productos, compran historias. Contar por qué empezaste, qué te inspiró y qué quieres lograr hace que tus clientes sientan que te conocen y que apoyarte vale la pena. Tu historia no tiene que ser dramática; basta con que sea verdadera. Quizás empezaste porque tu abuela te enseñó a cocinar, porque no encontrabas algo que necesitabas o porque querías ayudar a tu familia. Escríbela en pocas líneas, con palabras sencillas, y compártela en tu perfil, en tus publicaciones fijadas y cuando alguien te pregunte quién eres.\n\nJulián, de Montevideo, vende salsas picantes. Durante meses solo publicaba fotos de frascos y precios. Un día grabó un video contando que la receta era de su abuelo, que la preparaba los domingos para toda la familia, y que él quería que más gente probara ese sabor. Ese video tuvo más comentarios que todas sus publicaciones juntas. Muchos clientes nuevos le escribieron diciendo que compraban porque les recordaba a su propia familia.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Escribe en cinco líneas por qué empezaste tu negocio.\n2. Agrega qué te hace diferente y qué sueñas lograr con tu marca.\n3. Resume tu historia en una frase corta para tu perfil.\n4. Graba un video de un minuto contando tu historia y publícalo como fijado.",
+      },
+      {
+        titulo: "La experiencia del cliente",
+        texto:
+          "Tu marca no está solo en tus redes; está en cada momento en que un cliente tiene contacto contigo. Cómo respondes un mensaje, cuánto tardas, cómo llega el pedido, qué pasa si algo sale mal. Todo eso forma la imagen que la gente tiene de ti. Una buena experiencia hace que el cliente vuelva y te recomiende; una mala puede borrar todo lo que construiste con tu logo y tus colores. Piensa en tres detalles pequeños que puedes cuidar, como una nota de agradecimiento, un empaque bonito o un mensaje después de la entrega.\n\nIsabella, de Quito, vende ropa de segunda mano en buen estado. Notó que muchas clientas compraban una vez y no volvían. Empezó a enviar cada prenda doblada con papel de seda, una tarjeta escrita a mano con el nombre de la clienta y un pequeño dulce. Dos días después de la entrega, les escribía para preguntar si les había quedado bien. En pocas semanas, sus clientas empezaron a subir fotos de los paquetes y a etiquetarla, y la mitad volvió a comprar.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Escribe cada paso que vive un cliente, desde que te escribe hasta que recibe.\n2. Marca el paso donde crees que la experiencia es más débil.\n3. Elige un detalle pequeño y barato para mejorar ese paso.\n4. Aplícalo en tus próximos tres pedidos y pregunta a tus clientes qué les pareció.",
+      },
+      {
+        titulo: "Tu manual de marca",
+        texto:
+          "Cuando ya tienes nombre, colores, voz, logo e historia, es momento de juntarlo todo en un manual de marca. No tiene que ser un documento largo ni profesional; puede ser una sola página o una nota en tu celular. Este manual te ayuda a no improvisar y a que cualquier persona que te ayude, como un hermano, una amiga o un socio, haga las cosas igual que tú. Incluye tus colores con sus códigos, tu logo, tus tipografías, tus tres palabras de voz, tu historia corta y los detalles de tu experiencia de cliente.\n\nSamuel, de Asunción, vende jugos naturales con su prima. Cada uno publicaba a su manera y los clientes notaban la diferencia. Se sentaron una tarde y armaron una página con sus colores, su logo, su forma de saludar, los días de publicación y cómo empacar cada pedido. La pegaron en la pared de la cocina y la guardaron en el celular. Desde entonces, no importa quién responda o quién publique, la marca se ve y se siente igual.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Abre una nota en tu celular y titúlala “Mi marca”.\n2. Escribe tu nombre, tus colores con códigos y tus tres palabras de voz.\n3. Agrega tu logo, tu historia corta y tus detalles de atención.\n4. Comparte el manual con quien te ayude y revísalo cada tres meses.",
       },
     ],
     cierre:
-      "Escribe en una hoja el nombre, los colores y las tres palabras de tu marca. Esa es tu guía.",
+      "Ahora sabes que una marca se construye con decisiones pequeñas y repetidas: un nombre fácil de recordar, unos colores que transmiten lo que sientes, una voz propia, un logo sencillo, una historia verdadera y una experiencia que haga sonreír a tus clientes. No necesitas un gran presupuesto, necesitas claridad y constancia. Cada publicación, cada mensaje y cada paquete es una oportunidad para que la gente te recuerde. Tu reto: esta semana arma tu manual de marca de una página y aplica todo lo que escribiste en tus próximas cinco publicaciones y en tus próximos tres pedidos.",
   },
   {
     clave: "marketing-tiktok",
@@ -1095,31 +1163,99 @@ export const ebooksEjemplo: EbookEjemplo[] = [
     subtitulo: "Ideas fáciles para grabar con tu celular",
     autor: "Tommy Clips",
     introduccion:
-      "Un video de 15 segundos puede traerte más clientes que un mes de publicaciones. Te muestro cómo hacerlo sin miedo a la cámara.",
+      "La primera vez que grabé un video para vender, lo borré diez veces antes de publicarlo. Me daba pena mi voz, mi cara y hasta el fondo de mi cuarto. Cuando por fin lo subí, no fue perfecto, pero esa misma noche me escribieron tres personas preguntando por el producto. Ahí entendí que un video de quince segundos, bien pensado, puede traerte más clientes que un mes entero de publicaciones con fotos.\n\nEn este ebook te voy a mostrar cómo hacer videos que vendan en TikTok usando solo tu celular, sin equipos caros y sin miedo a la cámara. Vas a aprender a enganchar desde el primer segundo, a mostrar tu proceso, a usar tendencias con inteligencia, a editar rápido y a medir qué funciona. Cada capítulo tiene un consejo, la historia de un emprendedor joven y pasos para aplicar hoy. Prepara tu celular, que vamos a grabar.",
     capitulos: [
       {
         titulo: "Engancha en 2 segundos",
         texto:
-          "Empieza con una pregunta o una imagen sorprendente. Si el inicio no atrapa, la gente sigue de largo.",
+          "En TikTok la gente decide en uno o dos segundos si se queda viendo tu video o sigue de largo. Por eso el inicio es la parte más importante. Empieza con algo que despierte curiosidad: una pregunta directa, un resultado sorprendente, un error común o una frase que haga pensar “¿y eso cómo?”. Evita arrancar con saludos largos como “hola, bienvenidos a mi cuenta”, porque en ese tiempo ya te pasaron. Pon también un texto grande en pantalla en los primeros segundos, ya que mucha gente ve los videos sin sonido.\n\nCamila, de Medellín, vende cuadernos personalizados. Sus primeros videos empezaban mostrándola sentada y saludando, y casi nadie llegaba al final. Cambió el inicio por una frase en pantalla: “Así convierto un cuaderno aburrido en uno que nadie quiere soltar”, mientras mostraba de una vez el antes y el después. Ese video tuvo cinco veces más vistas que los anteriores y le llegaron pedidos de otras ciudades. Desde entonces, siempre graba primero el final más llamativo y lo pone al inicio.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Mira diez videos que te atrapen y anota cómo empiezan.\n2. Escribe cinco frases de inicio para tu producto, tipo pregunta o sorpresa.\n3. Graba un video donde lo más llamativo aparezca en el primer segundo.\n4. Agrega un texto grande en pantalla con tu frase de inicio.",
       },
       {
         titulo: "Muestra el proceso",
         texto:
-          "A la gente le encanta ver cómo se hacen las cosas. Graba tus manos trabajando y acelera el video.",
+          "A la gente le encanta ver cómo se hacen las cosas. Un video de tus manos preparando, cosiendo, pintando o empacando genera confianza, porque muestra que detrás del producto hay trabajo real y cuidado. Además, los videos de proceso son relajantes y la gente los ve hasta el final, lo que ayuda a que TikTok los muestre a más personas. No necesitas hablar mucho: graba desde arriba o de lado, acelera las partes lentas y termina mostrando el resultado terminado. Lo cotidiano para ti puede ser fascinante para otros.\n\nDiego, de Lima, hace llaveros de resina. Pensaba que su proceso era aburrido porque lo hacía todos los días. Un día puso el celular sobre unos libros, grabó cómo mezclaba los colores y vertía la resina, y lo aceleró con una canción tranquila. El video terminaba con el llavero brillando a la luz. Fue su primer video con miles de vistas, y en los comentarios la gente preguntaba cómo hacer un pedido con su nombre. Ahora publica un video de proceso cada semana.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Elige una parte de tu proceso que se vea bonita en video.\n2. Busca un lugar con buena luz natural y un fondo limpio.\n3. Apoya el celular fijo y graba el proceso completo de principio a fin.\n4. Acelera las partes lentas y termina mostrando el producto listo.",
       },
       {
         titulo: "Usa tendencias con cabeza",
         texto:
-          "Aprovecha sonidos y retos populares, pero adáptalos a tu producto. La tendencia atrae, tu producto convence.",
+          "Las tendencias son sonidos, formatos o retos que mucha gente está usando al mismo tiempo, y pueden darle a tu video un empujón de vistas. Pero una tendencia sola no vende; lo que vende es cómo la conectas con tu producto. Antes de usar una, pregúntate si tiene sentido para tu negocio y si tus clientes la van a entender. Aprovecha el sonido o el formato, pero ponle tu toque: tu producto, tu humor, tu historia. La tendencia atrae miradas, pero es tu producto el que convence. Y no copies todo lo que sale; elige bien.\n\nLucía, de Córdoba, vende accesorios para mascotas. Vio que estaba de moda un sonido donde la gente mostraba “lo que pedí y lo que llegó”. En vez de copiarlo igual, lo adaptó: mostró a su perro con cara seria y luego feliz con un collar nuevo de su tienda. El video fue gracioso, la gente lo compartió y muchos preguntaron por el collar. Aprendió que no se trata de seguir todas las tendencias, sino de escoger las que encajan con su marca.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Entra a la sección de tendencias y guarda tres sonidos o formatos populares.\n2. Piensa cómo cada uno podría mostrar tu producto o tu día a día.\n3. Elige el que mejor encaje con tu marca y escribe tu idea en una línea.\n4. Grábalo hoy mismo, antes de que la tendencia pase.",
       },
       {
         titulo: "Pide la acción",
         texto:
-          "Termina diciendo qué hacer: escríbeme, mira el enlace o comenta quiero. Sin invitación, no hay venta.",
+          "Un video puede tener muchas vistas y no traer ninguna venta si no le dices a la gente qué hacer después. Por eso, al final de cada video, invita a una acción concreta: “escríbeme por WhatsApp”, “mira el enlace de mi perfil”, “comenta QUIERO y te paso el precio” o “guárdalo para cuando lo necesites”. Dilo con tu voz y escríbelo en pantalla. Usa una sola invitación por video para no confundir. Sin invitación no hay venta, porque la mayoría de las personas no va a buscar cómo comprarte por su cuenta.\n\nSebastián, de Barranquilla, vende gorras bordadas. Sus videos tenían buenas vistas, pero casi nadie le escribía. Un amigo le dijo que nunca explicaba cómo comprar. En el siguiente video terminó diciendo: “Comenta tu equipo favorito y te muestro cómo quedaría bordada”. Recibió más de cien comentarios, respondió a cada uno con un mensaje y cerró veinte ventas esa semana. Ahora todos sus videos terminan con una invitación clara.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Escribe tres frases cortas para pedir una acción al final de tus videos.\n2. Asegúrate de que el enlace de tu perfil lleve a tu WhatsApp o catálogo.\n3. Agrega una invitación clara, con voz y texto, a tu próximo video.\n4. Responde todos los comentarios del video con un mensaje amable.",
+      },
+      {
+        titulo: "Graba con lo que tienes",
+        texto:
+          "No necesitas una cámara profesional ni luces caras para hacer buenos videos. Tu celular es suficiente si cuidas tres cosas: la luz, el sonido y la estabilidad. La mejor luz es la natural, frente a una ventana durante el día. Para el sonido, graba en un lugar sin ruido o habla cerca del celular. Y para que la imagen no tiemble, apoya el celular en una pila de libros, un vaso o un trípode barato. Limpia también el lente antes de grabar; parece obvio, pero cambia mucho la calidad.\n\nMariana, de Cochabamba, vende postres en vaso. Creía que sus videos se veían mal porque su celular era viejo. Una prima le mostró que el problema era la luz amarilla de la cocina en la noche. Mariana empezó a grabar a media mañana junto a la ventana, con el celular apoyado en una caja y un mantel blanco de fondo. Con el mismo celular, sus postres se veían mucho más ricos, y la gente empezó a pedirle por mensaje directo después de cada video.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Limpia el lente de tu celular con un paño suave.\n2. Busca la ventana de tu casa con mejor luz y prueba a qué hora entra más.\n3. Arma un soporte con libros, una caja o lo que tengas a la mano.\n4. Graba un video corto de prueba y compáralo con uno anterior.",
+      },
+      {
+        titulo: "Edita rápido y simple",
+        texto:
+          "Editar no tiene que tomarte horas. Un buen video para vender es corto, directo y sin partes muertas. Corta los silencios, los momentos en que te equivocas y todo lo que no aporte. Usa la edición de la misma aplicación o una gratuita para agregar textos, subtítulos y música. Los subtítulos son clave, porque muchas personas ven los videos sin sonido. Mantén pocos efectos y una letra fácil de leer. Si tu video dura quince o treinta segundos y cada segundo tiene algo, la gente lo verá hasta el final.\n\nTomás, de Rosario, repara bicicletas y vende repuestos. Sus videos duraban tres minutos porque no quería cortar nada. Casi nadie los veía completos. Aprendió a editar en la misma aplicación: dejó solo las partes donde se veía el antes, el arreglo rápido y el después, y le agregó subtítulos con las palabras clave. Sus videos bajaron a veinte segundos y empezaron a llegar mensajes de vecinos que querían arreglar sus bicicletas ese mismo fin de semana.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Toma un video que ya tengas grabado y míralo completo.\n2. Corta todos los silencios y partes que no muestran nada nuevo.\n3. Agrega subtítulos y un texto de inicio que enganche.\n4. Revisa que dure menos de treinta segundos antes de publicarlo.",
+      },
+      {
+        titulo: "Publica con constancia",
+        texto:
+          "Un video viral es emocionante, pero lo que construye un negocio es la constancia. Cuando publicas con frecuencia, TikTok entiende de qué trata tu cuenta y la muestra a personas interesadas. Además, tus seguidores se acostumbran a verte y empiezan a confiar en ti. No necesitas publicar tres veces al día; basta con un ritmo que puedas mantener, como tres o cuatro videos por semana. Una buena idea es grabar varios videos en un mismo día y dejarlos listos para publicarlos durante la semana.\n\nGabriela, de San José, vende plantas pequeñas en macetas pintadas. Publicaba solo cuando tenía ganas, y su cuenta crecía muy lento. Decidió dedicar los domingos en la tarde a grabar cuatro videos: uno de proceso, uno de consejos para cuidar plantas, uno de un pedido empacado y uno respondiendo una pregunta. Los publicaba lunes, miércoles, viernes y sábado. En dos meses triplicó sus seguidores y tuvo pedidos todas las semanas sin falta.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Decide cuántos videos por semana puedes publicar sin estresarte.\n2. Escribe una lista de diez ideas de videos para tu negocio.\n3. Elige un día para grabar varios videos seguidos.\n4. Anota en tu calendario qué video publicas cada día de la semana.",
+      },
+      {
+        titulo: "Mide y mejora",
+        texto:
+          "Cada video te da pistas sobre lo que le gusta a tu público. Revisa las estadísticas de tu cuenta: cuántas vistas tuvo, cuánto tiempo lo vieron, cuántos comentarios, guardados y mensajes llegaron. No te fijes solo en las vistas; un video con pocas vistas pero muchos mensajes de compra vale más que uno viral sin ventas. Compara tus videos cada semana, identifica cuáles funcionaron mejor y haz más de ese estilo. Mejorar poco a poco, video tras video, es la forma más segura de vender más.\n\nFelipe, de Valparaíso, vende figuras impresas en 3D. Hacía videos de todo tipo sin saber cuáles funcionaban. Empezó a anotar en una tabla las vistas, comentarios y mensajes de cada video. Descubrió que los videos donde mostraba figuras de personajes que la gente pedía en comentarios tenían muchas más ventas. Dejó de hacer los videos que no funcionaban y se enfocó en responder pedidos con videos. En un mes, sus ventas crecieron más que en todo el semestre anterior.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Abre las estadísticas de tus últimos cinco videos.\n2. Anota en una tabla vistas, comentarios, guardados y mensajes de cada uno.\n3. Marca el video que trajo más mensajes o ventas y piensa por qué.\n4. Graba hoy un video nuevo con el mismo estilo del que mejor funcionó.",
       },
     ],
     cierre:
-      "Graba tres videos hoy, aunque no queden perfectos. El mejor video es el que publicas.",
+      "Ya tienes todo lo que necesitas para vender con videos: un inicio que engancha en dos segundos, videos de proceso que generan confianza, tendencias usadas con cabeza, una invitación clara a comprar, buena luz con tu propio celular, una edición rápida, constancia al publicar y la costumbre de medir para mejorar. No esperes a que todo quede perfecto, porque el mejor video es el que publicas. Cada video te enseña algo nuevo. Tu reto: esta semana graba y publica tres videos de tu negocio, uno de proceso, uno con una tendencia y uno con una invitación clara, y revisa cuál te trajo más mensajes.",
   },
   {
     clave: "personal-miedo",
@@ -1128,31 +1264,99 @@ export const ebooksEjemplo: EbookEjemplo[] = [
     subtitulo: "Da el primer paso aunque tiemble la voz",
     autor: "Ana Brava",
     introduccion:
-      "Todos tenemos miedo al empezar algo nuevo. La diferencia está en dar el paso de todas formas. Este ebook te acompaña.",
+      "Hola, soy Ana. Durante mucho tiempo tuve una idea guardada en un cuaderno: vender separadores de libros pintados a mano. La tenía lista, pero cada vez que pensaba en mostrarla me temblaban las manos. ¿Y si nadie compraba? ¿Y si mis compañeros se reían? Pasé casi un año esperando sentirme segura, y ese día nunca llegó. Lo que sí llegó fue el día en que decidí empezar con miedo, y descubrí que el miedo no desaparece antes de actuar: se hace pequeño después de actuar.\n\nEste ebook es el que me habría gustado leer en ese momento. No te voy a decir que dejes de tener miedo, porque eso no funciona. Te voy a mostrar cómo caminar con él, paso a paso, con pruebas pequeñas, errores que enseñan y personas que suman. Cada capítulo trae un consejo, la historia de alguien como tú y tareas concretas para hoy. Vamos juntos.",
     capitulos: [
       {
         titulo: "Ponle nombre al miedo",
         texto:
-          "Escribe exactamente qué te da miedo: que no compren, que se burlen, perder dinero. Un miedo escrito se vuelve más pequeño.",
+          "El miedo más fuerte es el que no tiene forma. Cuando solo sientes un nudo en el estómago, tu cabeza imagina el peor escenario posible y lo hace enorme. Por eso el primer paso es escribir exactamente qué te da miedo: que nadie compre, que se burlen en el colegio, perder los ahorros, decepcionar a tu familia. Un miedo escrito se vuelve más pequeño, porque deja de ser una nube y se convierte en una frase que puedes mirar, analizar y responder. Al lado de cada miedo escribe qué es lo peor que podría pasar de verdad y qué harías si pasara. Casi siempre descubrirás que tienes un plan.\n\nCamila, de Medellín, quería vender aretes de arcilla, pero llevaba meses sin publicar nada. Una noche escribió su lista: «Miedo a que mis amigas digan que son feos», «Miedo a gastar mis 50.000 pesos y no recuperarlos». Al lado anotó: «Si dicen que son feos, pregunto qué cambiarían» y «Si no vendo, uso los aretes de regalo de cumpleaños». Al leer la lista se dio cuenta de que ninguno de sus miedos era una tragedia. Esa misma semana publicó su primera foto y vendió tres pares.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Toma una hoja y escribe la frase «Me da miedo que…» y complétala al menos cinco veces.\n2. Al lado de cada miedo escribe qué es lo peor que podría pasar de verdad.\n3. Escribe qué harías si eso pasara: una acción concreta, no un sentimiento.\n4. Tacha el miedo que ahora te parezca más pequeño y guarda la hoja para releerla en un mes.",
       },
       {
         titulo: "Haz una prueba pequeña",
         texto:
-          "No apuestes todo de una vez. Vende un solo producto o haz una sola publicación y mira qué pasa.",
+          "No tienes que apostar todo de una vez. Una de las mejores formas de vencer el miedo es reducir el tamaño del riesgo. En lugar de comprar mucho material, abrir una tienda en línea y lanzar diez productos, haz una sola prueba: vende un solo producto, publica una sola foto u ofrece tu servicio a una sola persona. Una prueba pequeña tiene dos ventajas. Si sale mal, pierdes poco. Y si sale bien, ganas algo que vale más que el dinero: la prueba de que sí puedes. Piensa en tu idea como un experimento de ciencias: no buscas la perfección, buscas información.\n\nMateo, de Guadalajara, soñaba con vender salsas picantes caseras, pero le daba pánico invertir en frascos y etiquetas. Decidió hacer una prueba mínima: preparó seis frascos con lo que había en la cocina y los ofreció por WhatsApp a sus vecinos. Vendió cinco y regaló uno a cambio de una opinión sincera. Dos personas le dijeron que la salsa estaba demasiado picante para niños. Con esa información creó una versión suave. Su miedo era perder dinero; terminó ganando clientes y una receta mejor.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Escribe la versión más pequeña posible de tu idea: un producto, un servicio o una publicación.\n2. Calcula cuánto te cuesta esa prueba y verifica que puedes perder ese dinero sin problema.\n3. Elige a cinco personas a quienes ofrecérsela esta semana.\n4. Ponle fecha a tu prueba en el calendario y cuéntale a alguien que lo vas a hacer.",
       },
       {
         titulo: "Aprende del error",
         texto:
-          "Si algo sale mal, pregúntate qué aprendiste. Cada error te deja una pista para hacerlo mejor.",
+          "Muchos jóvenes no empiezan porque piensan que equivocarse es fracasar. Pero en el emprendimiento el error es parte del camino, como las caídas cuando aprendes a montar bicicleta. La diferencia entre quien avanza y quien se rinde no está en cuántos errores comete, sino en lo que hace con ellos. Cada vez que algo salga mal, cambia la pregunta «¿por qué me pasa esto?» por «¿qué aprendí y qué haré distinto?». Así el error deja de ser una herida y se convierte en una pista. Lleva un registro de tus errores: con el tiempo verás que ese cuaderno es tu mejor maestro.\n\nValentina, de Quito, organizó su primera venta de galletas en la feria del colegio. Hizo cien galletas y solo vendió treinta. Lloró un rato, y luego se sentó a analizar. Descubrió tres cosas: su mesa estaba en una esquina donde casi nadie pasaba, no tenía un letrero con precios y las galletas grandes eran caras para sus compañeros. En la siguiente feria pidió un lugar cerca de la entrada, hizo un cartel colorido y preparó galletas pequeñas más baratas. Vendió todo en dos horas.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Piensa en algo que te haya salido mal recientemente, aunque no sea de negocios.\n2. Escribe tres cosas concretas que aprendiste de esa experiencia.\n3. Elige una de esas lecciones y decide cómo la vas a aplicar en tu próximo intento.\n4. Crea una sección en tu cuaderno llamada «Lo que aprendí» y anota allí cada error nuevo.",
       },
       {
         titulo: "Rodéate de gente que suma",
         texto:
-          "Busca personas que te animen y que también estén creando algo. El ánimo se contagia.",
+          "Las personas con las que pasas tu tiempo influyen en cómo te sientes con tus ideas. Si cada vez que cuentas tu proyecto alguien te responde «eso no va a funcionar», el miedo crece. En cambio, cuando estás cerca de personas que también están creando algo, el ánimo se contagia. No se trata de alejarte de quienes te quieren, sino de buscar también a quienes entienden lo que haces. Pueden ser compañeros con proyectos, un profesor que te apoye, un grupo de emprendedores jóvenes o un familiar que crea en ti. Y si alguna vez el miedo o la presión se sienten demasiado grandes, habla con un adulto de confianza: pedir ayuda es una muestra de valentía.\n\nTomás, de Rosario, diseñaba stickers, pero sus amigos del barrio se burlaban un poco de su idea. Un día encontró en el colegio a otros tres estudiantes con proyectos: una chica que hacía pulseras, otro que reparaba celulares y otra que daba clases de inglés. Empezaron a reunirse los viernes para contarse avances y dudas. Ese pequeño grupo le dio la confianza para abrir su cuenta de Instagram, y hasta hicieron un combo juntos para el Día del Amor y la Amistad.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Haz una lista de las personas que te animan y de las que te desaniman cuando hablas de tus ideas.\n2. Escríbele hoy a una persona de la primera lista y cuéntale en qué estás trabajando.\n3. Busca a alguien de tu colegio o barrio que también tenga un proyecto y propónle hablar.\n4. Identifica a un adulto de confianza con quien puedas hablar si te sientes muy presionado.",
+      },
+      {
+        titulo: "Actúa antes de sentirte listo",
+        texto:
+          "Esperar a sentirte completamente seguro antes de empezar es como esperar a que todos los semáforos estén en verde para salir de casa: nunca vas a salir. La confianza no llega antes de actuar, llega después. Cada pequeña acción que realizas le demuestra a tu cerebro que eres capaz, y así la seguridad va creciendo. Una técnica útil es la regla de los cinco segundos: cuando sientas el impulso de hacer algo que te da miedo, cuenta hacia atrás 5, 4, 3, 2, 1 y muévete antes de que tu mente invente excusas. No esperes el momento perfecto; crea el momento con una acción concreta.\n\nIsabella, de Lima, quería ofrecer clases de matemáticas a niños de primaria. Llevaba semanas diciendo «cuando tenga un buen material, empiezo». Un domingo decidió aplicar la regla de los cinco segundos: contó hasta uno y le escribió a su vecina, que tenía dos hijos. Le ofreció una clase de prueba gratis. La clase no fue perfecta, pero los niños se divirtieron y la vecina la contrató dos veces por semana. El material lo fue armando sobre la marcha.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Escribe una acción que llevas tiempo posponiendo porque «todavía no estás listo».\n2. Divide esa acción en un primer paso que tome menos de diez minutos.\n3. Usa la regla de los cinco segundos y haz ese primer paso hoy mismo.\n4. Anota cómo te sentiste antes y después de hacerlo para comparar.",
+      },
+      {
+        titulo: "Cambia lo que te dices",
+        texto:
+          "Todos tenemos una voz interior que comenta lo que hacemos. A veces esa voz es amable, pero muchas veces es dura: «no eres bueno para esto», «vas a hacer el ridículo», «otros lo hacen mejor». Esa voz no siempre dice la verdad; solo repite miedos. La buena noticia es que puedes entrenarla. Cuando notes un pensamiento negativo, pregúntate: «¿le diría esto a mi mejor amigo?». Si la respuesta es no, reescríbelo como lo harías para alguien que quieres. No se trata de mentirte, sino de hablarte con justicia. Cambiar «no sé hacer esto» por «todavía estoy aprendiendo» transforma tu energía.\n\nSebastián, de Bogotá, quería vender camisetas con diseños propios, pero cada vez que dibujaba pensaba: «esto es horrible, nadie lo va a usar». Su prima le sugirió anotar esos pensamientos y reescribirlos. «Esto es horrible» se convirtió en «este diseño puede mejorar si cambio los colores». «Nadie lo va a usar» se volvió «voy a preguntarles a cinco personas qué opinan». Con esas nuevas frases se animó a mostrar sus diseños, y su primera tanda de diez camisetas se agotó en el colegio.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Durante el día, anota tres pensamientos negativos que tengas sobre tu proyecto.\n2. Pregúntate si le dirías esas frases a tu mejor amigo.\n3. Reescribe cada frase de forma justa y amable, empezando con «todavía» o «puedo mejorar».\n4. Pega tu frase favorita en un lugar visible, como el espejo o la pantalla del celular.",
+      },
+      {
+        titulo: "Celebra cada avance",
+        texto:
+          "Cuando tienes miedo, es fácil fijarte solo en lo que falta y olvidar lo que ya lograste. Por eso es importante celebrar los avances, incluso los pequeños: publicar tu primera foto, hablar con tu primer cliente, recibir tu primer pago o simplemente atreverte a preguntar. Celebrar no significa hacer una fiesta; significa reconocer tu esfuerzo. Cada celebración le enseña a tu cerebro que avanzar se siente bien, y eso te da ganas de seguir. Además, cuando lleguen días difíciles, podrás mirar atrás y ver todo lo que ya superaste. Esa lista de logros será tu mejor medicina contra el miedo.\n\nDaniela, de Santiago, empezó a vender plantas suculentas en macetas recicladas. Al principio se frustraba porque vendía poco. Su mamá le regaló un frasco de vidrio y le propuso algo: cada vez que lograra algo, escribiría en un papelito qué fue y lo metería en el frasco. «Primera venta», «una clienta volvió a comprar», «hablé en la radio del colegio». Tres meses después, el frasco estaba lleno. Un día que se sintió desanimada, leyó todos los papelitos y recuperó las ganas de seguir.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Consigue un frasco, una caja o una página de tu cuaderno para guardar tus logros.\n2. Escribe al menos tres avances que hayas tenido en el último mes, por pequeños que sean.\n3. Decide una forma sencilla de celebrar, como tu postre favorito o una tarde libre.\n4. Comparte uno de tus logros con alguien que te apoye.",
+      },
+      {
+        titulo: "Convierte el miedo en hábito de valentía",
+        texto:
+          "La valentía no es un rasgo con el que unos nacen y otros no; es un músculo que se entrena. Cada vez que haces algo que te da un poco de miedo, ese músculo se fortalece. Por eso conviene crear un hábito: proponte hacer una cosa pequeña cada semana que te saque de tu zona cómoda. Puede ser preguntar un precio a un proveedor, grabar un video para TikTok, hablar en clase o pedir una opinión sincera. Al principio costará, pero con el tiempo notarás que lo que antes te paralizaba ahora te parece normal. Así, poco a poco, el miedo deja de mandar en tus decisiones.\n\nAndrés, de Montevideo, era muy tímido y quería vender sus pulseras tejidas en una feria de emprendedores. Se inventó un reto: «Una cosa valiente por semana». La primera semana subió una historia mostrando su cara. La segunda le escribió a una tienda del barrio. La tercera grabó un video explicando cómo tejía. Después de dos meses se presentó en la feria y habló con decenas de personas. Todavía sentía nervios, pero ya sabía que podía con ellos.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Haz una lista de diez acciones pequeñas relacionadas con tu proyecto que te den un poco de miedo.\n2. Ordénalas de la más fácil a la más difícil.\n3. Elige la más fácil y comprométete a hacerla esta semana.\n4. Marca en tu calendario un día fijo de cada semana para tu «acción valiente».",
       },
     ],
     cierre:
-      "Elige el paso más pequeño que puedes dar hoy y dalo antes de dormir.",
+      "Llegaste al final, y eso ya dice mucho de ti. Ahora sabes que el miedo no se va antes de empezar: se encoge cuando le pones nombre, cuando haces pruebas pequeñas, cuando aprendes de los errores y cuando te rodeas de gente que suma. Sabes que puedes actuar antes de sentirte listo, hablarte con amabilidad, celebrar cada avance y entrenar tu valentía como un músculo. Si en algún momento todo se siente demasiado pesado, recuerda que hablar con un adulto de confianza también es avanzar. Tu reto: elige hoy el paso más pequeño que puedes dar en tu proyecto, cuéntaselo a alguien y dalo antes de dormir.",
   },
   {
     clave: "personal-tiempo",
@@ -1161,31 +1365,99 @@ export const ebooksEjemplo: EbookEjemplo[] = [
     subtitulo: "Cumple con todo sin enloquecer",
     autor: "Pipe Agenda",
     introduccion:
-      "Estudiar y emprender al mismo tiempo es posible. La clave es saber a dónde se va tu tiempo.",
+      "Hola, soy Pipe. Cuando estaba en décimo grado empecé a vender audífonos y cargadores a mis compañeros. Al principio todo era emoción, pero en pocas semanas me vi atrasado en tareas, respondiendo mensajes de clientes a medianoche y durmiendo poco. Pensé que tenía que elegir entre estudiar y emprender. Un profesor me dijo algo que me cambió la cabeza: «No te falta tiempo, te falta saber a dónde se va». Tenía razón.\n\nEn este ebook te comparto lo que aprendí para cumplir con el colegio, sacar adelante mi negocio y todavía tener tiempo para descansar y ver a mis amigos. No necesitas aplicaciones costosas ni ser una persona perfecta. Necesitas mirar tu semana con honestidad, armar bloques, elegir lo importante y aprender a decir no. Cada capítulo trae un consejo, la historia de alguien como tú y pasos para aplicar hoy mismo.",
     capitulos: [
       {
         titulo: "Mira tu semana",
         texto:
-          "Anota durante tres días en qué usas tu tiempo. Te vas a sorprender de cuántas horas se van en el celular.",
+          "No puedes organizar lo que no conoces. Antes de hacer horarios bonitos, necesitas saber en qué se te va el tiempo de verdad. Durante tres días, anota cada hora qué estuviste haciendo: clases, tareas, trabajo del negocio, transporte, comidas, celular, descanso. No te juzgues ni cambies nada todavía; solo observa. Al final suma las horas por categoría. Casi todos se sorprenden: muchas veces se van dos, tres o hasta cuatro horas diarias en redes sociales sin darnos cuenta. Ese tiempo escondido es tu mina de oro. No se trata de eliminar el celular, sino de decidir conscientemente cuánto tiempo le das.\n\nJuliana, de Cali, vendía postres por encargo y sentía que nunca le alcanzaba el día. Decidió registrar su tiempo en una tabla en su cuaderno durante tres días. Al sumar, descubrió que pasaba casi tres horas diarias viendo videos en TikTok, la mayoría en ratos sueltos de diez o quince minutos. Decidió recuperar una de esas horas para su negocio: la usó para planear pedidos y responder mensajes. En dos semanas pudo atender más clientes sin dejar de lado sus tareas.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Dibuja una tabla con las horas del día desde que te despiertas hasta que te duermes.\n2. Durante tres días, anota cada hora qué estuviste haciendo, sin cambiar tus hábitos.\n3. Suma las horas por categoría: estudio, negocio, celular, descanso y otros.\n4. Elige una hora que quieras recuperar y escribe para qué la vas a usar.",
       },
       {
         titulo: "Bloques fijos",
         texto:
-          "Reserva bloques para estudiar, para tu negocio y para descansar. Trátalos como citas que no puedes cancelar.",
+          "Una vez sabes a dónde va tu tiempo, el siguiente paso es darle un lugar a cada cosa importante. La técnica de los bloques consiste en reservar espacios fijos en tu semana para estudiar, para tu negocio y para descansar. Trata esos bloques como citas que no puedes cancelar, igual que una clase o una cita médica. Cuando cada actividad tiene su espacio, dejas de pensar todo el tiempo en lo que te falta, porque sabes que ya tiene un momento reservado. Empieza con bloques realistas: es mejor una hora diaria cumplida que cuatro horas que nunca respetas. Y no olvides bloquear también tu descanso.\n\nSamuel, de Asunción, reparaba bicicletas los fines de semana y estudiaba en la semana, pero todo se le mezclaba. Armó un horario sencillo: de lunes a jueves, de 3 a 5 de la tarde, tareas; de 5 a 6, responder clientes y pedir repuestos; los sábados en la mañana, reparaciones; los domingos, descanso total. Al principio le costó respetar los bloques, pero en un mes sus notas mejoraron y sus clientes notaron que respondía más rápido y con más orden.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Escribe las tres áreas principales de tu semana: estudio, negocio y descanso.\n2. Decide cuántas horas realistas le puedes dar a cada una por semana.\n3. Ubica esos bloques en un horario semanal, con días y horas fijas.\n4. Pon alarmas en tu celular para el inicio de cada bloque durante la próxima semana.",
       },
       {
         titulo: "Lo importante primero",
         texto:
-          "Cada mañana elige las tres tareas que más importan. Si terminas esas, el día fue un éxito.",
+          "No todas las tareas valen lo mismo. Hay tareas urgentes que parecen importantes, como responder un mensaje, y tareas importantes que no gritan, como estudiar para un examen o mejorar tu producto. Si no eliges, lo urgente siempre gana. Por eso, cada mañana o la noche anterior, escoge las tres tareas que más importan para ese día. Hazlas primero, cuando tienes más energía. Si terminas esas tres, el día fue un éxito, aunque queden otras pendientes. Este método te quita la sensación de estar corriendo detrás de todo y te da claridad sobre qué es lo que de verdad mueve tu vida.\n\nMariana, de Barranquilla, vendía accesorios para el cabello por Instagram. Cada día tenía una lista de veinte pendientes y terminaba agotada sin avanzar. Probó el método de las tres tareas: cada noche escribía en una nota adhesiva lo más importante para el día siguiente, por ejemplo «estudiar biología», «tomar fotos de los nuevos moños» y «enviar dos pedidos». Al terminar esas tres, lo demás era un bonus. Se sintió más tranquila y, por primera vez, terminó la semana sin atrasos.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Esta noche, haz una lista de todo lo que tienes pendiente.\n2. De esa lista, elige solo tres tareas que más importen para mañana.\n3. Escríbelas en una nota y pégala donde la veas al despertar.\n4. Mañana, haz esas tres tareas antes de revisar redes sociales.",
       },
       {
         titulo: "Aprende a decir no",
         texto:
-          "No todo merece tu tiempo. Decir no a algunas cosas es decir sí a tus metas.",
+          "Cada vez que dices sí a algo, le estás diciendo no a otra cosa. Si aceptas todos los planes, todos los favores y todos los pedidos, al final no te queda tiempo para tus metas. Decir no no te hace mala persona; te hace una persona clara. Puedes decirlo con respeto y sin dar mil explicaciones: «Gracias por invitarme, pero esta semana estoy enfocado en mis exámenes». También aplica en tu negocio: no todos los pedidos te convienen si te obligan a trasnochar o a descuidar el colegio. Aprender a decir no es una de las habilidades más valiosas que puedes desarrollar.\n\nFelipe, de San José, hacía diseños de logos para pequeños negocios. Como le daba pena rechazar, aceptaba todos los trabajos, incluso los que le pedían para el día siguiente. Terminó durmiendo cuatro horas y reprobando un examen. Habló con su tía, quien le ayudó a fijar reglas: máximo dos encargos por semana y siempre con tres días de plazo. La primera vez que dijo no le dio miedo, pero el cliente aceptó esperar. Ahora trabaja más tranquilo y cobra mejor.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Escribe tres compromisos o actividades que te quitan tiempo y no te acercan a tus metas.\n2. Prepara una frase amable para decir no, por ejemplo: «Gracias, pero esta vez no puedo».\n3. Define un límite para tu negocio, como cuántos pedidos aceptas por semana.\n4. Practica decir no al menos una vez esta semana y anota cómo te fue.",
+      },
+      {
+        titulo: "Usa una sola agenda",
+        texto:
+          "Tener tareas anotadas en el cuaderno, recordatorios en el celular, mensajes guardados en WhatsApp y pendientes en la cabeza es la receta perfecta para olvidar cosas. Tu mente no está hecha para recordar todo; está hecha para pensar. Por eso necesitas un solo lugar donde escribir todos tus compromisos: entregas del colegio, pedidos de clientes, citas y planes. Puede ser una agenda de papel, una libreta o el calendario del celular, lo que te resulte más cómodo. Lo importante es que sea una sola y que la revises todos los días. Así dejas de vivir con la angustia de «se me está olvidando algo».\n\nGabriela, de Cochabamba, vendía tortas en porciones a la salida del colegio y también llevaba encargos para cumpleaños. Un día olvidó un pedido grande porque lo tenía anotado en un chat que se perdió entre muchos otros. Muy apenada, decidió usar una sola libreta para todo: tareas, pedidos y fechas importantes. Cada noche la revisaba durante cinco minutos. Desde entonces no ha vuelto a olvidar un encargo y sus clientes la recomiendan por cumplida.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Elige tu agenda única: una libreta, una agenda de papel o el calendario del celular.\n2. Pasa a esa agenda todos los pendientes que tienes regados en otros lugares.\n3. Anota las fechas de entrega del colegio y los pedidos del negocio de este mes.\n4. Decide un momento fijo de cada día para revisarla durante cinco minutos.",
+      },
+      {
+        titulo: "Vence la procrastinación",
+        texto:
+          "Procrastinar es dejar para después lo que sabes que debes hacer ahora. No pasa por ser perezoso; muchas veces pasa porque la tarea parece muy grande, aburrida o difícil. La solución es hacerla más pequeña. Una técnica muy útil es trabajar en tandas cortas: pon un temporizador de veinticinco minutos, concéntrate solo en una tarea con el celular lejos y luego descansa cinco minutos. Repite. Así tu cerebro sabe que el esfuerzo tiene final. Otro truco es empezar por los primeros dos minutos: abre el cuaderno, escribe el título, ordena los materiales. Una vez empiezas, seguir es mucho más fácil.\n\nNicolás, de Arequipa, quería crear un catálogo digital para su negocio de llaveros, pero llevaba tres semanas posponiéndolo. Le parecía una tarea enorme. Un día probó las tandas de veinticinco minutos: en la primera solo eligió las fotos, en la segunda escribió los precios y en la tercera armó el diseño. Para su sorpresa, en una tarde terminó lo que había evitado durante semanas. Ahora usa ese método también para estudiar para sus exámenes.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Elige una tarea que llevas días posponiendo.\n2. Divídela en partes pequeñas que se puedan hacer en veinticinco minutos.\n3. Pon un temporizador, deja el celular en otra habitación y trabaja en la primera parte.\n4. Descansa cinco minutos y decide si haces otra tanda.",
+      },
+      {
+        titulo: "Descansa sin culpa",
+        texto:
+          "Muchos jóvenes que emprenden sienten que descansar es perder el tiempo. Pero el descanso es parte del trabajo. Si duermes poco y no paras nunca, te cuesta concentrarte, te enfermas más, te irritas con facilidad y tomas peores decisiones. Dormir bien, hacer ejercicio, ver a tus amigos y tener ratos libres te recarga para rendir mejor en el colegio y en tu negocio. Programa el descanso igual que programas las tareas, y respétalo. Y si sientes que el estrés o el cansancio no se van aunque descanses, conversa con un adulto de confianza: tu bienestar es más importante que cualquier venta.\n\nLaura, de Panamá, tenía un emprendimiento de camisetas pintadas y se quedaba hasta muy tarde terminando pedidos. Empezó a quedarse dormida en clase y a sentirse de mal humor. Su hermano mayor le sugirió una regla: nada de trabajo después de las nueve de la noche y los domingos libres para salir o descansar. Al principio sintió que perdía ventas, pero pronto notó que trabajaba más rápido y con mejor calidad. Sus diseños mejoraron porque llegaba descansada.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Decide una hora límite para dejar de trabajar o estudiar cada noche.\n2. Programa al menos medio día libre a la semana para descansar o compartir.\n3. Elige una actividad que te recargue, como salir a caminar, bailar o leer.\n4. Si te sientes muy estresado, habla hoy con un adulto de confianza.",
+      },
+      {
+        titulo: "Revisa y ajusta cada semana",
+        texto:
+          "Ningún horario sale perfecto a la primera. Lo importante es revisarlo y mejorarlo con el tiempo. Dedica media hora cada domingo a mirar tu semana: ¿qué funcionó?, ¿qué no cumpliste?, ¿qué te quitó más tiempo del que esperabas? Con esas respuestas ajusta tu plan para la semana siguiente. Quizás descubras que estudias mejor en la mañana, que necesitas más tiempo para los pedidos o que un bloque no tiene sentido. Esta revisión semanal convierte tu organización en un hábito vivo que crece contigo, y te ayuda a llegar a fin de mes con metas cumplidas en vez de pendientes acumulados.\n\nDiego, de Tegucigalpa, vendía jugos naturales en su barrio y estudiaba en la tarde. Cada domingo se sentaba con su agenda y un jugo para revisar la semana. Anotaba tres cosas: lo que salió bien, lo que salió mal y lo que iba a cambiar. Así descubrió que los martes casi no vendía y que esos días podía estudiar más. Movió sus bloques, y en un mes subió sus notas y sus ventas al mismo tiempo. Su revisión de domingo se volvió su momento favorito.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Elige un día y una hora fija para tu revisión semanal, por ejemplo el domingo en la tarde.\n2. Escribe qué salió bien, qué salió mal y qué te quitó más tiempo esta semana.\n3. Decide un solo cambio para mejorar tu plan de la próxima semana.\n4. Arma tu horario de la semana siguiente con ese cambio incluido.",
       },
     ],
     cierre:
-      "Arma tu horario de la próxima semana hoy mismo y pégalo donde lo veas.",
+      "Ahora tienes todas las herramientas para estudiar y emprender sin enloquecer. Aprendiste a mirar a dónde se va tu tiempo, a reservar bloques fijos, a elegir lo importante primero y a decir no con respeto. También sabes usar una sola agenda, vencer la procrastinación con tandas cortas, descansar sin culpa y revisar tu semana para mejorar. Recuerda que no se trata de ser perfecto, sino de ser constante y amable contigo. Tu reto: hoy mismo, arma tu horario de la próxima semana con bloques de estudio, negocio y descanso, pégalo donde lo veas todos los días y revísalo el domingo.",
   },
   {
     clave: "viajes-tours",
@@ -1194,31 +1466,99 @@ export const ebooksEjemplo: EbookEjemplo[] = [
     subtitulo: "Muestra tu lugar favorito y cobra por ello",
     autor: "Rafa Andariego",
     introduccion:
-      "Tu ciudad tiene historias que los visitantes quieren conocer. Con un buen recorrido puedes convertirlas en un negocio.",
+      "Cuando empecé a mostrarle mi barrio a unos amigos que venían de visita, me di cuenta de algo: yo caminaba por esas calles todos los días sin ver lo especial que eran. Ellos, en cambio, se emocionaban con cada mural, cada esquina con historia y cada puesto de comida. Ese día entendí que tu ciudad está llena de tesoros que los visitantes quieren conocer, y que alguien que los ame puede convertirlos en una experiencia inolvidable.\n\nEn este ebook te comparto todo lo que aprendí creando mis propios recorridos: cómo elegir la ruta, cómo contar historias que atrapen, cómo cuidar a tu grupo y cómo conseguir tus primeros viajeros sin gastar en publicidad. No necesitas ser guía profesional para empezar; necesitas curiosidad, responsabilidad y ganas de compartir. Si eres menor de edad, hazlo siempre con el permiso y la compañía de un adulto de confianza. Vamos a convertir tu lugar favorito en tu primer negocio.",
     capitulos: [
       {
         titulo: "Elige tu recorrido",
         texto:
-          "Piensa en una ruta de dos horas con lugares que te encanten: comida, historia, arte urbano. Lo que te emociona a ti, emociona a otros.",
+          'Un buen tour empieza por una ruta que te emocione a ti. Piensa en un recorrido de dos horas, a pie, con cinco o seis paradas que tengan algo en común: comida típica, historia del barrio, arte urbano, miradores o leyendas. Lo que te apasiona se nota cuando hablas, y esa energía es justo lo que los visitantes pagan por vivir. Evita rutas demasiado largas o con subidas muy fuertes, y elige lugares públicos, concurridos y fáciles de encontrar. Un tema claro también te ayuda a venderlo: no es lo mismo decir "tour por el centro" que "ruta de los murales escondidos".\n\nValentina, de Medellín, tenía dieciséis años y le encantaban los grafitis de su comuna. Con su tía, que la acompañaba en cada salida, diseñó una ruta de seis murales que terminaba en una tienda de helados artesanales. Cronometró el recorrido tres veces hasta dejarlo en hora y media, y anotó en cada parada quién pintó la obra y qué significaba. Su primer grupo fueron cuatro primos que venían de otra ciudad, y salieron tan contentos que le recomendaron el tour a sus amigos.',
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Haz una lista de diez lugares de tu ciudad que te encanten y agrúpalos por tema.\n2. Elige cinco o seis que queden cerca entre sí y dibuja la ruta en un mapa.\n3. Camina la ruta completa con un adulto de confianza y mide cuánto tardas.\n4. Ponle un nombre llamativo a tu tour que diga claramente de qué se trata.",
       },
       {
         titulo: "Cuenta historias",
         texto:
-          "Los datos se olvidan, las historias no. Prepara una anécdota curiosa para cada parada.",
+          'Los datos se olvidan a los cinco minutos, pero una buena historia se queda para siempre. La diferencia entre un recorrido aburrido y uno inolvidable está en cómo cuentas lo que ves. En lugar de decir "esta iglesia es de 1890", cuenta quién la construyó, qué problema tuvo o qué secreto guarda. Busca anécdotas curiosas, leyendas del barrio y detalles que nadie nota. Pregúntales a los vecinos mayores, a los dueños de tiendas antiguas y revisa la biblioteca local. Practica tus historias en voz alta hasta que te salgan naturales, sin leer.\n\nMateo, de Cartagena, quería hacer un tour por el centro histórico, pero sentía que solo repetía lo que decía cualquier folleto. Entonces empezó a conversar con los vendedores de dulces y los porteros de las casas antiguas. Así descubrió la historia de un balcón donde, según la leyenda, una pareja se escribía cartas en secreto. Cuando la incluyó en su ruta, los viajeros empezaron a tomarse fotos ahí y a etiquetarlo en Instagram. Sus reseñas siempre mencionaban lo bien que contaba las historias.',
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Escoge una parada de tu ruta y busca tres datos curiosos sobre ella.\n2. Conversa con una persona mayor del lugar y pídele una anécdota.\n3. Escribe cada historia en máximo cinco frases, con inicio, sorpresa y final.\n4. Cuéntala en voz alta a alguien de tu familia y pregúntale qué recordó.",
       },
       {
         titulo: "Seguridad ante todo",
         texto:
-          "Revisa la ruta antes, lleva agua y ten un plan si llueve. Un grupo seguro es un grupo feliz.",
+          "Un grupo seguro es un grupo feliz, y la seguridad es tu responsabilidad como guía. Antes de cada tour revisa la ruta: que no haya obras, calles cerradas o zonas peligrosas a esa hora. Ten un plan si llueve, lleva agua, un pequeño botiquín y el celular cargado. Define un punto de encuentro claro por si alguien se separa y cuenta a tu grupo en cada parada. Si eres menor de edad, nunca guíes solo: un adulto de confianza debe acompañarte siempre y conocer la ruta, los horarios y quiénes son los viajeros.\n\nSofía, de Quito, organizaba recorridos por los miradores de su ciudad junto con su papá. Un día, a mitad del tour, empezó a llover fuerte. Como ya tenía un plan, llevó al grupo a una cafetería techada que había identificado antes, y allí contó las historias que faltaban mientras pasaba el aguacero. Además, siempre pregunta antes si alguien tiene alergias o problemas para caminar. Sus viajeros dicen que se sienten tranquilos con ella, y eso hace que la recomienden sin dudar.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Camina tu ruta a la misma hora del tour y anota cualquier riesgo que veas.\n2. Arma un kit básico con agua, curitas, protector solar y un cargador portátil.\n3. Elige un plan B techado para los días de lluvia.\n4. Habla con el adulto que te acompañará y repasen juntos qué hacer en una emergencia.",
       },
       {
         titulo: "Consigue viajeros",
         texto:
-          "Publica tu tour en redes y habla con hostales cercanos. Pide reseñas al final de cada recorrido.",
+          "El mejor tour del mundo no sirve si nadie sabe que existe. Para conseguir tus primeros viajeros no necesitas pagar publicidad: empieza por las personas que ya conoces y por los lugares donde llegan visitantes. Publica fotos y videos cortos de tu ruta en Instagram y TikTok, muestra lo que se vive en cada parada y explica claramente el precio, la duración y el punto de encuentro. Habla con hostales, cafés y tiendas de artesanías cercanas; muchos agradecen tener una actividad que recomendar a sus clientes. Y al final de cada recorrido, pide una reseña.\n\nAndrés, de Oaxaca, comenzó publicando un video de treinta segundos en TikTok mostrando los puestos de comida de su ruta. Luego visitó, junto con su hermana mayor, tres hostales del barrio y les dejó unas tarjetas sencillas con un código para reservar por WhatsApp. En el primer mes consiguió once viajeros. A cada uno le pidió que escribiera una reseña y que le dejara tomarle una foto para publicarla. Esas opiniones reales le dieron confianza a los siguientes clientes.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Graba un video corto de tu parada más bonita y publícalo con el nombre del tour.\n2. Escribe un mensaje claro con precio, duración, horario y punto de encuentro.\n3. Haz una lista de tres hostales o cafés cercanos para visitarlos con un adulto.\n4. Prepara un mensaje de WhatsApp para pedir reseñas al terminar cada recorrido.",
+      },
+      {
+        titulo: "Ponle precio a tu experiencia",
+        texto:
+          'Muchos guías nuevos cobran muy poco porque sienten que "solo están caminando". Pero tú estás ofreciendo tiempo, conocimiento, preparación y seguridad. Para fijar tu precio suma tus costos: transporte, degustaciones, agua, materiales impresos y el pago justo por tus horas. Luego mira cuánto cobran otros recorridos parecidos en tu ciudad. Puedes ofrecer un precio de lanzamiento para tus primeros grupos, pero déjalo claro para que luego puedas subirlo. Otra opción es el tour con propina voluntaria, aunque conviene tener un mínimo. Recuerda que un precio claro y bien explicado genera confianza, y que siempre puedes ajustarlo a medida que ganas experiencia y buenas reseñas.\n\nDaniela, de Bogotá, armó un recorrido gastronómico por La Candelaria con tres degustaciones incluidas. Al principio cobraba lo mismo que costaban las comidas y no le quedaba nada. Con ayuda de su mamá hizo una tabla con todos sus gastos y descubrió que perdía dinero si el grupo era pequeño. Entonces fijó un mínimo de cuatro personas y un precio que cubría costos y le dejaba ganancia. Sus clientes no se quejaron: valoraban la experiencia completa y sabían exactamente qué incluía.',
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Escribe todos los gastos de un recorrido, aunque parezcan pequeños.\n2. Decide cuánto quieres ganar por hora de trabajo y súmalo a los costos.\n3. Busca tres tours parecidos y compara sus precios con el tuyo.\n4. Define un número mínimo de personas para que el tour valga la pena.",
+      },
+      {
+        titulo: "Haz que vivan la experiencia",
+        texto:
+          "Los viajeros no solo quieren escuchar: quieren probar, tocar, participar y llevarse un recuerdo. Un tour memorable involucra los cinco sentidos. Incluye una degustación de un dulce típico, un juego de preguntas entre paradas, una foto grupal en el mejor ángulo o un pequeño taller donde aprendan algo, como una palabra local o un paso de baile. También ayuda tener detalles personalizados: aprender los nombres de todos, preguntar de dónde vienen y adaptar los comentarios a sus intereses. Piensa en tu tour como una pequeña aventura con momentos de sorpresa, y no como una clase. Cuando los viajeros se ríen, prueban y participan, recuerdan cada detalle.\n\nTomás, de Valparaíso, guiaba un recorrido por los cerros y sus escaleras pintadas. Notó que los grupos se cansaban a mitad de camino, así que inventó un reto: en cada parada había un detalle escondido en los murales que debían encontrar. Quien encontraba más ganaba una postal dibujada por él. De repente, las subidas se volvieron divertidas y los viajeros llegaban al final con energía. Muchos le escribían después para contarle que habían enmarcado la postal.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Elige una parada de tu ruta y piensa cómo hacerla participativa.\n2. Busca un sabor típico económico que puedas incluir como degustación.\n3. Crea un juego corto, como preguntas o buscar detalles escondidos.\n4. Diseña un recuerdo sencillo para regalar al final, como una postal o un mapa.",
+      },
+      {
+        titulo: "Organiza reservas y pagos",
+        texto:
+          "Cuando empiezan a llegar viajeros, el orden se vuelve clave. Necesitas saber quién viene, cuántos son, cómo contactarlos y si ya pagaron. No hace falta un sistema complicado: una hoja de cálculo o un cuaderno bien llevado es suficiente al principio. Pide nombre, número de WhatsApp, cantidad de personas y alguna condición especial. Envía un mensaje de confirmación el día antes con el punto de encuentro y qué llevar. Para los pagos, acuerda con un adulto de confianza la forma más segura, y nunca pidas datos de tarjetas por chat. Mantener todo por escrito también te protege de malentendidos y te permite ver cuántos viajeros atiendes cada mes.\n\nLuciana, de Lima, perdió dos grupos en su primer mes porque se le olvidaron las fechas que había acordado por chat. Entonces creó una hoja sencilla con columnas de fecha, hora, nombre, teléfono, personas y pago. Además, configuró respuestas rápidas en WhatsApp para confirmar reservas y recordar el tour. Su mamá la ayudaba a revisar los pagos. Desde entonces no ha vuelto a perder un cliente, y los viajeros comentan lo organizada y profesional que se ve.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Crea una hoja con columnas de fecha, nombre, teléfono, personas y pago.\n2. Escribe un mensaje de confirmación con punto de encuentro y qué llevar.\n3. Define con un adulto cómo recibirás los pagos de forma segura.\n4. Programa un recordatorio para escribirle a cada grupo el día anterior.",
+      },
+      {
+        titulo: "Crece con nuevas rutas",
+        texto:
+          "Cuando tu primer tour funcione, es momento de pensar en crecer. Puedes crear nuevas rutas con temas distintos, ofrecer horarios especiales como recorridos al atardecer o adaptar tu tour para colegios y familias. También puedes invitar a un amigo a guiar contigo para atender más grupos. Escucha a tus viajeros: sus preguntas y comentarios te dirán qué otros recorridos les gustaría hacer. Lo importante es crecer sin perder la calidad ni la seguridad que te hicieron conocido. Antes de lanzar una ruta nueva, pruébala con amigos o familiares, mide los tiempos y revisa la seguridad igual que hiciste con la primera. Crecer paso a paso es mejor que hacerlo todo a la vez.\n\nSamuel, de Guadalajara, empezó con una ruta de comida callejera. Después de varios meses, notó que muchos viajeros le preguntaban por la historia de los mercados antiguos. Creó entonces un segundo tour dedicado a ellos y un tercero nocturno, siempre acompañado de su tío. Más adelante entrenó a su mejor amigo para guiar la ruta original mientras él probaba la nueva. Ahora ofrece tres experiencias distintas y muchos viajeros repiten para conocerlas todas.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Revisa los comentarios de tus viajeros y anota las preguntas más repetidas.\n2. Piensa en dos temas nuevos que podrías convertir en otra ruta.\n3. Diseña una versión especial de tu tour para familias o colegios.\n4. Habla con un amigo de confianza sobre la idea de guiar juntos.",
       },
     ],
     cierre:
-      "Haz tu tour de prueba con amigos este fin de semana y pídeles su opinión sincera.",
+      "Ya tienes todo para crear tu propio tour: una ruta que te emociona, historias que atrapan, un plan de seguridad, un precio justo, una experiencia participativa, reservas ordenadas y ideas para crecer. Recuerda que cada gran guía empezó con un primer grupo pequeño y muchos nervios. Lo que hace la diferencia es la pasión por tu ciudad y el cuidado por las personas que te acompañan. Y si eres menor de edad, hazlo siempre con un adulto de confianza a tu lado.\n\nTu reto: este fin de semana haz tu tour de prueba con amigos o familiares, pídeles tres comentarios sinceros y mejora una parada antes de tu primer grupo real.",
   },
   {
     clave: "viajes-ahorro",
@@ -1227,30 +1567,99 @@ export const ebooksEjemplo: EbookEjemplo[] = [
     subtitulo: "Trucos para conocer más gastando menos",
     autor: "Gabi Mochila",
     introduccion:
-      "Viajar no tiene que ser caro. Estos trucos te ayudan a planear viajes increíbles con poco presupuesto.",
+      "Durante años pensé que viajar era solo para personas con mucho dinero. Veía fotos de lugares increíbles y me decía que algún día, cuando tuviera un buen sueldo, podría conocerlos. Hasta que un amigo me mostró cómo había recorrido varios pueblos con lo que ahorró en unos meses. Ese día entendí que viajar no depende tanto de cuánto tienes, sino de cómo lo planeas.\n\nEn este ebook te comparto los trucos que he aprendido en mis viajes de mochila: cómo planear con tiempo, dónde dormir barato y seguro, cómo comer rico sin gastar de más, cómo moverte sin pagar fortunas y hasta cómo convertir tus viajes en contenido. Todo es práctico y lo puedes aplicar desde hoy. Si eres menor de edad, recuerda viajar siempre con el permiso y la compañía de un adulto de confianza. Prepara tu mochila, que empezamos a conocer más gastando menos.",
     capitulos: [
       {
         titulo: "Planea con tiempo",
         texto:
-          "Compra pasajes con anticipación y evita temporadas altas. Una alerta de precios puede ahorrarte mucho.",
+          "El secreto número uno para viajar barato es planear con anticipación. Los pasajes de bus y avión suelen subir de precio a medida que se acerca la fecha, y en temporada alta todo cuesta más. Si puedes, viaja en temporada baja, entre semana y lejos de los festivos. Activa alertas de precios en las aplicaciones de viajes para recibir un aviso cuando baje la tarifa. También ayuda ser flexible: a veces cambiar el viaje uno o dos días te ahorra una buena parte del presupuesto. Planear también te da tiempo para ahorrar sin afán y para investigar con calma qué quieres hacer en el destino.\n\nIsabela, de Cali, quería conocer el Eje Cafetero con su familia en vacaciones. En lugar de comprar los pasajes una semana antes, empezó a revisar precios tres meses antes y activó una alerta en su celular. Descubrió que viajar un martes era mucho más barato que un viernes. Con lo que ahorraron en transporte pudieron pagar una visita a una finca cafetera que al principio pensaban que no les alcanzaba. Desde entonces, ella es la encargada de planear los viajes familiares.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Elige un destino que quieras conocer este año y escribe en qué fechas podrías ir.\n2. Busca cuánto cuesta llegar en temporada alta y en temporada baja.\n3. Activa una alerta de precios para esa ruta en una aplicación de viajes.\n4. Habla con un adulto de confianza para definir juntos fechas flexibles.",
       },
       {
         titulo: "Duerme diferente",
         texto:
-          "Hostales, casas de familia o intercambio de casa son más baratos y te conectan con gente local.",
+          "El alojamiento suele ser uno de los gastos más grandes de un viaje, pero hay muchas alternativas al hotel tradicional. Los hostales tienen habitaciones compartidas o privadas a buen precio y cocina para preparar tus comidas. Las casas de familia te permiten vivir como un local, y el intercambio de casas o el voluntariado a cambio de hospedaje son opciones para viajes más largos. Lo más importante es la seguridad: lee reseñas recientes, revisa la ubicación y, si eres menor de edad, hospédate siempre con un adulto responsable.\n\nJoaquín, de Montevideo, viajó con su hermano mayor a recorrer la costa de su país. En vez de hoteles, eligieron hostales con buenas reseñas y cocina compartida. En uno de ellos conocieron a viajeros de otros países que les recomendaron una playa poco conocida y les enseñaron a preparar una receta típica. Gastaron menos de la mitad de lo que habían calculado y regresaron con amigos nuevos y muchas historias. Joaquín dice que lo mejor del viaje fueron las personas que conoció en esos lugares.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Busca tres opciones de alojamiento distintas al hotel en tu destino.\n2. Lee al menos cinco reseñas recientes de cada una y anota lo bueno y lo malo.\n3. Compara el precio por noche y si incluye cocina o desayuno.\n4. Revisa la ubicación en el mapa con un adulto y elijan la más segura.",
       },
       {
         titulo: "Come como local",
         texto:
-          "Los mercados y restaurantes de barrio son más ricos y más baratos que los lugares turísticos.",
+          "Comer en las zonas turísticas puede vaciar tu bolsillo en pocos días. La buena noticia es que la comida más rica y auténtica casi siempre está en los mercados y restaurantes de barrio, donde comen los habitantes del lugar. Busca el menú del día o corrientazo, que suele incluir sopa, plato fuerte y bebida a buen precio. Pregunta a los locales dónde comen ellos. Lleva una botella reutilizable para el agua y algunos snacks para no comprar por impulso. Y si tu alojamiento tiene cocina, prepara el desayuno ahí. Comer como local no solo ahorra dinero: también es una de las mejores formas de conocer la cultura de un lugar.\n\nRenata, de Ciudad de México, viajó con sus tíos a Puebla. El primer día almorzaron cerca de la plaza principal y pagaron mucho por una comida normal. Al día siguiente, la señora del hostal les recomendó el mercado del barrio. Allí probaron platos típicos deliciosos por una fracción del precio y conversaron con las cocineras sobre sus recetas. Renata empezó a anotar los lugares en una libreta y, al volver, compartió su guía de comida barata con sus amigos en Instagram.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Busca el mercado principal de tu destino y anota sus horarios.\n2. Investiga tres platos típicos que quieras probar y su precio aproximado.\n3. Calcula cuánto gastarías por día comiendo en mercados y menús del día.\n4. Consigue una botella reutilizable y arma una lista de snacks para el viaje.",
       },
       {
         titulo: "Comparte tu viaje",
         texto:
-          "Si te gusta contar tus viajes, crea contenido. Algunas marcas apoyan a viajeros que muestran bien sus destinos.",
+          'Si te gusta contar tus viajes, puedes convertir esa pasión en contenido que inspire a otros y, con el tiempo, en oportunidades. Crea videos cortos con consejos útiles, como cuánto gastaste, dónde comiste barato o cómo llegaste a un lugar. La clave es aportar información real, no solo fotos bonitas. Algunos negocios locales y marcas apoyan a viajeros que muestran bien sus destinos, con descuentos o colaboraciones. Eso sí: cuida tu privacidad, no publiques tu ubicación en tiempo real y pide permiso antes de grabar a otras personas.\n\nEmiliano, de Asunción, empezó a subir videos a TikTok de sus paseos de fin de semana con su familia, siempre mostrando cuánto habían gastado. Sus videos de "un día en tal pueblo con poco dinero" empezaron a compartirse mucho. Un pequeño hostal le escribió para invitarlo a una noche gratis a cambio de un video honesto. Con ayuda de su papá, que revisaba cada propuesta, aceptó solo las colaboraciones que le parecían serias. Hoy tiene una comunidad que le pide recomendaciones de destinos baratos.',
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Elige una red social y define de qué tratará tu contenido de viajes.\n2. Graba un video corto con un consejo útil de tu último paseo.\n3. Incluye datos reales: precio, cómo llegar y qué recomiendas.\n4. Revisa la configuración de privacidad y no publiques dónde estás en tiempo real.",
+      },
+      {
+        titulo: "Arma tu presupuesto de viaje",
+        texto:
+          "Un viaje barato empieza con un presupuesto claro. Antes de salir, escribe cuánto puedes gastar en total y divídelo en categorías: transporte, alojamiento, comida, actividades y un fondo para imprevistos. Investiga los precios reales de tu destino para que tus números no sean inventados. Durante el viaje, anota cada gasto en tu celular; así sabrás cada día cuánto te queda y podrás ajustar. Tener un presupuesto no le quita la diversión al viaje: te da tranquilidad y evita que regreses con deudas. Un presupuesto bien hecho también te ayuda a tomar decisiones rápidas durante el viaje sin sentir culpa por lo que gastas.\n\nMartina, de Santiago, quería viajar con su prima a un pueblo del sur. Hizo una tabla sencilla con cinco categorías y apartó una parte para imprevistos. El segundo día, una excursión costó más de lo que esperaban, pero como tenían ese fondo, no tuvieron que regresar antes. Cada noche revisaban juntas cuánto habían gastado. Al final del viaje les sobró un poco de dinero, que guardaron en la alcancía para su próxima aventura.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Escribe cuánto dinero tienes o podrías ahorrar para tu próximo viaje.\n2. Divide ese total en transporte, alojamiento, comida, actividades e imprevistos.\n3. Investiga los precios reales de cada categoría en tu destino.\n4. Instala una aplicación de notas o una hoja para registrar cada gasto.",
+      },
+      {
+        titulo: "Muévete sin gastar de más",
+        texto:
+          "El transporte dentro del destino puede salir caro si tomas taxis para todo. Investiga antes cómo funciona el transporte público: buses, metro, cables o bicicletas compartidas. Muchas ciudades tienen tarjetas o pases diarios que salen más baratos. Caminar es gratis y te permite descubrir rincones que no verías desde un carro. Para trayectos largos, los buses nocturnos te ahorran una noche de alojamiento. Eso sí, muévete siempre de día por zonas desconocidas, mantén tus cosas cerca y comparte tu ruta con alguien de confianza. Antes de cada trayecto, confirma horarios y tarifas, porque cambian según el día y la temporada.\n\nFelipe, de La Paz, viajó con sus papás a recorrer varias ciudades. Antes de salir investigó las rutas de bus de cada lugar y guardó los mapas en su celular para usarlos sin internet. En una de las ciudades compraron un pase de transporte de tres días que les permitió moverse sin límite. El resto lo recorrieron a pie, descubriendo plazas y miradores que no aparecían en las guías. Al final calcularon que habían gastado tres veces menos que si hubieran usado taxi.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Investiga qué opciones de transporte público tiene tu destino.\n2. Busca si existe un pase diario o una tarjeta recargable más económica.\n3. Descarga el mapa de la ciudad en tu celular para usarlo sin internet.\n4. Marca qué lugares puedes visitar caminando de forma segura.",
+      },
+      {
+        titulo: "Disfruta planes gratis",
+        texto:
+          "No todo lo bueno de un viaje cuesta dinero. Muchas ciudades tienen museos con días de entrada gratuita, parques, playas, miradores, ferias, conciertos al aire libre y recorridos a pie con propina voluntaria. Los mercados, las plazas y los barrios con arte urbano se pueden disfrutar sin pagar nada. Antes de viajar, busca la agenda cultural del lugar y las redes de la alcaldía o la oficina de turismo. Combinar planes gratis con una o dos actividades pagas hace que tu presupuesto rinda mucho más. Muchas veces los mejores recuerdos de un viaje salen de esos planes sencillos que no costaron nada.\n\nPaula, de Barranquilla, fue con su abuela a conocer una ciudad colonial. Antes de salir, revisó la agenda cultural y descubrió que el museo principal era gratis los domingos y que había un festival de música en la plaza. También encontraron un sendero a un mirador con una vista espectacular. Con el dinero que ahorraron pagaron un paseo en lancha que tenían muchas ganas de hacer. Paula dice que fue el viaje más completo que ha tenido, y casi todo fue gratis.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Busca la agenda cultural de tu destino para las fechas de tu viaje.\n2. Anota los museos con días gratuitos y los parques o miradores cercanos.\n3. Revisa si hay recorridos a pie con propina voluntaria.\n4. Elige solo una o dos actividades pagas que de verdad quieras hacer.",
+      },
+      {
+        titulo: "Ahorra para tu próxima aventura",
+        texto:
+          'El viaje barato empieza mucho antes de salir: empieza con el ahorro. Ponle nombre y fecha a tu meta, por ejemplo "viaje al mar en julio", y calcula cuánto necesitas guardar cada semana. Usa una alcancía o una cuenta separada solo para viajes. Busca formas de ganar un dinero extra, como vender postres, ayudar con tareas o hacer pequeños trabajos con permiso de tu familia. Reduce gastos pequeños que se repiten, como snacks o domicilios. Ver cómo crece tu fondo te motiva a seguir. Ahorrar con un propósito claro es mucho más fácil que ahorrar sin saber para qué.\n\nNicolás, de Bucaramanga, soñaba con conocer el desierto con su familia. Calculó cuánto le tocaba aportar y lo dividió en veinte semanas. Pegó en su cuarto una hoja con una casilla por semana y la coloreaba cada vez que guardaba su parte. Para llegar a la meta vendió galletas caseras en su conjunto los fines de semana, con ayuda de su mamá. Llegó a la fecha con su parte completa y un poco más para comprar recuerdos.',
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Escribe tu meta de viaje con destino, fecha y monto total.\n2. Divide el monto entre las semanas que faltan para saber cuánto ahorrar.\n3. Elige una alcancía o cuenta separada solo para el viaje.\n4. Piensa en una forma de ganar dinero extra con permiso de tu familia.",
       },
     ],
-    cierre: "Elige tu próximo destino y empieza hoy tu alcancía de viaje.",
+    cierre:
+      "Ahora sabes que viajar barato y bonito es posible: planear con tiempo, dormir diferente, comer como local, compartir tus aventuras, armar un presupuesto, moverte sin gastar de más, aprovechar los planes gratis y ahorrar con constancia. Cada uno de estos trucos suma, y juntos hacen que conocer el mundo esté a tu alcance. Recuerda que viajar seguro es tan importante como viajar barato, y que si eres menor de edad necesitas el permiso y la compañía de un adulto de confianza.\n\nTu reto: elige hoy tu próximo destino, escribe tu presupuesto completo y guarda tu primer ahorro en una alcancía con el nombre de ese lugar.",
   },
   {
     clave: "moda-ropa",
@@ -1259,30 +1668,99 @@ export const ebooksEjemplo: EbookEjemplo[] = [
     subtitulo: "Del diseño a la primera colección",
     autor: "Nati Costura",
     introduccion:
-      "Tener tu propia marca de ropa es posible aunque empieces pequeño. Aquí está el camino que yo seguí.",
+      "Hola, soy Nati. Empecé mi marca de ropa con una máquina de coser prestada, unos metros de tela que compré con mis ahorros y muchas ganas de ver a la gente usando algo que yo había imaginado. No tenía tienda, ni inversionistas, ni contactos en el mundo de la moda. Tenía un cuaderno lleno de dibujos y la terquedad de no rendirme cuando la primera tanda de camisetas salió torcida.\n\nEn este libro te cuento, paso a paso, lo que aprendí para pasar del dibujo a una colección real que la gente compra y recomienda. Vas a encontrar consejos claros, historias de jóvenes que empezaron como tú y tareas pequeñas para hacer hoy mismo. No necesitas ser diseñador profesional ni tener mucho dinero: necesitas saber para quién creas, empezar pequeño y aprender rápido de cada venta. Toma tu cuaderno y vamos juntos.",
     capitulos: [
       {
         titulo: "Encuentra tu estilo",
         texto:
-          "Define para quién diseñas y qué los hace únicos. Una marca que intenta gustarle a todos no le gusta a nadie.",
+          'Antes de comprar una sola tela, define para quién diseñas y qué hace única a tu marca. Una marca que intenta gustarle a todos termina sin gustarle a nadie, porque se ve igual a lo que ya existe en cualquier vitrina. Piensa en una persona concreta: su edad, a qué se dedica, qué música escucha, a dónde va los fines de semana y qué le molesta de la ropa que encuentra hoy. Tu estilo nace de responder a esa persona con algo que nadie más le está ofreciendo, ya sea un corte, un color, un mensaje o una forma de llevar la ropa.\n\nValeria, de Bogotá, quería hacer ropa "para jóvenes", pero eso era demasiado amplio. Después de hablar con sus amigas descubrió que muchas montaban bicicleta para ir a la universidad y no encontraban pantalones cómodos que se vieran bien en clase. Decidió diseñar solo para ellas: pantalones elásticos, con bolsillos seguros y colores tierra. Su primer anuncio decía "ropa para las que pedalean" y en una semana tenía veinte mensajes de interesadas.',
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Escribe en una hoja cómo es tu cliente ideal con al menos cinco detalles.\n2. Haz un tablero de inspiración con veinte fotos de colores, texturas y lugares que te representen.\n3. Resume tu estilo en tres palabras y pégalas donde las veas todos los días.\n4. Pregunta a tres personas parecidas a tu cliente qué prenda les hace falta y anota sus respuestas.",
       },
       {
         titulo: "Una colección pequeña",
         texto:
-          "Empieza con tres a cinco prendas. Menos prendas significa menos inversión y más atención a la calidad.",
+          "Tu primera colección no tiene que ser grande; tiene que ser buena. Empieza con tres a cinco prendas que combinen entre sí y que cuenten la misma historia. Menos prendas significan menos inversión en telas, menos riesgo de quedarte con inventario guardado y más atención a cada detalle de calidad. Además, una colección corta es más fácil de fotografiar, de explicar en redes y de producir rápido si se agota. Cuando veas qué prenda se vende más, sabrás exactamente dónde poner tu siguiente peso.\n\nMateo, de Guadalajara, soñaba con lanzar treinta diseños de camisetas al mismo tiempo. Su hermana mayor lo convenció de empezar con solo cuatro: dos camisetas, un buzo y una gorra, todos con la misma ilustración de su barrio. Mandó a hacer quince unidades de cada una. El buzo se agotó en diez días y las gorras se movieron más lento. Con esa información, su segunda tanda tuvo el doble de buzos y la mitad de gorras, y no perdió dinero en prendas que nadie pedía.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Elige entre tres y cinco prendas para tu primera colección y dibújalas en una sola página.\n2. Define una paleta de máximo cuatro colores que se repitan en todas las prendas.\n3. Calcula cuánto cuesta producir diez unidades de cada prenda y súmalo.\n4. Ponle un nombre a la colección que resuma la historia que quieres contar.",
       },
       {
         titulo: "Busca quién confeccione",
         texto:
-          "Habla con talleres de tu ciudad y pide muestras antes de mandar a hacer muchas. Revisa costuras y medidas.",
+          "Encontrar un buen taller es una de las decisiones más importantes de tu marca. Habla con varios talleres de tu ciudad, visítalos en persona y pide siempre una muestra antes de mandar a hacer muchas unidades. Revisa las costuras por dentro y por fuera, mide la prenda con cinta métrica y lávala al menos dos veces para ver si encoge o se destiñe. Pregunta cuál es su pedido mínimo, cuánto tardan y cómo manejan los errores. Un taller serio responde claro y cumple lo que promete.\n\nDaniela, de Lima, mandó a hacer cincuenta blusas al primer taller que encontró porque era el más barato. Cuando llegaron, la mitad tenía las mangas de distinto largo y tuvo que regalarlas. Para su siguiente colección visitó cuatro talleres, pidió una muestra en cada uno y comparó con calma. Eligió uno un poco más caro, pero con costuras perfectas y entregas puntuales. Desde entonces casi no tiene devoluciones y sus clientas comentan la calidad en cada reseña.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Haz una lista de cinco talleres cercanos preguntando a costureras, vecinos y grupos locales.\n2. Prepara una ficha con el dibujo, las medidas y la tela de cada prenda.\n3. Pide una muestra pagada a por lo menos dos talleres y compáralas lado a lado.\n4. Acuerda por escrito el precio, la fecha de entrega y qué pasa si hay errores.",
       },
       {
         titulo: "Fotos que venden",
         texto:
-          "Toma fotos con luz natural y con personas reales usando la ropa. Muestra cómo queda, no solo cómo es.",
+          "En internet nadie puede tocar tu ropa, así que las fotos hacen todo el trabajo. Toma fotos con luz natural, cerca de una ventana o al aire libre en la mañana o al final de la tarde, y usa personas reales vistiendo las prendas. Muestra cómo queda en el cuerpo, cómo se mueve y cómo se combina, no solo cómo se ve colgada. Incluye una foto de frente, una de espalda, un detalle de la tela y una en un lugar que represente el estilo de tu marca. No necesitas una cámara costosa: un celular limpio y buena luz bastan.\n\nSebastián, de Quito, subía sus chaquetas fotografiadas sobre la cama y casi no recibía mensajes. Un domingo le pidió a tres amigos que posaran con ellas en un parque al atardecer, caminando y riendo. Usó solo su celular y editó un poco el brillo. Ese fin de semana vendió más chaquetas que en todo el mes anterior, y varios clientes le escribieron diciendo que por fin entendían cómo quedaban puestas.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Limpia el lente de tu celular y busca el lugar con mejor luz natural de tu casa o barrio.\n2. Invita a dos o tres amigos que se parezcan a tu cliente ideal para posar.\n3. Toma por cada prenda una foto de frente, una de espalda, un detalle y una en movimiento.\n4. Elige las mejores y edítalas con el mismo filtro suave para que tu perfil se vea ordenado.",
+      },
+      {
+        titulo: "Ponle precio sin miedo",
+        texto:
+          "Muchas marcas nuevas cobran muy poco por miedo a no vender, y terminan trabajando gratis. Para fijar un precio justo suma todo lo que cuesta una prenda: tela, botones, etiquetas, confección, empaque, transporte y una parte de lo que gastas en fotos y publicidad. A ese costo total agrégale tu ganancia; como punto de partida, muchas marcas pequeñas multiplican el costo por dos o por dos y medio. Luego compara con marcas parecidas para asegurarte de estar en un rango que tu cliente entienda. Un precio claro y bien pensado transmite confianza.\n\nIsabella, de Cali, vendía sus faldas al mismo precio que le costaba hacerlas, porque pensaba que así vendería más. Al final del mes no le quedaba nada para la siguiente tanda. Hizo una tabla con todos sus costos, incluso las bolsas y los envíos, y descubrió que estaba perdiendo plata en cada venta. Subió el precio, explicó en sus redes que cada falda se hacía a mano en un taller local y sus clientas siguieron comprando. Por primera vez pudo reinvertir.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Haz una tabla con todos los costos de una prenda, incluso los más pequeños.\n2. Multiplica el costo total por dos y por dos y medio para ver dos opciones de precio.\n3. Busca tres marcas parecidas a la tuya y anota sus precios.\n4. Elige tu precio final y escribe una frase que explique por qué vale lo que cuesta.",
+      },
+      {
+        titulo: "Tu marca en redes",
+        texto:
+          "Instagram y TikTok son tu vitrina principal cuando empiezas. No se trata solo de subir fotos de productos, sino de mostrar el proceso, la gente detrás y el estilo de vida que representa tu ropa. Publica videos cortos cortando tela, eligiendo colores o empacando pedidos; a la gente le encanta ver cómo nace una prenda. Responde todos los comentarios y mensajes rápido, porque cada conversación puede ser una venta. Ten un perfil ordenado, con una descripción clara de qué vendes, para quién y cómo comprar por WhatsApp.\n\nTomás, de Montevideo, solo publicaba fotos de sus camisetas con el precio, y su cuenta no crecía. Empezó a grabar videos de quince segundos mostrando cómo estampaba cada diseño en su cuarto, con música de fondo. Uno de esos videos llegó a miles de personas en TikTok y le escribieron de otras ciudades. Ahora publica tres videos a la semana del proceso y una foto del producto terminado, y sus ventas dependen mucho menos de sus conocidos.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Escribe la descripción de tu perfil: qué vendes, para quién y cómo te pueden comprar.\n2. Graba un video corto mostrando una parte del proceso de hacer tu ropa.\n3. Crea un calendario sencillo con tres publicaciones para esta semana.\n4. Responde hoy todos los mensajes y comentarios pendientes con amabilidad.",
+      },
+      {
+        titulo: "El lanzamiento",
+        texto:
+          "Un buen lanzamiento convierte tu colección en un evento que la gente espera. En lugar de subir las prendas un día cualquiera, anuncia una fecha y hora con una o dos semanas de anticipación. Muestra adelantos, detalles de las telas y fragmentos de las fotos sin revelar todo. Invita a tus seguidores a activar notificaciones o a unirse a una lista de WhatsApp para enterarse primero. El día del lanzamiento publica todo junto, responde rápido y agradece cada compra. La expectativa bien manejada puede agotar una colección pequeña en horas.\n\nLuciana, de Santiago, preparó el lanzamiento de su colección de vestidos durante diez días. Cada día subía una historia con un detalle: un botón, una costura, un color. Creó una lista de difusión en WhatsApp con ochenta personas interesadas y les avisó media hora antes que al resto. A las ocho de la noche publicó la colección y en tres horas había vendido casi todos los vestidos. Las personas que se quedaron sin talla le pidieron una segunda tanda.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Elige la fecha y hora de tu lanzamiento y escríbela en tu calendario.\n2. Planea cinco adelantos para mostrar en historias los días anteriores.\n3. Crea una lista de difusión en WhatsApp para las personas más interesadas.\n4. Prepara los textos de venta y los precios antes del día del lanzamiento.",
+      },
+      {
+        titulo: "Clientes que vuelven",
+        texto:
+          "Vender una vez está bien, pero el secreto de una marca que dura es que la gente vuelva y te recomiende. Cuida cada detalle después de la compra: un empaque bonito, una nota escrita a mano, un envío puntual y una respuesta amable si algo sale mal. Pide a tus clientes que te envíen una foto usando la prenda y compártela con su permiso; eso genera confianza en quienes aún no te conocen. Lleva una lista de tus compradores para avisarles primero de nuevas colecciones o darles un detalle especial.\n\nAndrés, de Medellín, notó que muchos clientes compraban una vez y desaparecían. Empezó a incluir en cada paquete una tarjeta con un mensaje personal y un código de descuento para la próxima compra. También creó una sección en sus historias destacadas con fotos de clientes usando sus prendas. En pocos meses, casi la mitad de sus ventas venían de personas que ya le habían comprado antes o que llegaban recomendadas por ellas.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Diseña una tarjeta de agradecimiento sencilla para incluir en cada pedido.\n2. Escribe a tus últimos cinco clientes para preguntarles cómo les quedó la prenda.\n3. Crea una lista con nombre, prenda comprada y fecha de cada cliente.\n4. Piensa en un beneficio especial para quienes vuelvan a comprar.",
       },
     ],
-    cierre: "Dibuja hoy las tres prendas de tu primera colección.",
+    cierre:
+      "Lanzar tu marca de ropa no empieza con mucho dinero, sino con claridad. Ya sabes que primero defines tu estilo y a tu cliente, luego creas una colección pequeña, buscas un taller confiable, tomas fotos que muestran cómo queda la ropa, pones precios justos, construyes tu vitrina en redes, haces un lanzamiento que la gente espere y cuidas a quienes te compran para que vuelvan. Cada paso es pequeño, pero juntos construyen una marca de verdad.\n\nTu reto: en los próximos siete días, dibuja las tres prendas de tu primera colección, calcula su costo y muéstraselas a cinco personas parecidas a tu cliente ideal para escuchar qué opinan.",
   },
   {
     clave: "moda-segunda",
@@ -1291,31 +1769,99 @@ export const ebooksEjemplo: EbookEjemplo[] = [
     subtitulo: "Moda sostenible que deja ganancia",
     autor: "Kami Vintage",
     introduccion:
-      "La ropa de segunda mano está de moda y cuida el planeta. Aprende a encontrar prendas, prepararlas y venderlas.",
+      "Hola, soy Kami. Mi negocio empezó el día que abrí mi clóset y me di cuenta de que tenía un montón de ropa que ya no usaba, pero que estaba en perfecto estado. La puse a la venta en mis historias, casi como un juego, y en dos días ya no quedaba nada. Ahí entendí que la ropa de segunda mano no es ropa vieja: es ropa con una segunda oportunidad, y mucha gente la está buscando.\n\nEn este libro te comparto todo lo que he aprendido para convertir esa idea en un negocio que deja ganancia y además cuida el planeta. Vas a aprender dónde conseguir prendas, cómo dejarlas impecables, cómo describirlas para que enamoren, cómo poner precios y cómo hacer que tus seguidores esperen cada lanzamiento. Puedes empezar hoy, con lo que tienes en casa y casi sin inversión. Solo necesitas buen ojo, constancia y ganas de aprender.",
     capitulos: [
       {
         titulo: "Dónde conseguir prendas",
         texto:
-          "Busca en ferias, roperos de familia y tiendas de bodega. Revisa marcas, telas y estado antes de comprar.",
+          "El corazón de tu negocio es encontrar buenas prendas a buen precio. Empieza por tu propio clóset y el de tu familia, porque ahí hay ropa en buen estado que nadie usa. Luego visita ferias de garaje, mercados de pulgas, roperos comunitarios y tiendas de bodega que venden por kilo o por paca. Antes de comprar, revisa con calma la tela, las costuras, las cremalleras, los botones y si tiene manchas o huecos. Aprende a reconocer telas de buena calidad, como el algodón grueso o el jean resistente, porque duran más y se venden mejor.\n\nSara, de Barranquilla, empezó vendiendo la ropa que sus primas ya no usaban. Cuando se le acabó, empezó a ir los sábados temprano a un mercado de pulgas del centro. Al principio compraba todo lo que le parecía bonito, pero aprendió a revisar cada prenda bajo la luz y a llevar una lista de lo que más le pedían sus seguidoras: chaquetas de jean y vestidos de flores. Ahora gasta menos, compra mejor y casi todo lo que trae se vende en la semana.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Revisa tu clóset y separa diez prendas en buen estado que ya no uses.\n2. Pregunta a tu familia si tienen ropa que quieran regalar o venderte barata.\n3. Busca dos ferias o mercados de segunda mano cerca de tu casa y anota sus días.\n4. Haz una lista de revisión: manchas, huecos, cremalleras, botones y olor.",
       },
       {
         titulo: "Déjalas como nuevas",
         texto:
-          "Lava, plancha y arregla pequeños detalles. Una prenda bien presentada se vende al doble.",
+          "Una prenda bien presentada puede venderse al doble que una arrugada o con detalles. Lava cada pieza según su etiqueta, sécala a la sombra para que no pierda color y plánchala o vaporízala antes de tomar fotos. Arregla los pequeños detalles: cose un botón suelto, cambia una cremallera dañada, quita las motas con una máquina o una cuchilla con cuidado y elimina olores con vinagre en el lavado. Si una prenda tiene un daño que no se puede reparar, dilo con honestidad o úsala para otro proyecto. El cuidado que pones se nota en cada venta.\n\nFelipe, de Asunción, compraba buzos en una paca y los subía tal como llegaban. Casi nadie le preguntaba por ellos. Un día decidió lavarlos, quitarles las motas y doblarlos con cuidado antes de fotografiarlos. Los mismos buzos que antes nadie quería se vendieron en tres días, y pudo cobrar un poco más por cada uno. Desde entonces dedica una tarde a la semana solo a preparar las prendas, y dice que es la parte que más ganancia le deja.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Separa las prendas que vas a vender y lávalas según su etiqueta.\n2. Revisa cada una y anota qué arreglo pequeño necesita.\n3. Consigue un kit básico: aguja, hilos de colores, botones y un quitamotas.\n4. Plancha o cuelga en el baño con vapor las prendas antes de las fotos.",
       },
       {
         titulo: "Cuenta su historia",
         texto:
-          "Describe cada prenda con medidas reales y una frase con estilo. La gente compra la historia tanto como la ropa.",
+          'La gente no compra solo una camisa, compra lo que siente al usarla. Por eso cada prenda merece una buena descripción. Incluye siempre las medidas reales tomadas con cinta métrica, como el largo y el ancho de pecho, porque las tallas cambian mucho entre marcas y épocas. Menciona la tela, el estado real y cualquier detalle pequeño con honestidad. Luego agrega una frase con estilo que ayude a imaginarse con ella: a dónde ir, con qué combinarla o qué época recuerda. Una buena historia hace que tu ropa se sienta única.\n\nGabriela, de San José, publicaba sus prendas solo con la talla y el precio, y le hacían muchas preguntas repetidas. Empezó a escribir descripciones completas: medidas, tela, estado y una frase como "chaqueta de los noventa, perfecta para una noche de cine". Las preguntas bajaron, las ventas subieron y sus seguidores empezaron a comentar que les encantaba leer sus publicaciones. Algunos incluso compraban porque se enamoraban de la historia de la prenda.',
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Consigue una cinta métrica y mide largo, pecho y cintura de cinco prendas.\n2. Escribe una plantilla de descripción con medidas, tela, estado y precio.\n3. Inventa una frase con estilo para cada una de esas cinco prendas.\n4. Revisa que cada descripción mencione con honestidad cualquier detalle o defecto.",
       },
       {
         titulo: "Lanzamientos por tandas",
         texto:
-          "Sube prendas nuevas un día fijo a la semana. Crearás expectativa y tus seguidores estarán atentos.",
+          'En lugar de subir prendas cada vez que tienes una, organízalas en lanzamientos por tandas en un día y hora fijos cada semana. Así creas expectativa y tus seguidores aprenden cuándo estar atentos. Unos días antes muestra adelantos en historias, como un detalle de la tela o un color, sin revelar todo. El día del lanzamiento publica todas las prendas juntas y explica claro cómo apartar: el primer mensaje gana, y hay un tiempo límite para pagar. Esta dinámica hace que la gente decida rápido y que cada tanda se mueva más.\n\nRenata, de Ciudad de México, subía prendas sueltas durante toda la semana y algunas pasaban sin que nadie las viera. Decidió hacer un lanzamiento cada jueves a las siete de la noche, con diez prendas seleccionadas. Los martes y miércoles subía adelantos. A las pocas semanas, cientos de personas la esperaban conectadas y la mayoría de las prendas se apartaban en los primeros quince minutos. Ahora planea cada tanda con un tema, como "jean" o "colores pastel".',
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Elige un día y una hora fija para tus lanzamientos semanales.\n2. Selecciona entre ocho y doce prendas para tu primera tanda.\n3. Escribe las reglas para apartar: quién gana, cómo pagar y en cuánto tiempo.\n4. Prepara tres adelantos para publicar en historias antes del lanzamiento.",
+      },
+      {
+        titulo: "Precios que dejan ganancia",
+        texto:
+          "Para que tu negocio crezca necesitas ganar dinero en cada prenda, no solo moverlas. Anota cuánto te costó cada una y súmale lo que gastas en lavado, arreglos, bolsas, etiquetas y transporte. Luego define tu precio según el estado, la tela, el estilo y qué tan buscada es la prenda. Una chaqueta de jean en perfecto estado puede valer mucho más que una camiseta básica, aunque las hayas comprado al mismo precio. Revisa cuánto cobran otras tiendas parecidas y ten precios claros desde el inicio para evitar regateos largos.\n\nMartín, de Rosario, ponía precios al azar y a veces vendía muy barato prendas que le habían costado bastante arreglar. Empezó a usar una libreta donde anotaba el costo de cada pieza, el arreglo y el precio final. Creó tres categorías: básicos, prendas especiales y joyitas difíciles de encontrar, cada una con un rango de precio. Así supo exactamente cuánto ganaba y pudo ahorrar para comprar mejores pacas.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Crea una tabla con columnas de costo, gastos extra, precio y ganancia.\n2. Define tres categorías de precio para tus prendas según su valor.\n3. Revisa los precios de tres tiendas de segunda mano parecidas a la tuya.\n4. Ponle precio a tus próximas diez prendas usando la tabla.",
+      },
+      {
+        titulo: "Fotos que enamoran",
+        texto:
+          "En la ropa de segunda mano la foto es lo que convence de que la prenda está en buen estado y tiene estilo. Usa luz natural, un fondo limpio y sencillo, y muestra la prenda puesta en una persona siempre que puedas, porque así se entiende cómo queda. Agrega una foto de detalle de la tela, la etiqueta y cualquier imperfección, para generar confianza. Mantén el mismo estilo en todas tus fotos, con el mismo fondo o la misma luz, para que tu perfil se vea ordenado y profesional, como una tienda de verdad.\n\nAntonella, de Córdoba, tomaba fotos de sus prendas en el suelo de su cuarto y con luz amarilla. Su perfil se veía desordenado. Decidió colgar una sábana blanca cerca de la ventana y fotografiar todo ahí, siempre a la misma hora de la mañana. También empezó a modelar algunas prendas ella misma. Sus seguidores notaron el cambio y comenzaron a compartir sus publicaciones. En un mes duplicó sus seguidores y vendió más rápido cada tanda.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Busca un rincón con buena luz natural y un fondo liso en tu casa.\n2. Toma una foto de prueba a la misma hora en ese lugar con tu celular.\n3. Fotografía tres prendas: una de cuerpo entero, una de detalle y una de la etiqueta.\n4. Elige un filtro suave y úsalo igual en todas tus publicaciones.",
+      },
+      {
+        titulo: "Envíos y entregas",
+        texto:
+          "Una buena experiencia de entrega hace que la gente quiera volver a comprarte. Define desde el inicio cómo vas a entregar: puntos de encuentro seguros en lugares públicos, envíos por mensajería o domicilios en tu barrio. Si eres menor de edad, haz las entregas acompañado de un adulto y siempre en lugares con mucha gente. Empaca cada prenda doblada en una bolsa limpia, agrega una nota de agradecimiento y confirma por WhatsApp cuándo sale el pedido. Cobra el envío de forma clara y cumple los tiempos que prometes.\n\nJoaquín, de Valparaíso, al principio entregaba donde le pidieran y perdía mucho tiempo yendo de un lado a otro. Organizó dos días de entrega a la semana en una estación del metro, siempre acompañado de su mamá, y para otras ciudades usó envíos por mensajería. Empezó a empacar con papel reciclado y una tarjeta escrita a mano. Sus clientes empezaron a subir fotos del paquete en sus redes, y eso le trajo nuevos compradores sin pagar publicidad.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Decide tus formas de entrega: punto de encuentro, domicilio o mensajería.\n2. Elige un lugar público y seguro para tus entregas y un adulto que te acompañe.\n3. Consigue bolsas o papel para empacar y diseña una nota de agradecimiento.\n4. Escribe un mensaje modelo de WhatsApp para confirmar cada envío.",
+      },
+      {
+        titulo: "Crece de forma sostenible",
+        texto:
+          "Tu negocio cuida el planeta, y eso es parte de su valor. Cuéntalo con orgullo: explica en tus redes cuánta agua y recursos se ahorran al darle una segunda vida a una prenda. Para crecer, reinvierte una parte de cada ganancia en mejores prendas y herramientas, en lugar de gastarla toda. Puedes ofrecer recibir ropa de tus clientes a cambio de descuentos, transformar prendas dañadas en accesorios y aliarte con otros emprendedores locales para hacer ferias. Crecer despacio y con orden te permite mantener la calidad que tus clientes valoran.\n\nMariana, de Cuenca, ganaba bien, pero gastaba todo cada mes y no lograba crecer. Decidió guardar la mitad de cada ganancia para comprar mejores prendas. También empezó a recibir ropa de sus clientas a cambio de descuentos y convirtió las camisetas manchadas en bolsas de tela. Con otros tres emprendedores organizó una feria de moda sostenible en su barrio. En un año pasó de vender en historias a tener un pequeño espacio propio los fines de semana.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Decide qué porcentaje de cada ganancia vas a reinvertir en tu negocio.\n2. Escribe una publicación contando por qué la ropa de segunda mano cuida el planeta.\n3. Piensa en un sistema de intercambio de ropa con descuentos para tus clientes.\n4. Busca dos emprendedores locales con quienes podrías hacer una feria juntos.",
       },
     ],
     cierre:
-      "Revisa tu clóset hoy: tus primeras prendas para vender pueden estar ahí.",
+      "La ropa de segunda mano es un negocio con futuro porque une estilo, ahorro y cuidado del planeta. Ya sabes dónde conseguir prendas, cómo dejarlas impecables, cómo contar su historia, cómo organizar lanzamientos por tandas, poner precios que dejan ganancia, tomar fotos que enamoran, entregar con seguridad y crecer de forma sostenible. No necesitas una gran inversión: necesitas buen ojo, orden y constancia cada semana.\n\nTu reto: revisa tu clóset hoy, elige diez prendas en buen estado, déjalas como nuevas, tómales fotos con luz natural y haz tu primer lanzamiento por tandas antes de que termine la próxima semana.",
   },
   {
     clave: "mascotas-paseos",
@@ -1324,30 +1870,99 @@ export const ebooksEjemplo: EbookEjemplo[] = [
     subtitulo: "Un negocio con cola feliz",
     autor: "Simón Patitas",
     introduccion:
-      "Si te encantan los perros, puedes ganar dinero haciendo lo que te gusta. Aquí te explico cómo empezar con confianza.",
+      "Hola, soy Simón. Empecé paseando al perro de mi vecina porque ella trabajaba todo el día y el pobre se aburría en el apartamento. A la semana ya tenía tres perros, y al mes había ahorrado para mis primeras correas profesionales. Descubrí que pasear perros es mucho más que caminar: es cuidar, observar, comunicar y ganarte la confianza de familias que te entregan a uno de sus miembros más queridos.\n\nEn esta guía te comparto todo lo que aprendí, con ejemplos de jóvenes que, como tú, convirtieron su amor por los animales en un negocio real. Vas a encontrar consejos claros, historias que te van a inspirar y pasos que puedes aplicar hoy mismo. No necesitas mucho dinero para empezar: necesitas responsabilidad, constancia y ganas de aprender. Si te encantan los perros, este puede ser tu primer negocio con cola feliz. ¡Vamos a darle!",
     capitulos: [
       {
         titulo: "Conoce a cada perro",
         texto:
-          "Antes del primer paseo, pregunta su edad, carácter y cuidados especiales. Cada perro es distinto.",
+          "Antes del primer paseo, tómate el tiempo de conocer a cada perro como si fuera un cliente nuevo, porque lo es. Pregunta su edad, su raza, su carácter, si le teme a las motos o a otros perros, si tiene alergias, si toma algún medicamento y cuál es el teléfono de su veterinario. Cada perro es distinto: un cachorro necesita paseos cortos y mucha paciencia, mientras que un perro adulto y activo puede caminar más. Conocerlo bien evita accidentes y te hace ver como un profesional desde el primer día. Recuerda también preguntar si el perro está vacunado y desparasitado, porque vas a reunirlo con otros perros.\n\nValentina, de Bucaramanga, creó una ficha sencilla en su celular para cada perro que pasea. Anota el nombre, la comida que le dan, las cosas que lo asustan y hasta su juguete favorito. Cuando Toby, un labrador nervioso, se asustó con un camión de basura, ella ya sabía que debía alejarlo de la calle principal y calmarlo con su pelota. La dueña quedó tan tranquila que la recomendó con dos amigas del mismo edificio.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Escribe una ficha con diez preguntas básicas sobre el perro, su salud y su carácter.\n2. Agenda una visita de presentación de quince minutos antes del primer paseo.\n3. Pide el contacto del veterinario y un número de emergencia del dueño.\n4. Guarda cada ficha en una carpeta del celular para revisarla antes de salir.",
       },
       {
         titulo: "Rutas y horarios",
         texto:
-          "Arma rutas seguras y con sombra. Agrupa perros que se lleven bien y no pasees más de los que puedes controlar.",
+          "Una buena ruta hace la diferencia entre un paseo feliz y uno estresante. Busca calles tranquilas, andenes amplios, zonas verdes y lugares con sombra. Evita las horas de más calor, porque el pavimento caliente puede quemar las patas: pon tu mano en el suelo durante cinco segundos y, si te molesta, también le molestará al perro. Agrupa solo perros que se lleven bien, de tamaños parecidos, y nunca pasees más de los que puedes controlar. Para empezar, dos o tres perros a la vez es más que suficiente. Si llueve, ten un plan B: un paseo más corto bajo techo o una sesión de juego en la zona común del edificio.\n\nAndrés, de Cali, organizó sus paseos en dos turnos: uno a las seis y media de la mañana y otro a las cinco de la tarde, cuando el sol baja. Diseñó tres rutas de treinta, cuarenta y cinco y sesenta minutos alrededor de un parque del barrio, con un punto de agua a mitad de camino. Así puede ofrecer paseos según la energía de cada perro y llegar a tiempo a clases sin correr.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Camina solo por tu barrio y marca en un mapa tres rutas seguras con sombra.\n2. Mide cuánto tiempo toma cada ruta y anota dónde hay agua o zonas verdes.\n3. Define dos horarios fijos que no choquen con tu estudio.\n4. Decide cuántos perros máximo vas a pasear juntos y escríbelo como regla.",
       },
       {
         titulo: "Gana la confianza del dueño",
         texto:
-          "Envía una foto durante el paseo y un mensaje al terminar. Los dueños tranquilos se vuelven clientes fijos.",
+          "Los dueños no solo pagan por el paseo: pagan por la tranquilidad de saber que su perro está bien. Por eso la comunicación es tu mejor herramienta. Envía una foto durante el paseo, un mensaje corto cuando termines y avisa cualquier detalle importante, como si el perro comió algo del suelo o si cojeaba un poco. Sé puntual siempre, y si vas a llegar tarde, avisa antes. Los dueños tranquilos se vuelven clientes fijos y, además, te recomiendan sin que se lo pidas. Nunca subas a redes la dirección del cliente ni datos que permitan ubicar su casa: cuida su privacidad tanto como al perro.\n\nSofía, de Quito, creó un pequeño reporte que envía por WhatsApp al final de cada paseo: hora de salida y llegada, si hizo sus necesidades, si tomó agua y una foto sonriente del perro. Al principio le tomaba cinco minutos, ahora lo hace en uno. Una clienta le dijo que esperaba ese mensaje cada día como si fuera una postal. Hoy Sofía tiene lista de espera porque todos quieren el servicio con reporte.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Crea una plantilla de mensaje con hora, agua, necesidades y una foto.\n2. Practica tomar fotos bonitas del perro sin soltar la correa.\n3. Define un horario de respuesta para no estar pegado al celular todo el día.\n4. Pide a tu primer cliente una opinión escrita que puedas compartir con permiso.",
       },
       {
         titulo: "Planes y precios",
         texto:
-          "Ofrece paquetes semanales o mensuales. Así tienes ingresos estables y tus clientes ahorran.",
+          "Ponerle precio a tu trabajo puede dar miedo, pero es clave para que tu negocio dure. Investiga cuánto cobran otros paseadores en tu zona y calcula tus costos: correas, bolsas, agua, transporte y tu tiempo. Luego ofrece paquetes semanales o mensuales en lugar de paseos sueltos. Así tienes ingresos estables, organizas mejor tu agenda y tus clientes ahorran un poco. Un buen esquema es tener tres opciones: paseo suelto, plan semanal y plan mensual con un pequeño descuento. Revisa tus precios cada pocos meses y avisa con tiempo si vas a subirlos, para que tus clientes no se sientan sorprendidos.\n\nMartín, de Rosario, cobraba cada paseo por separado y algunos días no tenía ni un cliente. Decidió crear tres planes: el paseo suelto, el plan de cinco paseos por semana y el plan mensual con un paseo gratis de regalo. En dos meses, seis de sus ocho clientes se pasaron al plan mensual. Ahora sabe cuánto va a ganar cada mes y pudo ahorrar para comprar un arnés extra y un botiquín.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Pregunta precios a tres paseadores o revisa anuncios de tu zona.\n2. Suma tus costos mensuales y define cuánto quieres ganar por hora.\n3. Diseña tres planes con nombres fáciles de recordar.\n4. Haz una imagen sencilla con tus precios para compartir por WhatsApp e Instagram.",
+      },
+      {
+        titulo: "Seguridad y primeros auxilios",
+        texto:
+          "Tu responsabilidad número uno es que cada perro regrese sano a casa. Usa correas firmes y arneses bien ajustados: debes poder meter dos dedos entre el arnés y el cuerpo, ni más ni menos. Revisa los broches antes de salir, lleva agua fresca, un recipiente plegable, bolsas y un botiquín pequeño con gasas, venda y suero. Aprende a reconocer señales de golpe de calor, como jadeo excesivo, encías muy rojas o cansancio repentino. Ante cualquier duda de salud, llama al dueño y al veterinario; tú no reemplazas al profesional. Mantén la calma en cualquier emergencia: tu tranquilidad le transmite seguridad al perro y al dueño.\n\nDaniela, de Barranquilla, donde el calor es fuerte, tomó un curso corto de primeros auxilios para mascotas con una fundación local. Un día, Lupe, una bulldog, empezó a jadear demasiado. Daniela la llevó a la sombra, le mojó las patas con agua fresca, avisó a la dueña y la acompañaron juntas al veterinario. Todo salió bien, y esa historia hizo que la familia confiara aún más en ella.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Arma un botiquín básico y un kit de paseo con agua, recipiente y bolsas.\n2. Revisa el estado de todas tus correas, arneses y broches.\n3. Busca un video o taller de primeros auxilios para perros y toma notas.\n4. Guarda en tu celular el número de una veterinaria de urgencias cercana.",
+      },
+      {
+        titulo: "Consigue tus primeros clientes",
+        texto:
+          "Los primeros clientes casi siempre están más cerca de lo que crees: tu edificio, tu cuadra, tu familia y los amigos de tus papás. Empieza por ahí. Ofrece un paseo de prueba, pide permiso para tomar fotos y comparte los resultados. Después, pega un anuncio bonito en la cartelera del conjunto, publica en grupos del barrio y crea una cuenta sencilla en Instagram o TikTok con videos cortos de tus paseos. La gente compra lo que ve, y nada vende más que un perro feliz moviendo la cola. Cuida tu seguridad: comparte tu ubicación con tu familia durante los paseos y conoce bien a cada cliente antes de ir a su casa.\n\nJulián, de Guadalajara, hizo un volante con su foto, sus horarios y un código para escribirle por WhatsApp. Lo dejó en la portería de cuatro edificios y lo compartió en el grupo de vecinos. También empezó a subir un video corto cada día de sus paseos, siempre con permiso de los dueños. En tres semanas pasó de un cliente a cinco, y dos de ellos lo encontraron por los videos.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Haz una lista de diez personas cercanas que tengan perro.\n2. Diseña un volante con tu nombre, servicios, horarios y forma de contacto.\n3. Pide permiso para publicarlo en la cartelera de tu edificio o barrio.\n4. Graba y sube tu primer video corto mostrando cómo es un paseo contigo.",
+      },
+      {
+        titulo: "Organiza tu agenda y tus cuentas",
+        texto:
+          "Cuando el negocio crece, el desorden puede arruinarlo todo. Necesitas saber qué perro pasear, a qué hora, quién te ha pagado y quién no. Usa un calendario en tu celular o una hoja de cálculo sencilla con los horarios de cada cliente. Lleva también un cuaderno de cuentas donde anotes lo que entra y lo que sale. Separa el dinero del negocio de tu dinero personal: guarda una parte para reponer materiales, otra para ahorrar y otra para ti. Así sabrás si de verdad estás ganando. Tener todo anotado también te ayuda a no prometer horarios que luego no puedes cumplir.\n\nIsabella, de Lima, se confundió una semana y olvidó pasear a un perro porque tenía todo en la cabeza. Desde ese día usa un calendario con colores: verde para paseos cortos, azul para largos y rojo para clientes que pagan ese día. Cada domingo revisa la semana y anota sus ganancias. Así descubrió que el plan mensual le dejaba más dinero que los paseos sueltos y ajustó sus precios.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Crea un calendario con el horario de cada perro y un color por tipo de paseo.\n2. Abre una hoja o cuaderno con columnas de fecha, cliente, valor y pagado.\n3. Decide qué porcentaje de cada pago vas a ahorrar y respétalo.\n4. Programa una revisión semanal de quince minutos cada domingo.",
+      },
+      {
+        titulo: "Crece con servicios extra",
+        texto:
+          "Cuando ya tengas clientes fijos y una rutina organizada, puedes ganar más ofreciendo servicios que tus clientes ya necesitan. Algunas ideas: visitas a domicilio para dar comida y agua cuando la familia viaja, paseos de fin de semana, llevar al perro a su cita en la peluquería o acompañarlo al veterinario junto al dueño. También puedes vender premios saludables o accesorios sencillos. La clave es crecer sin descuidar la calidad: un servicio nuevo solo vale la pena si lo puedes hacer bien. Antes de crecer, asegúrate de que tus clientes actuales siguen felices con lo que ya les das.\n\nTomás, de Montevideo, notó que en vacaciones sus clientes se iban de viaje y él se quedaba sin trabajo. Entonces creó el plan Casa Cuidada: dos visitas al día para alimentar, jugar y sacar al perro al patio, con reporte y fotos. En diciembre ganó más que en cualquier otro mes. Después invitó a su prima a trabajar con él los fines de semana y le enseñó su forma de hacer los reportes.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Pregunta a tres clientes qué otro servicio les ayudaría en su día a día.\n2. Elige una idea que puedas hacer bien con el tiempo que tienes.\n3. Ponle nombre, precio y reglas claras a ese nuevo servicio.\n4. Ofrécelo primero a tus clientes fijos con un descuento de lanzamiento.",
       },
     ],
-    cierre: "Ofrece un paseo de prueba gratis a un vecino esta semana.",
+    cierre:
+      "Llegaste al final de esta guía, y ahora tienes todo para empezar: sabes conocer a cada perro, armar rutas seguras, comunicarte con los dueños, ponerle precio a tu trabajo, cuidar la salud de los peludos, conseguir clientes, organizar tus cuentas y crecer con nuevos servicios. Recuerda que cada familia te confía a alguien muy especial, así que la responsabilidad y la puntualidad son tu mejor publicidad. Empieza pequeño, aprende en cada paseo y mejora un poco cada semana.\n\nTu reto: esta semana arma tu ficha de perro y tu kit de paseo, y ofrece un paseo de prueba gratis a un vecino. Envíale tu reporte con foto al terminar y pídele su opinión.",
   },
   {
     clave: "mascotas-snacks",
@@ -1356,31 +1971,99 @@ export const ebooksEjemplo: EbookEjemplo[] = [
     subtitulo: "Recetas sanas que puedes vender",
     autor: "Lola Huellitas",
     introduccion:
-      "Los dueños quieren lo mejor para sus mascotas. Las galletas caseras y sanas son un producto que se vende muy bien.",
+      "Hola, soy Lola. Todo empezó cuando mi perrita Canela dejó de comer los premios de tienda y decidí hornearle galletas en casa con avena y zanahoria. Le encantaron tanto que mis vecinos me pidieron para sus perros, y sin darme cuenta ya tenía mi primer negocio. Los dueños de mascotas quieren lo mejor para ellas, y un snack casero, sano y bonito es algo que compran con gusto una y otra vez.\n\nEn este ebook te enseño a hacerlo bien: qué ingredientes son seguros, cómo preparar recetas base, cómo empacar, dónde vender y cómo crecer sin perder la calidad. Verás historias de jóvenes emprendedores que empezaron en la cocina de su casa y pasos que puedes aplicar hoy. Una regla de oro antes de empezar: la salud de los animales va primero, así que consulta siempre con un veterinario. ¡Prende el horno y empecemos!",
     capitulos: [
       {
         titulo: "Ingredientes seguros",
         texto:
-          "Usa avena, zanahoria, calabaza y pollo. Nunca uses chocolate, uvas, cebolla ni ajo: son peligrosos para ellos.",
+          "Lo más importante de tu negocio es que tus galletas sean seguras. Usa ingredientes sencillos y naturales como avena, harina de arroz, zanahoria, puré de calabaza o ahuyama, manzana sin semillas, banano, huevo y pollo cocido sin sal ni condimentos. Nunca uses chocolate, uvas, uvas pasas, cebolla, ajo ni xilitol, un endulzante que aparece en algunos productos sin azúcar: todos son peligrosos para perros y gatos. Evita también la sal, el azúcar y los condimentos. Antes de lanzar una receta, muéstrasela a un veterinario. Recuerda que cada mascota es diferente: algunas tienen alergias, así que ofrece siempre la lista de ingredientes completa.\n\nMariana, de Pereira, hizo una lista con dos columnas, ingredientes permitidos y prohibidos, y la pegó en la nevera de su cocina. Antes de crear cada receta, la consulta. También llevó sus tres recetas a la veterinaria del barrio, donde le confirmaron que eran seguras y le sugirieron reducir el tamaño para perros pequeños. Ese visto bueno se volvió su mejor argumento de venta.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Escribe tu lista de ingredientes permitidos y prohibidos y pégala en la cocina.\n2. Revisa las etiquetas de todo lo que uses para descartar xilitol, sal o azúcar.\n3. Elige tres ingredientes base que consigas fácil y a buen precio.\n4. Pide una cita o escribe a un veterinario para que revise tus recetas.",
       },
       {
         titulo: "Recetas base",
         texto:
-          "Con avena, huevo y puré de calabaza haces una masa que puedes cortar con moldes divertidos.",
+          "Empieza con pocas recetas y hazlas muy bien. Una receta base fácil es mezclar dos tazas de avena molida, un huevo y media taza de puré de calabaza. Amasa hasta que quede una masa suave, extiéndela con un rodillo, córtala con moldes divertidos de huesitos o huellas y hornéala a fuego medio unos veinticinco minutos, hasta que esté seca y dorada. Deja enfriar por completo antes de guardar. Pide siempre ayuda a un adulto con el horno y anota cantidades y tiempos exactos. Empieza con porciones pequeñas: un premio no debe reemplazar la comida principal, y conviene recomendarlo así a tus clientes.\n\nSebastián, de Santiago de Chile, creó tres sabores a partir de la misma masa: calabaza, zanahoria con manzana y pollo. Hizo pruebas pequeñas cada sábado y anotó en un cuaderno qué textura quedaba mejor y cuánto duraba cada galleta. Descubrió que si las horneaba un poco más tiempo a fuego bajo quedaban más crujientes y duraban más días. Así logró un producto igual en cada tanda.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Prepara la receta base de avena, huevo y calabaza en una tanda pequeña.\n2. Anota cantidades, temperatura, tiempo y cuántas galletas salieron.\n3. Prueba una variación cambiando solo un ingrediente seguro.\n4. Guarda una galleta de cada tanda para ver cuántos días se mantiene bien.",
       },
       {
         titulo: "Empaque y etiqueta",
         texto:
-          "Pon los ingredientes en la etiqueta y la fecha de vencimiento. La transparencia da confianza.",
+          "El empaque es lo primero que ve tu cliente y debe transmitir cuidado y confianza. Usa bolsas limpias que cierren bien, como bolsas con cierre o frascos de vidrio, para que las galletas no se humedezcan. En la etiqueta escribe el nombre de tu marca, el sabor, la lista completa de ingredientes, el peso, la fecha de elaboración y la fecha de vencimiento. Agrega una frase como consulta con tu veterinario si tu mascota tiene alergias. La transparencia da confianza y hace que te recomienden. Un buen empaque también protege el producto durante el transporte, así que pruébalo llevándolo en tu maleta un día entero.\n\nCatalina, de Bogotá, diseñó su etiqueta en el celular con una aplicación gratuita: un logo de huellita, colores alegres y los ingredientes en letra clara. Las imprimió en papel adhesivo y las pegó en bolsas kraft con una cinta de colores. Los clientes le decían que parecían de tienda especializada. Además, puso un código para escribirle por WhatsApp, y muchos repitieron su compra desde ahí.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Elige un empaque que cierre bien y proteja las galletas de la humedad.\n2. Escribe el texto de tu etiqueta con ingredientes, peso y fechas.\n3. Diseña un logo sencillo con el nombre de tu marca.\n4. Arma un paquete de muestra completo y tómale una foto bonita.",
       },
       {
         titulo: "Dónde vender",
         texto:
-          "Habla con veterinarias, peluquerías caninas y parques. Lleva muestras: si al perro le gusta, el dueño compra.",
+          "Tus galletas necesitan llegar a donde están los dueños de mascotas. Habla con veterinarias, peluquerías caninas y tiendas de barrio, y ofrece dejar algunos paquetes en consignación, es decir, que pagan solo lo que se vende. Visita parques donde la gente pasea a sus perros, siempre con permiso y acompañado. También vende por WhatsApp, Instagram y TikTok mostrando videos de perros probando tus galletas. Lleva siempre muestras: si al perro le gusta, el dueño compra. Antes de ir a un negocio, llama o escribe para pedir una cita corta; así te reciben con tiempo y atención.\n\nFelipe, de Asunción, preparó cincuenta galletas de muestra en bolsitas pequeñas con su etiqueta. El domingo fue al parque con su mamá y las regaló a dueños de perros, pidiéndoles que le escribieran si les gustaba. Esa semana recibió doce pedidos. Después habló con una peluquería canina que ahora regala una galleta suya después de cada baño y le compra veinte paquetes al mes.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Haz una lista de cinco lugares cerca de tu casa donde haya dueños de mascotas.\n2. Prepara diez bolsitas de muestra con tu etiqueta y tu contacto.\n3. Ensaya en voz alta cómo presentar tu producto en treinta segundos.\n4. Graba un video corto de un perro probando tu galleta, con permiso del dueño.",
+      },
+      {
+        titulo: "Higiene y conservación",
+        texto:
+          "Aunque sean galletas para mascotas, debes prepararlas con la misma higiene que la comida para personas. Lávate bien las manos, recógete el cabello, limpia las superficies antes y después de cocinar y usa utensilios solo para tu negocio si puedes. Deja que las galletas se enfríen por completo antes de empacarlas, porque el vapor atrapado genera humedad y moho. Guárdalas en un lugar fresco y seco, y si llevan pollo o carne, conserva en la nevera y dales una vida más corta. Ante cualquier cambio de olor o color, no las vendas. Si un cliente te cuenta que su mascota se sintió mal, escúchalo con respeto, pide que consulte al veterinario y revisa tu proceso.\n\nLuciana, de Córdoba, perdió una tanda completa porque empacó las galletas todavía tibias y a los tres días tenían manchas. Aprendió la lección: ahora las deja enfriar sobre una rejilla durante dos horas y anota en cada bolsa la fecha de elaboración. Las galletas sin carne duran hasta dos semanas y las de pollo las vende por pedido para entregarlas frescas.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Escribe tu rutina de higiene en cinco pasos y pégala en la cocina.\n2. Consigue una rejilla para enfriar y un lugar fresco para guardar.\n3. Define cuántos días dura cada receta según tus pruebas.\n4. Separa las recetas con carne para venderlas solo por pedido.",
+      },
+      {
+        titulo: "Costos y precio justo",
+        texto:
+          "Para que tu negocio funcione, cada paquete debe dejarte ganancia. Suma lo que gastas en una tanda: ingredientes, bolsas, etiquetas, cinta y una parte del gas o la luz del horno. Divide ese total entre el número de paquetes que salen y así conocerás el costo de cada uno. Luego súmale tu ganancia y compara con lo que cobran productos parecidos. Un precio justo cubre tus costos, paga tu tiempo y le parece razonable al cliente. No regales tu trabajo. Lleva estas cuentas en un cuaderno o en una hoja de cálculo para ver cada mes cuánto ganas de verdad.\n\nNicolás, de Medellín, vendía sus paquetes muy baratos porque le daba pena cobrar más. Un día hizo cuentas y descubrió que casi no ganaba nada. Calculó el costo exacto de cada paquete, subió un poco el precio y creó un combo de tres sabores con un pequeño descuento. Sus clientes no se quejaron y la mayoría eligió el combo, así que vendió más y ganó el doble.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Anota todo lo que compraste para tu última tanda y cuánto costó.\n2. Divide el total entre los paquetes que salieron para saber tu costo.\n3. Revisa precios de tres productos parecidos en tu zona o en internet.\n4. Define tu precio final y crea un combo que invite a comprar más.",
+      },
+      {
+        titulo: "Fotos y redes que antojan",
+        texto:
+          "En redes sociales la gente compra con los ojos, así que tus fotos y videos deben antojar. Toma fotos con luz natural cerca de una ventana, sobre un fondo sencillo, y muestra la galleta de cerca para que se vea la textura. Los videos de perros probando tus galletas son oro: cortos, alegres y con música. Publica de forma constante, cuenta qué ingredientes usas y por qué son sanos, y responde rápido los mensajes. Pide siempre permiso antes de grabar a la mascota de otra persona. Sé honesto en tus publicaciones: nunca prometas que tus galletas curan enfermedades, porque eso solo lo puede decir un veterinario.\n\nGabriela, de San José, creó una serie en TikTok llamada El catador de la semana: cada viernes un perro diferente del barrio prueba una galleta nueva y ella muestra su reacción. Los dueños comparten los videos con orgullo y así llegan nuevos clientes. En dos meses pasó de vender a sus vecinos a recibir pedidos de otros barrios de su ciudad.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Toma cinco fotos de tus galletas con luz natural y elige la mejor.\n2. Escribe una descripción corta con tus ingredientes sanos y tu precio.\n3. Planea tres ideas de videos cortos para esta semana.\n4. Pide permiso a un vecino para grabar a su perro probando tu galleta.",
+      },
+      {
+        titulo: "Crece con nuevos productos",
+        texto:
+          "Cuando tus galletas ya se vendan bien, puedes crecer con productos nuevos sin perder lo que te hizo especial. Algunas ideas: galletas para cumpleaños perrunos con forma de hueso grande, cajas de regalo para fechas especiales, premios de entrenamiento pequeñitos o una versión para gatos con ingredientes seguros para ellos, revisada por un veterinario. Escucha a tus clientes: ellos te dirán qué les falta. Lanza cada producto nuevo primero en tanda pequeña y mide cómo responde la gente. Crecer con calma es mejor que crecer rápido y fallar en la calidad de lo que ya vendes.\n\nEmilio, de Arequipa, notó que varios clientes le preguntaban por algo para celebrar el cumpleaños de su perro. Creó una caja con una galleta grande decorada con puré de calabaza, un pañuelo y una tarjeta con el nombre de la mascota. La vendió primero a cinco clientes fijos, ajustó el diseño y luego la lanzó en Instagram. Hoy las cajas de cumpleaños son su producto más vendido.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Pregunta a cinco clientes qué otro producto les gustaría comprarte.\n2. Elige una idea que puedas hacer con ingredientes seguros y tu equipo actual.\n3. Haz una tanda de prueba pequeña y pídele opinión a un veterinario.\n4. Ofrécela primero a tus clientes fijos con un precio de lanzamiento.",
       },
     ],
     cierre:
-      "Hornea tu primera tanda y pide a tres perritos que sean tus catadores.",
+      "Ya tienes la receta completa para tu negocio: ingredientes seguros, recetas base, un empaque que da confianza, lugares donde vender, higiene impecable, precios justos, fotos que antojan e ideas para crecer. Recuerda que vendes salud y cariño para las mascotas, así que nunca uses ingredientes prohibidos y consulta con un veterinario ante cualquier duda. Empieza en pequeño, anota todo y mejora con cada tanda.\n\nTu reto: esta semana hornea tu primera tanda con la receta base, empácala con tu etiqueta y pide a tres perritos de tu barrio que sean tus catadores. Graba sus reacciones y pregunta a sus dueños qué mejorarían.",
   },
   {
     clave: "finanzas-ahorro",
