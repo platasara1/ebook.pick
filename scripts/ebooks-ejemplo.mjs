@@ -30,7 +30,10 @@ const iSolo = process.argv.indexOf("--solo");
 const solo = iSolo > 0 ? process.argv[iSolo + 1].split(",") : null;
 // Borradores largos opcionales: src/content/ebooks-largos/<clave>.json
 const largo = (clave) => {
-  const f = new URL(`../src/content/ebooks-largos/${clave}.json`, import.meta.url);
+  const f = new URL(
+    `../src/content/ebooks-largos/${clave}.json`,
+    import.meta.url,
+  );
   return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : {};
 };
 
@@ -74,7 +77,9 @@ const filas = ebooksEjemplo.flatMap((e0, i) => {
     elementos: {},
     textos: {},
   };
-  return [`(${texto(idFijo(e.clave))}, ${texto(USUARIO)}, ${texto(e.titulo)}, ${texto(diseno)}, ${texto(JSON.stringify(datos))}::jsonb, ${texto(e.autor)}, true, ${texto(fecha.toISOString())})`];
+  return [
+    `(${texto(idFijo(e.clave))}, ${texto(USUARIO)}, ${texto(e.titulo)}, ${texto(diseno)}, ${texto(JSON.stringify(datos))}::jsonb, ${texto(e.autor)}, true, ${texto(fecha.toISOString())})`,
+  ];
 });
 
 console.log(`insert into ebooks (id, user_id, titulo, diseno, datos, autor, publicado, publicado_en) values
