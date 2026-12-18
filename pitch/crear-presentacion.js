@@ -95,10 +95,13 @@ s.addNotes("¿Quién quiere vender algo por internet? (pausa, que levanten la ma
 pres.addSection({ title: "Problema" });
 s = pres.addSlide({ masterName: "CONTENIDO", sectionTitle: "Problema" });
 s.addText("Quieres tu ebook… pero te bloqueas", { placeholder: "title" });
-["¿De qué escribo?", "¿Cómo lo ordeno?", "¿Cómo lo diseño?"].forEach((t, i) => {
+[["¿De qué escribo?", "no sé qué tema elegir"], ["¿Cómo lo ordeno?", "los capítulos no fluyen"], ["¿Cómo lo diseño?", "no se ve profesional"]].forEach(([t, d], i) => {
   const x = 0.7 + i * 4.05;
   s.addShape(pres.ShapeType.roundRect, { x, y: 2.1, w: 3.75, h: 3.3, rectRadius: 0.3, fill: { color: i === 1 ? C.accent2 : C.accent3 }, line: { type: "none" }, objectName: `duda-${i + 1}` });
-  s.addText(t, { x: x + 0.3, y: 2.1, w: 3.15, h: 3.3, isTextBox: true, fontFace: THEME.headFontFace, italic: true, bold: true, fontSize: 34, color: C.text1, align: "center", valign: "middle", margin: 0 });
+  s.addText([
+    { text: t, options: { fontFace: THEME.headFontFace, italic: true, bold: true, fontSize: 34, color: C.text1, breakLine: true } },
+    { text: d, options: { fontFace: "Calibri", fontSize: 20, color: C.accent6 } },
+  ], { x: x + 0.3, y: 2.1, w: 3.15, h: 3.3, isTextBox: true, align: "center", valign: "middle", margin: 0, paraSpaceAfter: 8 });
 });
 nota(s, "…y la idea se queda sin vender nada", 0.7, 5.75, 11.9, 0.7, { align: "center" });
 s.addNotes("Mucha gente quiere hacer su ebook para conseguir clientes, venderlo o hacer crecer su marca. Pero se bloquea: no sabe de qué escribir, cómo ordenarlo ni cómo hacer que se vea profesional. Y la idea se queda ahí.");
@@ -129,10 +132,12 @@ pres.addSection({ title: "Solución" });
 s = pres.addSlide({ masterName: "CONTENIDO", sectionTitle: "Solución" });
 s.addText("Escribe tu idea. ebook.pick arma tu ebook", { placeholder: "title" });
 s.addText([
-  { text: "Título, para quién es y capítulos", options: { breakLine: true } },
-  { text: "con un diseño bonito que tú escoges", options: {} },
-], { x: 0.7, y: 2.2, w: 4.6, h: 1.8, isTextBox: true, fontFace: "Calibri", fontSize: 24, color: C.text1, margin: 0, paraSpaceAfter: 10 });
-nota(s, "de idea a ebook en minutos", 0.7, 4.3, 4.6, 0.8);
+  { text: "Escoges una de 14 temáticas", options: { bullet: { code: "2726" }, breakLine: true } },
+  { text: "Tomas una idea o escribes la tuya", options: { bullet: { code: "2726" }, breakLine: true } },
+  { text: "Te arma título, para quién es y capítulos", options: { bullet: { code: "2726" }, breakLine: true } },
+  { text: "Eliges uno de 12 diseños", options: { bullet: { code: "2726" } } },
+], { x: 0.7, y: 1.95, w: 4.8, h: 3.3, isTextBox: true, fontFace: "Calibri", fontSize: 21, color: C.text1, margin: 0, paraSpaceAfter: 14, valign: "top" });
+nota(s, "de idea a ebook en minutos", 0.7, 5.45, 4.8, 0.8);
 foto(s, img("inicio.png"), 5.85, 1.95, 6.8, 4.25, "inicio");
 s.addNotes("La solución: escribes tu idea y ebook.pick te arma el ebook: título, para quién es y los capítulos, con un diseño que tú escoges.");
 
@@ -183,7 +188,7 @@ pres.addSection({ title: "Propuesta de valor" });
 s = pres.addSlide({ masterName: "CONTENIDO", sectionTitle: "Propuesta de valor" });
 s.addText("Por qué ebook.pick", { placeholder: "title" });
 s.addText("De idea a producto digital en minutos", { x: 0.7, y: 1.8, w: 11.9, h: 1.4, isTextBox: true, fontFace: THEME.headFontFace, italic: true, bold: true, fontSize: 48, color: C.accent1, margin: 0 });
-[["Sin saber diseñar", "12 diseños listos"], ["Sin bloquearte", "ideas por temática"], ["Gratis", "crear, leer y escuchar"]].forEach(([a, b], i) => {
+[["Sin saber diseñar", "12 diseños listos"], ["Sin bloquearte", "98 ideas en 14 temáticas"], ["Gratis", "crear, leer y escuchar"]].forEach(([a, b], i) => {
   const x = 0.7 + i * 4.05;
   s.addShape(pres.ShapeType.roundRect, { x, y: 3.7, w: 3.75, h: 2.2, rectRadius: 0.3, fill: { color: i === 2 ? C.accent2 : C.accent3 }, line: { type: "none" }, objectName: `valor-${i + 1}` });
   s.addText([
@@ -198,10 +203,13 @@ pres.addSection({ title: "Mercado" });
 s = pres.addSlide({ masterName: "CONTENIDO", sectionTitle: "Mercado" });
 s.addText("Quién lo necesita", { placeholder: "title" });
 s.addText("Personas que ya venden por redes y quieren su propio producto digital", { x: 0.7, y: 1.75, w: 11.9, h: 1.3, isTextBox: true, fontFace: "Calibri", fontSize: 28, color: C.text1, margin: 0 });
-["Instagram", "TikTok", "WhatsApp"].forEach((t, i) => {
+[["Instagram", "venden con fotos y reels"], ["TikTok", "enseñan con videos cortos"], ["WhatsApp", "atienden a sus clientes"]].forEach(([t, d], i) => {
   const x = 0.7 + i * 4.05;
   s.addShape(pres.ShapeType.roundRect, { x, y: 3.35, w: 3.75, h: 2.0, rectRadius: 0.3, fill: { color: C.background1 }, line: { color: C.accent3, width: 1.5 }, shadow: { type: "outer", color: "5E4C85", opacity: 0.12, blur: 10, offset: 3, angle: 90 }, objectName: `red-${i + 1}` });
-  s.addText(t, { x, y: 3.35, w: 3.75, h: 2.0, isTextBox: true, fontFace: THEME.headFontFace, italic: true, bold: true, fontSize: 36, color: C.accent1, align: "center", valign: "middle", margin: 0 });
+  s.addText([
+    { text: t, options: { fontFace: THEME.headFontFace, italic: true, bold: true, fontSize: 36, color: C.accent1, breakLine: true } },
+    { text: d, options: { fontFace: "Calibri", fontSize: 18, color: C.accent6 } },
+  ], { x, y: 3.35, w: 3.75, h: 2.0, isTextBox: true, align: "center", valign: "middle", margin: 0, paraSpaceAfter: 6 });
 });
 nota(s, "un ebook les da algo para vender, regalar o enseñar", 0.7, 5.75, 11.9, 0.7, { align: "center" });
 s.addNotes("Mi mercado son las personas que ya venden por Instagram, TikTok y WhatsApp: emprendedores y creadores que quieren un producto digital para vender, regalar a sus clientes o enseñar lo que saben.");
@@ -213,20 +221,42 @@ s.addText("Mis números", { placeholder: "title" });
 const fila = (titulo, y, datos, fondo) => {
   s.addText(titulo, { x: 0.7, y, w: 11.9, h: 0.5, isTextBox: true, fontFace: MANO, fontSize: 30, color: C.accent4, margin: 0 });
   datos.forEach(([n, l], i) => {
-    const x = 0.7 + i * 4.05;
-    s.addShape(pres.ShapeType.roundRect, { x, y: y + 0.6, w: 3.75, h: 1.7, rectRadius: 0.25, fill: { color: fondo }, line: { type: "none" }, objectName: `numero-${titulo.slice(0, 4)}-${i + 1}` });
+    const x = 0.7 + i * 3.04;
+    s.addShape(pres.ShapeType.roundRect, { x, y: y + 0.6, w: 2.8, h: 1.7, rectRadius: 0.25, fill: { color: fondo }, line: { type: "none" }, objectName: `numero-${titulo.slice(0, 4)}-${i + 1}` });
     s.addText([
       { text: n, options: { fontFace: THEME.headFontFace, bold: true, fontSize: 54, color: C.accent1, breakLine: true } },
       { text: l, options: { fontFace: "Calibri", fontSize: 18, color: C.text1 } },
-    ], { x, y: y + 0.6, w: 3.75, h: 1.7, isTextBox: true, align: "center", valign: "middle", margin: 0 });
+    ], { x, y: y + 0.6, w: 2.8, h: 1.7, isTextBox: true, align: "center", valign: "middle", margin: 0 });
   });
 };
-fila("Lo que construí", 1.55, [["30", "ebooks de ejemplo"], ["12", "diseños"], ["14", "temáticas"]], C.accent3);
-fila("Primeros datos (PostHog)", 4.0, [["244", "visitas"], ["73", "ebooks leídos"], ["6", "ebooks guardados"]], C.accent2);
+fila("Lo que construí", 1.55, [["30", "ebooks de ejemplo"], ["12", "diseños"], ["14", "temáticas"], ["98", "ideas listas"]], C.accent3);
+fila("Primeros datos (PostHog)", 4.0, [["244", "visitas"], ["73", "ebooks leídos"], ["8", "ebooks creados"], ["6", "ebooks guardados"]], C.accent2);
 s.addText("Desde el lanzamiento; incluye mis propias pruebas", { x: 7.5, y: 6.85, w: 4.5, h: 0.4, isTextBox: true, fontFace: "Calibri", fontSize: 12, color: C.accent6, align: "right", margin: 0 });
-s.addNotes("Lo que construí en 4 días: 30 ebooks de ejemplo completos, 12 diseños y 14 temáticas. Y los primeros datos de PostHog: 244 visitas, 73 ebooks leídos y 6 guardados. Son datos de los primeros días, incluyen mis pruebas.");
+s.addNotes("Lo que construí en 4 días: 30 ebooks de ejemplo completos, 12 diseños, 14 temáticas y 98 ideas listas. Y los primeros datos de PostHog: 244 visitas, 73 ebooks leídos, 8 creados y 6 guardados. Son datos de los primeros días, incluyen mis pruebas.");
 
-// 10 · Qué sigue + cierre
+// 10 · Cómo lo construí
+pres.addSection({ title: "Cómo lo construí" });
+s = pres.addSlide({ masterName: "CONTENIDO", sectionTitle: "Cómo lo construí" });
+s.addText("Cómo lo construí", { placeholder: "title" });
+nota(s, "en 4 días, con IA como copiloto", 0.7, 1.55, 11.9, 0.7);
+[
+  ["Next.js + Vercel", "la página, publicada en internet"],
+  ["WorkOS", "las cuentas: entrar con Google"],
+  ["Supabase", "guarda los ebooks de cada persona"],
+  ["PostHog", "mide qué hace la gente en la app"],
+  ["ElevenLabs", "Pick, el asesor de voz"],
+  ["Voz del celular", "lee los ebooks gratis"],
+].forEach(([a, b], i) => {
+  const x = 0.7 + (i % 3) * 4.05, y = 2.55 + Math.floor(i / 3) * 2.0;
+  s.addShape(pres.ShapeType.roundRect, { x, y, w: 3.75, h: 1.7, rectRadius: 0.25, fill: { color: i % 2 ? C.accent2 : C.accent3 }, line: { type: "none" }, objectName: `pieza-${i + 1}` });
+  s.addText([
+    { text: a, options: { fontFace: THEME.headFontFace, bold: true, fontSize: 24, color: C.text1, breakLine: true } },
+    { text: b, options: { fontFace: "Calibri", fontSize: 17, color: C.text1 } },
+  ], { x: x + 0.3, y, w: 3.15, h: 1.7, isTextBox: true, valign: "middle", margin: 0, paraSpaceAfter: 4 });
+});
+s.addNotes("Lo construí en 4 días con IA como copiloto. La página está hecha con Next.js y publicada en Vercel. Las cuentas son con WorkOS, los ebooks se guardan en Supabase, PostHog me dice qué hace la gente, Pick usa ElevenLabs y el audio de los ebooks usa la voz del celular, así no cuesta nada.");
+
+// 11 · Qué sigue + cierre
 pres.addSection({ title: "Qué sigue" });
 s = pres.addSlide({ masterName: "PORTADA", sectionTitle: "Qué sigue" });
 s.addText("Tu idea, convertida en producto digital", { placeholder: "title" });
