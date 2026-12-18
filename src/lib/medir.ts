@@ -7,7 +7,8 @@ type Evento =
   | "ebook_generado"
   | "ebook_guardado"
   | "ebook_publicado"
-  | "ebook_leido";
+  | "ebook_leido"
+  | "ebook_escuchado";
 
 export function medir(
   evento: Evento,

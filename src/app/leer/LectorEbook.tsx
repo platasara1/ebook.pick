@@ -10,6 +10,7 @@ import {
   type Ebook,
 } from "../crear/Plantilla";
 import type { DatosLectura } from "../crear/guardado";
+import Escuchar from "./Escuchar";
 
 const nada = () => {};
 
@@ -39,6 +40,7 @@ export default function LectorEbook({ datos }: { datos: DatosLectura }) {
       }}
     >
       <div className="flex flex-col items-center gap-10">
+        <Escuchar ebook={ebook} />
         <div className="w-full max-w-[20rem]">
           <Portada
             ebook={ebook}
