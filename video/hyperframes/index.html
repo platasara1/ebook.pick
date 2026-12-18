@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      :root {
+        --morado: #6d28d9;
+        --morado-oscuro: #3b0f7a;
+        --amarillo: #facc15;
+        --crema: #fff8ee;
+        --noche: #1c1a33;
+        --font-display: "Inter", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--noche);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        font-family: var(--font-display);
+        color: var(--crema);
+        overflow: hidden;
+      }
+      .fondo { position: absolute; inset: 0; }
+      #fondo-problema { background: linear-gradient(180deg, var(--noche), #2a2550); }
+      #fondo-solucion { background: linear-gradient(180deg, var(--morado), #5b21b6); }
+      #fondo-cierre { background: linear-gradient(180deg, #4c1d95, var(--morado-oscuro)); }
+
+      .titulo {
+        position: absolute;
+        left: 160px;
+        right: 160px;
+        top: 150px;
+        text-align: center;
+        font-weight: 900;
+        font-size: 84px;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+      .centro { top: 420px; font-size: 104px; }
+      .pregunta {
+        position: absolute;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-weight: 700;
+        font-size: 88px;
+      }
+      .pregunta span { color: var(--amarillo); }
+      .tarjeta {
+        position: absolute;
+        left: 420px;
+        top: 360px;
+        width: 1080px;
+        height: 670px;
+        border-radius: 28px;
+        overflow: hidden;
+        background: var(--crema);
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.4);
+      }
+      .tarjeta img { display: block; width: 100%; }
+      .paso-num { color: var(--amarillo); }
+      #marca {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 380px;
+        text-align: center;
+      }
+      #marca .nombre { font-size: 200px; font-weight: 900; letter-spacing: -0.03em; }
+      #marca .nombre span { color: var(--amarillo); }
+      #marca .url { margin-top: 30px; font-size: 60px; font-weight: 700; color: var(--amarillo); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="68.8" data-width="1920" data-height="1080">
+      <!-- Fondos de cada parte -->
+      <div id="fondo-problema" class="fondo clip" data-start="0" data-duration="19.2" data-track-index="0"></div>
+      <div id="fondo-solucion" class="fondo clip" data-start="19.2" data-duration="43.2" data-track-index="0"></div>
+      <div id="fondo-cierre" class="fondo clip" data-start="62.4" data-duration="6.4" data-track-index="0"></div>
+
+      <!-- Parte 1 · El problema -->
+      <h1 id="gancho" class="titulo centro clip" data-start="0" data-duration="7.6" data-track-index="1">¿Quieres hacer tu propio ebook?</h1>
+      <h2 id="bloqueo" class="titulo clip" data-start="8" data-duration="11" data-track-index="1">Pero te bloqueas al empezar:</h2>
+      <p id="q1" class="pregunta clip" data-start="9.4" data-duration="9.6" data-track-index="2" style="top: 420px"><span>¿</span>De qué escribo<span>?</span></p>
+      <p id="q2" class="pregunta clip" data-start="11.4" data-duration="7.6" data-track-index="3" style="top: 580px"><span>¿</span>Cómo lo ordeno<span>?</span></p>
+      <p id="q3" class="pregunta clip" data-start="13.4" data-duration="5.6" data-track-index="4" style="top: 740px"><span>¿</span>Cómo lo diseño<span>?</span></p>
+
+      <!-- Parte 2 · La solución: pantalla de inicio real -->
+      <div id="tarjeta-inicio" class="tarjeta clip" data-start="19.2" data-duration="19.2" data-track-index="2">
+        <img id="img-inicio" src="assets/inicio.png" alt="Pantalla de inicio de ebook.pick" />
+      </div>
+      <h2 id="paso1" class="titulo clip" data-start="19.5" data-duration="4.5" data-track-index="1"><span class="paso-num">1.</span> Escribe tu idea</h2>
+      <h2 id="paso2" class="titulo clip" data-start="24" data-duration="4.8" data-track-index="1" style="font-size: 72px"><span class="paso-num">2.</span> Claude arma el título y los capítulos</h2>
+      <h2 id="paso3" class="titulo clip" data-start="28.8" data-duration="4.8" data-track-index="1"><span class="paso-num">3.</span> Guárdalo en Mis ebooks</h2>
+      <h2 id="paso4" class="titulo clip" data-start="33.6" data-duration="4.8" data-track-index="1" style="font-size: 76px">Escoge el diseño que más te guste</h2>
+
+      <!-- Parte 2 · La solución: pantalla de Leer real -->
+      <div id="tarjeta-leer" class="tarjeta clip" data-start="38.4" data-duration="24" data-track-index="2">
+        <img id="img-leer" src="assets/leer.png" alt="Pantalla de Leer de ebook.pick" />
+      </div>
+      <h2 id="leer1" class="titulo clip" data-start="38.7" data-duration="9.3" data-track-index="1">Lee ebooks de la comunidad, gratis</h2>
+      <h2 id="leer2" class="titulo clip" data-start="48" data-duration="9.6" data-track-index="1" style="font-size: 76px">Publica el tuyo y otros lo pueden leer</h2>
+      <h2 id="hoy" class="titulo clip" data-start="57.6" data-duration="4.8" data-track-index="1">Tu ebook, <span class="paso-num">hoy</span>.</h2>
+
+      <!-- Cierre -->
+      <div id="marca" class="clip" data-start="62.4" data-duration="6.4" data-track-index="1">
+        <div class="nombre">ebook<span>.pick</span></div>
+        <div class="url">ebook-pick.vercel.app</div>
+      </div>
+
+      <!-- Música hecha con código (sin pistas de terceros) -->
+      <audio id="musica" class="clip" src="assets/musica.m4a" data-start="0" data-duration="68.8" data-track-index="6" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const entra = (sel, t, d = 0.5) =>
+        tl.fromTo(sel, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, t);
+      const sale = (sel, t, d = 0.35) => tl.fromTo(sel, { opacity: 1 }, { opacity: 0, duration: d, ease: "power2.in" }, t);
+
+      // Parte 1
+      tl.fromTo("#gancho", { opacity: 1, scale: 1 }, { opacity: 1, scale: 1.08, duration: 7.2, ease: "none" }, 0);
+      sale("#gancho", 7.2);
+      entra("#bloqueo", 8);
+      entra("#q1", 9.4);
+      entra("#q2", 11.4);
+      entra("#q3", 13.4);
+      tl.fromTo("#q1, #q2, #q3", { x: 0 }, { x: 0, scale: 1.05, duration: 4.4, ease: "sine.inOut", stagger: 0 }, 14.2);
+      tl.fromTo("#bloqueo", { scale: 1 }, { scale: 1.06, duration: 10, ease: "none" }, 8.5);
+      sale("#bloqueo, #q1, #q2, #q3", 18.6, 0.4);
+
+      // Parte 2: inicio, con un zoom lento sobre la captura
+      tl.fromTo("#tarjeta-inicio", { opacity: 0, y: 80, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power3.out" }, 19.2);
+      tl.fromTo("#img-inicio", { scale: 1, y: 0 }, { scale: 1.06, y: -30, duration: 18.6, ease: "none" }, 19.2);
+      sale("#tarjeta-inicio", 37.9, 0.4);
+      for (const [id, t0, t1] of [["#paso1", 19.5, 24], ["#paso2", 24, 28.8], ["#paso3", 28.8, 33.6], ["#paso4", 33.6, 38.4]]) {
+        entra(id, t0, 0.4);
+        sale(id, t1 - 0.35, 0.3);
+      }
+
+      // Parte 2: Leer, se desplaza despacio hacia abajo para mostrar más ebooks
+      tl.fromTo("#tarjeta-leer", { opacity: 0, y: 80, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power3.out" }, 38.4);
+      tl.fromTo("#img-leer", { y: 0 }, { y: -40, duration: 23, ease: "none" }, 38.4);
+      sale("#tarjeta-leer", 61.9, 0.4);
+      for (const [id, t0, t1] of [["#leer1", 38.7, 48], ["#leer2", 48, 57.6], ["#hoy", 57.6, 62.4]]) {
+        entra(id, t0, 0.4);
+        sale(id, t1 - 0.35, 0.3);
+      }
+
+      // Cierre
+      tl.fromTo("#marca", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 62.4);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
