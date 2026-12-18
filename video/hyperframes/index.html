@@ -59,7 +59,7 @@
         left: 420px;
         top: 360px;
         width: 1080px;
-        height: 670px;
+        height: 675px;
         border-radius: 28px;
         overflow: hidden;
         background: var(--crema);
@@ -67,6 +67,67 @@
       }
       .tarjeta img { display: block; width: 100%; }
       .paso-num { color: var(--amarillo); }
+
+      /* Cursor y el círculo que marca el toque */
+      .cursor {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 54px;
+        height: 54px;
+        z-index: 20;
+        filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+      }
+      .toque {
+        position: absolute;
+        width: 90px;
+        height: 90px;
+        margin: -45px 0 0 -45px;
+        border-radius: 50%;
+        border: 6px solid var(--amarillo);
+        z-index: 19;
+      }
+
+      /* Cajita donde se escribe la idea */
+      #caja-idea {
+        position: absolute;
+        left: 510px;
+        top: 600px;
+        width: 900px;
+        padding: 34px 40px;
+        border-radius: 26px;
+        background: #ffffff;
+        border: 5px solid var(--morado);
+        color: #2b2540;
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
+        z-index: 10;
+      }
+      #caja-idea .etiqueta { font-size: 28px; font-weight: 700; color: var(--morado); }
+      #caja-idea .escrito {
+        display: inline-block;
+        margin-top: 12px;
+        font-size: 44px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      /* Aviso de guardado */
+      #guardado {
+        position: absolute;
+        left: 710px;
+        top: 860px;
+        width: 500px;
+        padding: 26px 0;
+        border-radius: 999px;
+        background: var(--amarillo);
+        color: #2b2540;
+        text-align: center;
+        font-size: 44px;
+        font-weight: 900;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        z-index: 10;
+      }
+
       #marca {
         position: absolute;
         left: 0;
@@ -80,82 +141,124 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="68.8" data-width="1920" data-height="1080">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="52" data-width="1920" data-height="1080">
       <!-- Fondos de cada parte -->
-      <div id="fondo-problema" class="fondo clip" data-start="0" data-duration="19.2" data-track-index="0"></div>
-      <div id="fondo-solucion" class="fondo clip" data-start="19.2" data-duration="43.2" data-track-index="0"></div>
-      <div id="fondo-cierre" class="fondo clip" data-start="62.4" data-duration="6.4" data-track-index="0"></div>
+      <div id="fondo-problema" class="fondo clip" data-start="0" data-duration="12" data-track-index="0"></div>
+      <div id="fondo-solucion" class="fondo clip" data-start="12" data-duration="34.8" data-track-index="0"></div>
+      <div id="fondo-cierre" class="fondo clip" data-start="46.8" data-duration="5.2" data-track-index="0"></div>
 
       <!-- Parte 1 · El problema -->
-      <h1 id="gancho" class="titulo centro clip" data-start="0" data-duration="7.6" data-track-index="1">¿Quieres hacer tu propio ebook?</h1>
-      <h2 id="bloqueo" class="titulo clip" data-start="8" data-duration="11" data-track-index="1">Pero te bloqueas al empezar:</h2>
-      <p id="q1" class="pregunta clip" data-start="9.4" data-duration="9.6" data-track-index="2" style="top: 420px"><span>¿</span>De qué escribo<span>?</span></p>
-      <p id="q2" class="pregunta clip" data-start="11.4" data-duration="7.6" data-track-index="3" style="top: 580px"><span>¿</span>Cómo lo ordeno<span>?</span></p>
-      <p id="q3" class="pregunta clip" data-start="13.4" data-duration="5.6" data-track-index="4" style="top: 740px"><span>¿</span>Cómo lo diseño<span>?</span></p>
+      <h1 id="gancho" class="titulo centro clip" data-start="0" data-duration="4.6" data-track-index="1">¿Quieres hacer tu propio ebook?</h1>
+      <h2 id="bloqueo" class="titulo clip" data-start="4.6" data-duration="7.4" data-track-index="1">Pero te bloqueas al empezar:</h2>
+      <p id="q1" class="pregunta clip" data-start="5.6" data-duration="6.4" data-track-index="2" style="top: 420px"><span>¿</span>De qué escribo<span>?</span></p>
+      <p id="q2" class="pregunta clip" data-start="7" data-duration="5" data-track-index="3" style="top: 580px"><span>¿</span>Cómo lo ordeno<span>?</span></p>
+      <p id="q3" class="pregunta clip" data-start="8.4" data-duration="3.6" data-track-index="4" style="top: 740px"><span>¿</span>Cómo lo diseño<span>?</span></p>
 
-      <!-- Parte 2 · La solución: pantalla de inicio real -->
-      <div id="tarjeta-inicio" class="tarjeta clip" data-start="19.2" data-duration="19.2" data-track-index="2">
-        <img id="img-inicio" src="assets/inicio.png" alt="Pantalla de inicio de ebook.pick" />
+      <!-- Escena A · Inicio real: tocar "Crear mi ebook" y escribir la idea -->
+      <div id="tarjeta-inicio" class="tarjeta clip" data-start="12" data-duration="6.6" data-track-index="2">
+        <img src="assets/inicio.png" alt="Pantalla de inicio de ebook.pick" />
       </div>
-      <h2 id="paso1" class="titulo clip" data-start="19.5" data-duration="4.5" data-track-index="1"><span class="paso-num">1.</span> Escribe tu idea</h2>
-      <h2 id="paso2" class="titulo clip" data-start="24" data-duration="4.8" data-track-index="1" style="font-size: 72px"><span class="paso-num">2.</span> Claude arma el título y los capítulos</h2>
-      <h2 id="paso3" class="titulo clip" data-start="28.8" data-duration="4.8" data-track-index="1"><span class="paso-num">3.</span> Guárdalo en Mis ebooks</h2>
-      <h2 id="paso4" class="titulo clip" data-start="33.6" data-duration="4.8" data-track-index="1" style="font-size: 76px">Escoge el diseño que más te guste</h2>
+      <h2 id="paso1" class="titulo clip" data-start="12.2" data-duration="6.4" data-track-index="1"><span class="paso-num">1.</span> Escribe tu idea</h2>
+      <svg id="cursor1" class="cursor clip" data-start="12.4" data-duration="2.6" data-track-index="5" viewBox="0 0 24 24"><path d="M4 2 L4 20 L9 15.5 L12.5 22.5 L15.5 21 L12 14 L19 14 Z" fill="#ffffff" stroke="#1c1a33" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <div id="toque1" class="toque clip" data-start="14.2" data-duration="0.6" data-track-index="6" style="left: 1363px; top: 392px"></div>
+      <div id="caja-idea" class="clip" data-start="14.8" data-duration="3.8" data-track-index="3">
+        <div class="etiqueta">Escribe tu idea…</div>
+        <span id="escrito" class="escrito">Cómo vender en Instagram siendo joven</span>
+      </div>
 
-      <!-- Parte 2 · La solución: pantalla de Leer real -->
-      <div id="tarjeta-leer" class="tarjeta clip" data-start="38.4" data-duration="24" data-track-index="2">
-        <img id="img-leer" src="assets/leer.png" alt="Pantalla de Leer de ebook.pick" />
+      <!-- Escena B · Un ebook real por dentro -->
+      <div id="tarjeta-ebook" class="tarjeta clip" data-start="18.6" data-duration="12.6" data-track-index="2">
+        <img id="img-ebook" src="assets/ebook.jpg" alt="Un ebook de ejemplo abierto en ebook.pick" />
       </div>
-      <h2 id="leer1" class="titulo clip" data-start="38.7" data-duration="9.3" data-track-index="1">Lee ebooks de la comunidad, gratis</h2>
-      <h2 id="leer2" class="titulo clip" data-start="48" data-duration="9.6" data-track-index="1" style="font-size: 76px">Publica el tuyo y otros lo pueden leer</h2>
-      <h2 id="hoy" class="titulo clip" data-start="57.6" data-duration="4.8" data-track-index="1">Tu ebook, <span class="paso-num">hoy</span>.</h2>
+      <h2 id="paso2" class="titulo clip" data-start="18.8" data-duration="4.6" data-track-index="1" style="font-size: 72px"><span class="paso-num">2.</span> Claude arma el título y los capítulos</h2>
+      <h2 id="paso3" class="titulo clip" data-start="23.4" data-duration="4.2" data-track-index="1" style="font-size: 76px"><span class="paso-num">3.</span> Escoge el diseño que más te guste</h2>
+      <h2 id="paso4" class="titulo clip" data-start="27.6" data-duration="3.6" data-track-index="1"><span class="paso-num">4.</span> Guárdalo en Mis ebooks</h2>
+      <div id="guardado" class="clip" data-start="28.2" data-duration="3" data-track-index="3">Guardado ✓</div>
+
+      <!-- Escena C · Leer real: tocar un ebook de la comunidad -->
+      <div id="tarjeta-leer" class="tarjeta clip" data-start="31.2" data-duration="15.6" data-track-index="2">
+        <img src="assets/leer.png" alt="Pantalla de Leer de ebook.pick" />
+      </div>
+      <h2 id="leer1" class="titulo clip" data-start="31.4" data-duration="7" data-track-index="1">Lee ebooks de la comunidad, gratis</h2>
+      <svg id="cursor2" class="cursor clip" data-start="32" data-duration="4.2" data-track-index="5" viewBox="0 0 24 24"><path d="M4 2 L4 20 L9 15.5 L12.5 22.5 L15.5 21 L12 14 L19 14 Z" fill="#ffffff" stroke="#1c1a33" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <div id="toque2" class="toque clip" data-start="34.6" data-duration="0.6" data-track-index="6" style="left: 1270px; top: 698px"></div>
+      <h2 id="leer2" class="titulo clip" data-start="38.4" data-duration="5.2" data-track-index="1" style="font-size: 76px">Publica el tuyo y otros lo pueden leer</h2>
+      <h2 id="hoy" class="titulo clip" data-start="43.6" data-duration="3.2" data-track-index="1">Tu ebook, <span class="paso-num">hoy</span>.</h2>
 
       <!-- Cierre -->
-      <div id="marca" class="clip" data-start="62.4" data-duration="6.4" data-track-index="1">
+      <div id="marca" class="clip" data-start="46.8" data-duration="5.2" data-track-index="1">
         <div class="nombre">ebook<span>.pick</span></div>
         <div class="url">ebook-pick.vercel.app</div>
       </div>
 
-      <!-- Música hecha con código (sin pistas de terceros) -->
-      <audio id="musica" class="clip" src="assets/musica.m4a" data-start="0" data-duration="68.8" data-track-index="6" data-volume="1"></audio>
+      <!-- Música hecha con código: se empieza 7.2 s adentro para que los golpes caigan en los cortes -->
+      <audio id="musica" class="clip" src="assets/musica.m4a" data-start="0" data-duration="52" data-media-start="7.2" data-fade-out="2.5" data-track-index="7" data-volume="1"></audio>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
       const entra = (sel, t, d = 0.5) =>
         tl.fromTo(sel, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, t);
       const sale = (sel, t, d = 0.35) => tl.fromTo(sel, { opacity: 1 }, { opacity: 0, duration: d, ease: "power2.in" }, t);
+      const tarjeta = (sel, t) =>
+        tl.fromTo(sel, { opacity: 0, y: 80, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, t);
+      const toque = (sel, t) =>
+        tl.fromTo(sel, { scale: 0.3, opacity: 1 }, { scale: 1.6, opacity: 0, duration: 0.55, ease: "power2.out" }, t);
 
-      // Parte 1
-      tl.fromTo("#gancho", { opacity: 1, scale: 1 }, { opacity: 1, scale: 1.08, duration: 7.2, ease: "none" }, 0);
-      sale("#gancho", 7.2);
-      entra("#bloqueo", 8);
-      entra("#q1", 9.4);
-      entra("#q2", 11.4);
-      entra("#q3", 13.4);
-      tl.fromTo("#q1, #q2, #q3", { x: 0 }, { x: 0, scale: 1.05, duration: 4.4, ease: "sine.inOut", stagger: 0 }, 14.2);
-      tl.fromTo("#bloqueo", { scale: 1 }, { scale: 1.06, duration: 10, ease: "none" }, 8.5);
-      sale("#bloqueo, #q1, #q2, #q3", 18.6, 0.4);
+      // Punto de partida fijo de los cursores (antes de que aparezcan)
+      tl.set("#cursor1", { x: 980, y: 820, opacity: 0, scale: 1 }, 0);
+      tl.set("#cursor2", { x: 700, y: 980, opacity: 0, scale: 1 }, 0);
 
-      // Parte 2: inicio, con un zoom lento sobre la captura
-      tl.fromTo("#tarjeta-inicio", { opacity: 0, y: 80, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power3.out" }, 19.2);
-      tl.fromTo("#img-inicio", { scale: 1, y: 0 }, { scale: 1.06, y: -30, duration: 18.6, ease: "none" }, 19.2);
-      sale("#tarjeta-inicio", 37.9, 0.4);
-      for (const [id, t0, t1] of [["#paso1", 19.5, 24], ["#paso2", 24, 28.8], ["#paso3", 28.8, 33.6], ["#paso4", 33.6, 38.4]]) {
+      // Parte 1 · El problema
+      tl.fromTo("#gancho", { opacity: 1, scale: 1 }, { opacity: 1, scale: 1.08, duration: 4.2, ease: "none" }, 0);
+      sale("#gancho", 4.25);
+      entra("#bloqueo", 4.6);
+      tl.fromTo("#bloqueo", { scale: 1 }, { scale: 1.05, duration: 6.8, ease: "none" }, 5.1);
+      entra("#q1", 5.6);
+      entra("#q2", 7);
+      entra("#q3", 8.4);
+      tl.fromTo("#q1, #q2, #q3", { scale: 1 }, { scale: 1.05, duration: 2.6, ease: "sine.inOut" }, 9);
+      sale("#bloqueo, #q1, #q2, #q3", 11.6, 0.35);
+
+      // Escena A · Inicio: el cursor toca "Crear mi ebook" y se escribe la idea
+      tarjeta("#tarjeta-inicio", 12);
+      entra("#paso1", 12.2, 0.4);
+      tl.fromTo("#cursor1", { x: 980, y: 820, opacity: 0 }, { x: 980, y: 820, opacity: 1, duration: 0.3 }, 12.4);
+      tl.fromTo("#cursor1", { x: 980, y: 820 }, { x: 1363, y: 392, duration: 1.4, ease: "power2.inOut", immediateRender: false }, 12.7);
+      tl.fromTo("#cursor1", { scale: 1 }, { scale: 0.8, duration: 0.12, yoyo: true, repeat: 1, ease: "power1.inOut" }, 14.15);
+      toque("#toque1", 14.2);
+      tl.fromTo("#cursor1", { opacity: 1 }, { opacity: 0, duration: 0.3 }, 14.6);
+      tl.fromTo("#caja-idea", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }, 14.8);
+      tl.fromTo("#escrito", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 2.3, ease: "steps(37)" }, 15.3);
+      sale("#caja-idea, #paso1, #tarjeta-inicio", 18.2, 0.35);
+
+      // Escena B · El ebook por dentro, bajando despacio por sus páginas
+      tarjeta("#tarjeta-ebook", 18.6);
+      tl.fromTo("#img-ebook", { y: 0 }, { y: -1680, duration: 11.6, ease: "sine.inOut" }, 19.2);
+      for (const [id, t0, t1] of [["#paso2", 18.8, 23.4], ["#paso3", 23.4, 27.6], ["#paso4", 27.6, 31.2]]) {
         entra(id, t0, 0.4);
         sale(id, t1 - 0.35, 0.3);
       }
+      tl.fromTo("#guardado", { opacity: 0, y: 40, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(2)" }, 28.2);
+      sale("#guardado, #tarjeta-ebook", 30.85, 0.3);
 
-      // Parte 2: Leer, se desplaza despacio hacia abajo para mostrar más ebooks
-      tl.fromTo("#tarjeta-leer", { opacity: 0, y: 80, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power3.out" }, 38.4);
-      tl.fromTo("#img-leer", { y: 0 }, { y: -40, duration: 23, ease: "none" }, 38.4);
-      sale("#tarjeta-leer", 61.9, 0.4);
-      for (const [id, t0, t1] of [["#leer1", 38.7, 48], ["#leer2", 48, 57.6], ["#hoy", 57.6, 62.4]]) {
+      // Escena C · Leer: el cursor toca un ebook de la comunidad
+      tarjeta("#tarjeta-leer", 31.2);
+      tl.fromTo("#cursor2", { x: 700, y: 980, opacity: 0 }, { x: 700, y: 980, opacity: 1, duration: 0.3 }, 32);
+      tl.fromTo("#cursor2", { x: 700, y: 980 }, { x: 1270, y: 698, duration: 2.2, ease: "power2.inOut", immediateRender: false }, 32.3);
+      tl.fromTo("#cursor2", { scale: 1 }, { scale: 0.8, duration: 0.12, yoyo: true, repeat: 1, ease: "power1.inOut" }, 34.55);
+      toque("#toque2", 34.6);
+      tl.fromTo("#cursor2", { x: 1270, y: 698 }, { x: 1330, y: 760, duration: 1.2, ease: "sine.inOut", immediateRender: false }, 34.9);
+      tl.fromTo("#cursor2", { opacity: 1 }, { opacity: 0, duration: 0.3 }, 35.9);
+      tl.fromTo("#tarjeta-leer img", { scale: 1 }, { scale: 1.05, duration: 11.2, ease: "none" }, 35.3);
+      for (const [id, t0, t1] of [["#leer1", 31.4, 38.4], ["#leer2", 38.4, 43.6], ["#hoy", 43.6, 46.8]]) {
         entra(id, t0, 0.4);
         sale(id, t1 - 0.35, 0.3);
       }
+      sale("#tarjeta-leer", 46.45, 0.35);
 
       // Cierre
-      tl.fromTo("#marca", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 62.4);
+      tl.fromTo("#marca", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 46.8);
+      tl.fromTo("#marca", { y: 0 }, { y: -12, duration: 4.4, ease: "sine.inOut", immediateRender: false }, 47.4);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
