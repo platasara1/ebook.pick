@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <meta charset="utf-8" />
   <title>ebook.pick · video de presentación (borrador)</title>
   <style>
@@ -120,6 +121,8 @@
 
     window.__timelines = window.__timelines || {};
     window.__timelines["main"] = tl;
+    // Solo para abrirlo en el navegador: si no lo controla HyperFrames, se reproduce solo.
+    if (!window.__hyperframes) { tl.play(0); }
   </script>
 </body>
 </html>
