@@ -229,34 +229,11 @@ const fila = (titulo, y, datos, fondo) => {
     ], { x, y: y + 0.6, w: 2.8, h: 1.7, isTextBox: true, align: "center", valign: "middle", margin: 0 });
   });
 };
-fila("Lo que construí", 1.55, [["30", "ebooks de ejemplo"], ["12", "diseños"], ["14", "temáticas"], ["98", "ideas listas"]], C.accent3);
-fila("Primeros datos (PostHog)", 4.0, [["244", "visitas"], ["73", "ebooks leídos"], ["8", "ebooks creados"], ["6", "ebooks guardados"]], C.accent2);
-s.addText("Desde el lanzamiento; incluye mis propias pruebas", { x: 7.5, y: 6.85, w: 4.5, h: 0.4, isTextBox: true, fontFace: "Calibri", fontSize: 12, color: C.accent6, align: "right", margin: 0 });
-s.addNotes("Lo que construí en 4 días: 30 ebooks de ejemplo completos, 12 diseños, 14 temáticas y 98 ideas listas. Y los primeros datos de PostHog: 244 visitas, 73 ebooks leídos, 8 creados y 6 guardados. Son datos de los primeros días, incluyen mis pruebas.");
+fila("Lo que hay en ebook.pick", 2.4, [["30", "ebooks de ejemplo"], ["12", "diseños"], ["14", "temáticas"], ["98", "ideas listas"]], C.accent3);
 
-// 10 · Cómo lo construí
-pres.addSection({ title: "Cómo lo construí" });
-s = pres.addSlide({ masterName: "CONTENIDO", sectionTitle: "Cómo lo construí" });
-s.addText("Cómo lo construí", { placeholder: "title" });
-nota(s, "en 4 días, con IA como copiloto", 0.7, 1.55, 11.9, 0.7);
-[
-  ["Next.js + Vercel", "la página, publicada en internet"],
-  ["WorkOS", "las cuentas: entrar con Google"],
-  ["Supabase", "guarda los ebooks de cada persona"],
-  ["PostHog", "mide qué hace la gente en la app"],
-  ["ElevenLabs", "Pick, el asesor de voz"],
-  ["Voz del celular", "lee los ebooks gratis"],
-].forEach(([a, b], i) => {
-  const x = 0.7 + (i % 3) * 4.05, y = 2.55 + Math.floor(i / 3) * 2.0;
-  s.addShape(pres.ShapeType.roundRect, { x, y, w: 3.75, h: 1.7, rectRadius: 0.25, fill: { color: i % 2 ? C.accent2 : C.accent3 }, line: { type: "none" }, objectName: `pieza-${i + 1}` });
-  s.addText([
-    { text: a, options: { fontFace: THEME.headFontFace, bold: true, fontSize: 24, color: C.text1, breakLine: true } },
-    { text: b, options: { fontFace: "Calibri", fontSize: 17, color: C.text1 } },
-  ], { x: x + 0.3, y, w: 3.15, h: 1.7, isTextBox: true, valign: "middle", margin: 0, paraSpaceAfter: 4 });
-});
-s.addNotes("Lo construí en 4 días con IA como copiloto. La página está hecha con Next.js y publicada en Vercel. Las cuentas son con WorkOS, los ebooks se guardan en Supabase, PostHog me dice qué hace la gente, Pick usa ElevenLabs y el audio de los ebooks usa la voz del celular, así no cuesta nada.");
+s.addNotes("Hoy ebook.pick tiene 30 ebooks de ejemplo completos, 12 diseños, 14 temáticas y 98 ideas listas para empezar.");
 
-// 11 · Qué sigue + cierre
+// 10 · Qué sigue + cierre
 pres.addSection({ title: "Qué sigue" });
 s = pres.addSlide({ masterName: "PORTADA", sectionTitle: "Qué sigue" });
 s.addText("Tu idea, convertida en producto digital", { placeholder: "title" });
