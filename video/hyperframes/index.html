@@ -5,33 +5,53 @@
     <meta name="viewport" content="width=1920, height=1080" />
     <script src="assets/gsap.min.js"></script>
     <style>
+      @font-face { font-family: "Caveat"; src: url("assets/fonts/Caveat-Bold.ttf") format("truetype"); font-weight: 700; }
       :root {
-        --morado: #6d28d9;
-        --morado-oscuro: #3b0f7a;
-        --amarillo: #facc15;
-        --crema: #fff8ee;
-        --noche: #1c1a33;
-        --font-display: "Inter", sans-serif;
+        --crema: #fbf6ef;
+        --lavanda: #e9dff4;
+        --durazno: #f5d5c3;
+        --salvia: #d5e2d0;
+        --tinta: #3b3150;
+        --morado: #6e4fae;
+        --terracota: #a3563a;
+        --font-display: "Playfair Display", serif;
+        --font-mano: "Caveat", cursive;
       }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body {
         width: 1920px;
         height: 1080px;
         overflow: hidden;
-        background: var(--noche);
+        background: var(--crema);
       }
       #root {
         position: relative;
         width: 100%;
         height: 100%;
         font-family: var(--font-display);
-        color: var(--crema);
+        color: var(--tinta);
         overflow: hidden;
       }
       .fondo { position: absolute; inset: 0; }
-      #fondo-problema { background: linear-gradient(180deg, var(--noche), #2a2550); }
-      #fondo-solucion { background: linear-gradient(180deg, var(--morado), #5b21b6); }
-      #fondo-cierre { background: linear-gradient(180deg, #4c1d95, var(--morado-oscuro)); }
+      #fondo-problema {
+        background:
+          radial-gradient(circle at 12% 18%, #f3e9fb 0 18%, transparent 42%),
+          radial-gradient(circle at 88% 85%, var(--durazno) 0 14%, transparent 38%),
+          var(--lavanda);
+      }
+      #fondo-solucion {
+        background:
+          radial-gradient(circle at 8% 90%, var(--lavanda) 0 16%, transparent 40%),
+          radial-gradient(circle at 94% 12%, var(--durazno) 0 12%, transparent 34%),
+          radial-gradient(circle at 96% 92%, var(--salvia) 0 9%, transparent 26%),
+          var(--crema);
+      }
+      #fondo-cierre {
+        background:
+          radial-gradient(circle at 20% 25%, var(--durazno) 0 14%, transparent 40%),
+          radial-gradient(circle at 80% 78%, #d9c8ef 0 16%, transparent 42%),
+          var(--lavanda);
+      }
 
       .titulo {
         position: absolute;
@@ -39,12 +59,12 @@
         right: 160px;
         top: 150px;
         text-align: center;
-        font-weight: 900;
+        font-weight: 700;
         font-size: 84px;
         line-height: 1.1;
-        letter-spacing: -0.02em;
+        letter-spacing: -0.01em;
       }
-      .centro { top: 420px; font-size: 104px; }
+      .centro { top: 400px; font-size: 110px; font-style: italic; }
       .pregunta {
         position: absolute;
         left: 0;
@@ -52,21 +72,23 @@
         text-align: center;
         font-weight: 700;
         font-size: 88px;
+        font-style: italic;
       }
-      .pregunta span { color: var(--amarillo); }
+      .pregunta span { color: var(--terracota); font-style: normal; }
       .tarjeta {
         position: absolute;
         left: 420px;
         top: 360px;
         width: 1080px;
         height: 675px;
-        border-radius: 28px;
+        border-radius: 34px;
         overflow: hidden;
         background: var(--crema);
-        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.4);
+        border: 10px solid #ffffff;
+        box-shadow: 0 30px 80px rgba(80, 60, 110, 0.18);
       }
       .tarjeta img { display: block; width: 100%; }
-      .paso-num { color: var(--amarillo); }
+      .paso-num { color: var(--morado); font-family: var(--font-mano); font-size: 1.2em; }
 
       /* Cursor y el círculo que marca el toque */
       .cursor {
@@ -76,7 +98,7 @@
         width: 54px;
         height: 54px;
         z-index: 20;
-        filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+        filter: drop-shadow(0 6px 10px rgba(59, 49, 80, 0.3));
       }
       .toque {
         position: absolute;
@@ -84,7 +106,7 @@
         height: 90px;
         margin: -45px 0 0 -45px;
         border-radius: 50%;
-        border: 6px solid var(--amarillo);
+        border: 6px solid var(--morado);
         z-index: 19;
       }
 
@@ -94,19 +116,19 @@
         left: 510px;
         top: 600px;
         width: 900px;
-        padding: 34px 40px;
-        border-radius: 26px;
+        padding: 30px 40px;
+        border-radius: 28px;
         background: #ffffff;
-        border: 5px solid var(--morado);
-        color: #2b2540;
-        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
+        border: 4px solid var(--lavanda);
+        color: var(--tinta);
+        box-shadow: 0 30px 70px rgba(80, 60, 110, 0.22);
         z-index: 10;
       }
-      #caja-idea .etiqueta { font-size: 28px; font-weight: 700; color: var(--morado); }
+      #caja-idea .etiqueta { font-family: var(--font-mano); font-size: 40px; color: var(--morado); }
       #caja-idea .escrito {
         display: inline-block;
-        margin-top: 12px;
-        font-size: 44px;
+        margin-top: 6px;
+        font-size: 46px;
         font-weight: 700;
         white-space: nowrap;
       }
@@ -117,14 +139,14 @@
         left: 710px;
         top: 860px;
         width: 500px;
-        padding: 26px 0;
+        padding: 20px 0;
         border-radius: 999px;
-        background: var(--amarillo);
-        color: #2b2540;
+        background: var(--durazno);
+        color: var(--tinta);
         text-align: center;
-        font-size: 44px;
-        font-weight: 900;
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        font-family: var(--font-mano);
+        font-size: 60px;
+        box-shadow: 0 20px 50px rgba(80, 60, 110, 0.2);
         z-index: 10;
       }
 
@@ -132,12 +154,12 @@
         position: absolute;
         left: 0;
         right: 0;
-        top: 380px;
+        top: 360px;
         text-align: center;
       }
-      #marca .nombre { font-size: 200px; font-weight: 900; letter-spacing: -0.03em; }
-      #marca .nombre span { color: var(--amarillo); }
-      #marca .url { margin-top: 30px; font-size: 60px; font-weight: 700; color: var(--amarillo); }
+      #marca .nombre { font-size: 210px; font-weight: 700; font-style: italic; letter-spacing: -0.02em; }
+      #marca .nombre span { color: var(--morado); }
+      #marca .url { margin-top: 20px; font-family: var(--font-mano); font-size: 76px; color: var(--terracota); }
     </style>
   </head>
   <body>
@@ -159,7 +181,7 @@
         <img src="assets/inicio.png" alt="Pantalla de inicio de ebook.pick" />
       </div>
       <h2 id="paso1" class="titulo clip" data-start="12.2" data-duration="6.4" data-track-index="1"><span class="paso-num">1.</span> Escribe tu idea</h2>
-      <svg id="cursor1" class="cursor clip" data-start="12.4" data-duration="2.6" data-track-index="5" viewBox="0 0 24 24"><path d="M4 2 L4 20 L9 15.5 L12.5 22.5 L15.5 21 L12 14 L19 14 Z" fill="#ffffff" stroke="#1c1a33" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <svg id="cursor1" class="cursor clip" data-start="12.4" data-duration="2.6" data-track-index="5" viewBox="0 0 24 24"><path d="M4 2 L4 20 L9 15.5 L12.5 22.5 L15.5 21 L12 14 L19 14 Z" fill="#3b3150" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/></svg>
       <div id="toque1" class="toque clip" data-start="14.2" data-duration="0.6" data-track-index="6" style="left: 1363px; top: 392px"></div>
       <div id="caja-idea" class="clip" data-start="14.8" data-duration="3.8" data-track-index="3">
         <div class="etiqueta">Escribe tu idea…</div>
@@ -173,14 +195,14 @@
       <h2 id="paso2" class="titulo clip" data-start="18.8" data-duration="4.6" data-track-index="1" style="font-size: 72px"><span class="paso-num">2.</span> Claude arma el título y los capítulos</h2>
       <h2 id="paso3" class="titulo clip" data-start="23.4" data-duration="4.2" data-track-index="1" style="font-size: 76px"><span class="paso-num">3.</span> Escoge el diseño que más te guste</h2>
       <h2 id="paso4" class="titulo clip" data-start="27.6" data-duration="3.6" data-track-index="1"><span class="paso-num">4.</span> Guárdalo en Mis ebooks</h2>
-      <div id="guardado" class="clip" data-start="28.2" data-duration="3" data-track-index="3">Guardado ✓</div>
+      <div id="guardado" class="clip" data-start="28.2" data-duration="3" data-track-index="3">Guardado ♡</div>
 
       <!-- Escena C · Leer real: tocar un ebook de la comunidad -->
       <div id="tarjeta-leer" class="tarjeta clip" data-start="31.2" data-duration="15.6" data-track-index="2">
         <img src="assets/leer.png" alt="Pantalla de Leer de ebook.pick" />
       </div>
       <h2 id="leer1" class="titulo clip" data-start="31.4" data-duration="7" data-track-index="1">Lee ebooks de la comunidad, gratis</h2>
-      <svg id="cursor2" class="cursor clip" data-start="32" data-duration="4.2" data-track-index="5" viewBox="0 0 24 24"><path d="M4 2 L4 20 L9 15.5 L12.5 22.5 L15.5 21 L12 14 L19 14 Z" fill="#ffffff" stroke="#1c1a33" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <svg id="cursor2" class="cursor clip" data-start="32" data-duration="4.2" data-track-index="5" viewBox="0 0 24 24"><path d="M4 2 L4 20 L9 15.5 L12.5 22.5 L15.5 21 L12 14 L19 14 Z" fill="#3b3150" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/></svg>
       <div id="toque2" class="toque clip" data-start="34.6" data-duration="0.6" data-track-index="6" style="left: 1270px; top: 698px"></div>
       <h2 id="leer2" class="titulo clip" data-start="38.4" data-duration="5.2" data-track-index="1" style="font-size: 76px">Publica el tuyo y otros lo pueden leer</h2>
       <h2 id="hoy" class="titulo clip" data-start="43.6" data-duration="3.2" data-track-index="1">Tu ebook, <span class="paso-num">hoy</span>.</h2>
@@ -205,8 +227,8 @@
         tl.fromTo(sel, { scale: 0.3, opacity: 1 }, { scale: 1.6, opacity: 0, duration: 0.55, ease: "power2.out" }, t);
 
       // Punto de partida fijo de los cursores (antes de que aparezcan)
-      tl.set("#cursor1", { x: 980, y: 820, opacity: 0, scale: 1 }, 0);
-      tl.set("#cursor2", { x: 700, y: 980, opacity: 0, scale: 1 }, 0);
+      gsap.set("#cursor1", { x: 980, y: 820, opacity: 0, scale: 1 });
+      gsap.set("#cursor2", { x: 700, y: 980, opacity: 0, scale: 1 });
 
       // Parte 1 · El problema
       tl.fromTo("#gancho", { opacity: 1, scale: 1 }, { opacity: 1, scale: 1.08, duration: 4.2, ease: "none" }, 0);
