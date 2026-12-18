@@ -84,11 +84,19 @@ function nota(slide, texto, x, y, w, h, opciones = {}) {
   slide.addText(texto, { x, y, w, h, isTextBox: true, fontFace: MANO, fontSize: 30, color: C.accent4, margin: 0, ...opciones });
 }
 
+// Código QR con el link de la página (sobre fondo lavanda)
+function qr(slide) {
+  slide.addShape(pres.ShapeType.roundRect, { x: 10.75, y: 4.55, w: 2.0, h: 2.55, rectRadius: 0.2, fill: { color: C.background1 }, line: { type: "none" }, objectName: "qr-tarjeta" });
+  slide.addImage({ path: img("qr.png"), x: 10.9, y: 4.7, w: 1.7, h: 1.7, objectName: "qr", altText: "Código QR a ebook-pick.vercel.app" });
+  slide.addText("escanéame", { x: 10.75, y: 6.42, w: 2.0, h: 0.55, isTextBox: true, fontFace: MANO, fontSize: 24, color: C.accent1, align: "center", valign: "middle", margin: 0 });
+}
+
 // 1 · Gancho
 pres.addSection({ title: "Gancho" });
 let s = pres.addSlide({ masterName: "PORTADA", sectionTitle: "Gancho" });
 s.addText("¿Quién quiere vender algo por internet?", { placeholder: "title" });
 s.addText("levanta la mano", { x: 0.9, y: 4.6, w: 11.5, h: 0.8, isTextBox: true, fontFace: MANO, fontSize: 40, color: C.accent2, align: "center", margin: 0 });
+qr(s);
 s.addNotes("¿Quién quiere vender algo por internet? (pausa, que levanten la mano). Hoy todo el mundo vende en internet, y el ebook es uno de los productos digitales más fáciles de vender.");
 
 // 2 · Problema
@@ -240,6 +248,7 @@ s.addText("Tu idea, convertida en producto digital", { placeholder: "title" });
 s.addText("Qué sigue", { x: 0.9, y: 0.55, w: 11.5, h: 0.7, isTextBox: true, fontFace: MANO, fontSize: 36, color: C.accent2, align: "center", margin: 0 });
 s.addText("Subir tu idea en PDF, audio, Word o Canva  ✦  Descargar tu ebook  ✦  Más plantillas  ✦  Ebooks armados en vivo con IA", { x: 0.9, y: 1.25, w: 11.5, h: 0.9, isTextBox: true, fontFace: "Calibri", fontSize: 20, color: C.background1, align: "center", valign: "middle", margin: 0 });
 s.addText("ebook-pick.vercel.app", { x: 0.9, y: 4.75, w: 11.5, h: 0.8, isTextBox: true, fontFace: MANO, fontSize: 40, color: C.accent2, align: "center", margin: 0 });
+qr(s);
 s.addNotes("Esto es solo el comienzo. Lo que viene: subir tu idea desde un PDF, un audio, un Word o Canva; descargar tu ebook terminado; más plantillas; y que la IA arme cada ebook en vivo. ebook.pick: tu idea, convertida en producto digital. ¡Gracias!");
 
 (async () => {
