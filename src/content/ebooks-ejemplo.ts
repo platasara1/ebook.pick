@@ -2072,31 +2072,99 @@ export const ebooksEjemplo: EbookEjemplo[] = [
     subtitulo: "Finanzas simples para jóvenes emprendedores",
     autor: "Mateo Alcancía",
     introduccion:
-      "Ahorrar no es guardar lo que sobra: es guardar primero. Este ebook te ayuda a crear el hábito desde ya.",
+      "A los catorce años yo era el rey de gastar. Cada moneda que me daban o que ganaba lavando carros se iba en dulces, recargas para el celular y cosas que olvidaba a la semana. Un día quise comprar una bicicleta para hacer domicilios y me di cuenta de que no tenía nada guardado. Ni un peso. Ahí entendí que el problema no era cuánto ganaba, sino que nunca me quedaba con nada.\n\nEmpecé con una alcancía hecha con una lata y una regla sencilla: guardar primero y gastar después. Ocho meses más tarde tenía mi bicicleta y un pequeño negocio de entregas en mi barrio. Este ebook reúne lo que aprendí en ese camino. No necesitas ganar mucho ni saber de bancos. Solo necesitas ganas, un cuaderno y la decisión de cuidar tu dinero desde hoy. Cada capítulo trae ejemplos reales de chicos como tú y pasos cortos para practicar enseguida.",
     capitulos: [
       {
         titulo: "Págate primero",
         texto:
-          "Cada vez que recibas dinero, separa un porcentaje antes de gastar. Empieza con el 10% y súbelo poco a poco.",
+          'La mayoría de la gente gasta y luego ahorra lo que sobra, pero casi nunca sobra nada. La regla que cambia todo es al revés: apenas recibas dinero, sepáralo antes de comprar cualquier cosa. Empieza con el 10 por ciento. Si te dan o ganas 20.000 pesos, guarda 2.000 en un lugar aparte el mismo día. Parece poco, pero lo importante es el hábito, no la cantidad. Cuando ya no te cueste, sube al 15 o al 20 por ciento. Piensa en ese ahorro como un pago a tu yo del futuro. Ese pago va primero, siempre, aunque el mes venga apretado.\n\nValentina, de Guadalajara, vendía pulseras en su colegio y gastaba todo lo que ganaba en snacks y accesorios. Decidió probar la regla durante un mes. Cada viernes, al contar sus ventas, metía una de cada diez monedas en un frasco con la palabra "Futuro". A la cuarta semana ya era automático. Al terminar el trimestre tenía suficiente para comprar un paquete grande de materiales al por mayor, que le salió mucho más barato y le dejó más ganancia en cada pulsera.',
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Busca un frasco, sobre o alcancía y escríbele un nombre que te motive.\n2. Decide tu porcentaje de inicio: 10 por ciento es perfecto para empezar.\n3. La próxima vez que recibas dinero, separa tu parte antes de gastar un solo peso.\n4. Anota en tu cuaderno la fecha y la cantidad que guardaste cada vez.",
       },
       {
         titulo: "Separa el dinero del negocio",
         texto:
-          "Ten una cuenta para tu negocio y otra para ti. Mezclarlas es la forma más rápida de perder el control.",
+          "Un error muy común al emprender es meter todo el dinero en el mismo bolsillo. Vendes algo, lo guardas con tu mesada y, sin darte cuenta, terminas pagando el cine con la plata que era para reponer materiales. Así nunca sabes si tu negocio gana o pierde. La solución es tener dos lugares distintos: uno para tu dinero personal y otro solo para el negocio. Pueden ser dos sobres o, con ayuda de un adulto de confianza, una cuenta juvenil en el banco. Al negocio entra todo lo que vendes y de ahí salen los materiales. Si quieres usar algo para ti, te pagas un sueldo fijo y lo pasas a tu sobre personal.\n\nSantiago, de Lima, vendía stickers por Instagram y sentía que trabajaba mucho sin tener nada. Su mamá le sugirió usar dos cajas de zapatos: una azul para el negocio y una verde para él. Cada semana se pagaba un sueldo pequeño de la caja azul a la verde. En dos meses descubrió que uno de sus diseños le hacía perder dinero porque el papel era muy caro. Lo cambió por otro y por fin empezó a ver ganancias reales.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          'Pasos para hoy:\n1. Consigue dos sobres o cajas y márcalos como "Negocio" y "Personal".\n2. Cuenta el dinero que tienes ahora y decide cuánto pertenece a cada uno.\n3. Ponte un sueldo semanal pequeño que pasarás del negocio a tu bolsillo.\n4. Habla con un adulto de confianza si te interesa abrir una cuenta juvenil más adelante.',
       },
       {
         titulo: "Gastos hormiga",
         texto:
-          "Esos pequeños gastos diarios suman mucho al mes. Anótalos una semana y decide cuáles puedes eliminar.",
+          "Los gastos hormiga son esas compras pequeñas que haces casi sin pensar: un refresco a la salida del colegio, un paquete de galletas, una recarga extra, una app que pagas y no usas. Uno solo no parece nada, pero sumados al mes pueden ser más de lo que ahorras. La única forma de descubrirlos es anotarlos. Durante siete días escribe cada peso que gastes. Al final de la semana suma todo y marca con un color lo que de verdad necesitabas y con otro lo que fue antojo. No se trata de dejar de disfrutar, sino de elegir con intención.\n\nDaniela, de Quito, creía que no gastaba casi nada. Su tía le propuso un reto: anotar todo durante una semana en las notas del celular. El domingo sumó y se sorprendió: había gastado en golosinas y bebidas casi lo mismo que cobraba por una clase de inglés a los niños de su edificio. Decidió llevar agua y merienda desde casa tres días por semana. Al mes había juntado lo suficiente para imprimir volantes y conseguir dos alumnos nuevos para sus clases.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          'Pasos para hoy:\n1. Abre una nota en tu celular o una página en tu cuaderno llamada "Mis gastos".\n2. Anota cada compra durante siete días con la fecha, qué fue y cuánto costó.\n3. Al final de la semana suma todo y marca los gastos que fueron solo antojo.\n4. Elige un gasto hormiga para reducir la próxima semana y guarda lo que ahorres.',
       },
       {
         titulo: "Metas con fecha",
         texto:
-          "Ponle nombre y fecha a tu ahorro: un computador en seis meses. Una meta clara te motiva a seguir.",
+          'Decir "quiero ahorrar" no funciona, porque no sabes cuánto ni para qué. Una meta de verdad tiene tres partes: qué quieres, cuánto cuesta y para cuándo lo quieres. Por ejemplo: "Quiero una impresora para mis diseños, cuesta 300.000 pesos y la quiero en seis meses". Con esos datos puedes calcular cuánto guardar cada semana: divide el precio entre el número de semanas. Si el número parece imposible, alarga el plazo o busca ganar un poco más. Escribe tu meta en un lugar visible, como la puerta del cuarto o el fondo de pantalla del celular, y marca tu avance cada semana. Ver cómo se acerca te da energía para seguir.\n\nMatías, de Rosario, quería una máquina de coser para hacer bolsos de tela. Costaba bastante, así que hizo una tabla con veinticuatro casillas, una por semana, y la pegó junto a su espejo. Cada sábado coloreaba una casilla cuando metía su ahorro en la alcancía. Algunas semanas vendió más y pintó dos de golpe. Terminó dos semanas antes de lo previsto y, con la ayuda de su abuela, eligió una máquina usada en buen estado.',
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Escribe una meta con tres datos: qué quieres, cuánto cuesta y la fecha límite.\n2. Divide el precio entre las semanas que tienes para saber cuánto ahorrar cada semana.\n3. Dibuja una tabla con una casilla por semana y pégala donde la veas todos los días.\n4. Colorea la primera casilla en cuanto guardes tu primer aporte.",
+      },
+      {
+        titulo: "Dónde guardar tu dinero",
+        texto:
+          'Guardar dinero debajo del colchón tiene un problema: es fácil sacarlo y perderlo. Lo ideal es pasar por etapas. Al principio, una alcancía que no se abre fácilmente funciona muy bien, porque te obliga a pensar dos veces antes de romperla. Cuando tengas una cantidad mayor, conversa con tus papás o con un adulto de confianza sobre opciones más seguras, como una cuenta de ahorro juvenil en un banco o cooperativa. Muchas aceptan menores si un adulto responsable las abre contigo. Nunca compartas claves ni fotos de tarjetas con nadie, y desconfía de cualquier mensaje que prometa duplicar tu dinero rápido: eso casi siempre es una estafa.\n\nSofía, de Montevideo, guardaba su dinero de las clases de baile en una caja dentro de su clóset. Un día su hermanito encontró la caja y "tomó prestado" una parte. Molesta, habló con su papá, y juntos fueron a una cooperativa cercana para abrir una cuenta juvenil a nombre de ella con él como responsable. Ahora deposita cada quince días, revisa el saldo con su papá y sabe que su dinero está seguro y bien registrado.',
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Revisa dónde guardas tu dinero ahora y piensa si es fácil de perder o de gastar.\n2. Consigue una alcancía cerrada o un lugar seguro solo para tus ahorros.\n3. Conversa con un adulto de confianza sobre las opciones de cuentas juveniles en tu ciudad.\n4. Escribe una regla personal: nunca compartir claves ni responder a promesas de dinero fácil.",
+      },
+      {
+        titulo: "Ahorra para tu negocio",
+        texto:
+          'Tu ahorro no solo sirve para comprar cosas: también puede ser el motor de tu negocio. Cuando tienes un pequeño fondo guardado, puedes comprar materiales en mayor cantidad y más baratos, invertir en una herramienta que te haga trabajar más rápido o aprovechar una temporada fuerte como el Día de la Madre o Navidad. Una buena regla es dividir tus ganancias en tres partes: una para reinvertir en el negocio, otra para tus ahorros personales y una pequeña para darte un gusto. Así creces sin pedir préstamos y sin sentir que trabajas solo para gastar. Antes de invertir, pregúntate siempre: ¿esto me ayudará a vender más o a gastar menos?\n\nAndrés, de Cochabamba, vendía jugos naturales a la salida de los partidos de fútbol del barrio. Exprimía todo a mano y tardaba muchísimo. Durante tres meses separó una parte de cada venta en un sobre llamado "Negocio". Cuando juntó lo suficiente, con su tío compró un extractor sencillo. Ahora prepara el doble de jugos en la mitad del tiempo, atiende a más gente y hasta le sobra tiempo para estudiar antes de los partidos.',
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Piensa en una compra que haría tu negocio más rápido, más barato o más atractivo.\n2. Averigua cuánto cuesta y escríbelo como una meta con fecha.\n3. Divide tus próximas ganancias en tres partes: negocio, ahorro y gusto personal.\n4. Antes de cada inversión, pregúntate si te ayudará a vender más o a gastar menos.",
+      },
+      {
+        titulo: "Compra con cabeza",
+        texto:
+          'Ahorrar también es gastar mejor. Cada vez que quieras comprar algo, aplica la regla de las 48 horas: espera dos días antes de pagar. Si pasado ese tiempo todavía lo quieres y te alcanza sin tocar tus ahorros, adelante. Muchas veces descubrirás que el antojo desapareció. También compara precios en al menos tres lugares, revisa si puedes conseguirlo usado en buen estado y pregúntate cuántas veces lo vas a usar. Si compras por internet, hazlo siempre con un adulto de confianza, en sitios conocidos y sin dar datos personales en páginas extrañas. Cuidado con las ofertas de "solo por hoy" en TikTok o Instagram: están diseñadas para que compres apurado y sin pensar.\n\nLucía, de Asunción, quería unas zapatillas que vio en un video de TikTok. Decidió probar la regla de las 48 horas. Mientras esperaba, comparó precios con su hermana mayor y encontró un modelo parecido en una tienda del centro por casi la mitad. La diferencia la puso en su fondo para comprar una lámpara de luz para las fotos de los aretes que vende. Hoy sus fotos se ven mucho mejor y vende más.',
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Haz una lista de tres cosas que quieres comprar en este momento.\n2. Aplica la regla de las 48 horas a cada una antes de decidir.\n3. Compara el precio de la que sigas queriendo en al menos tres lugares.\n4. Si encuentras un precio menor, guarda la diferencia en tu alcancía.",
+      },
+      {
+        titulo: "Haz crecer tu ahorro",
+        texto:
+          "Cuando ya tienes el hábito de ahorrar, el siguiente paso es hacer que tu dinero crezca. Para alguien de tu edad, la forma más segura de lograrlo es aumentar tus ingresos y aprender. Puedes ofrecer un servicio extra, como envolver regalos o hacer diseños personalizados, o vender en nuevos lugares, siempre con permiso de tu familia. Algunas cuentas juveniles pagan un pequeño interés por mantener tu dinero guardado; pregúntale a un adulto de confianza cómo funciona en tu país. Y recuerda que la mejor inversión eres tú: un curso, un libro o una herramienta que te enseñe algo nuevo puede multiplicar lo que ganas. Desconfía siempre de quien te prometa ganancias gigantes en poco tiempo.\n\nGabriel, de San José, hacía videos cortos para negocios de su barrio. Usó parte de sus ahorros para tomar un curso en línea de edición, supervisado por su mamá. En pocas semanas aprendió a poner subtítulos y música sin derechos de autor. Con eso pudo cobrar un poco más por cada video y ofrecer paquetes mensuales a la panadería y a la peluquería de su cuadra. Sus ingresos casi se duplicaron, y siguió guardando su porcentaje fijo cada mes.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Escribe una habilidad nueva que te ayudaría a ganar más con tu negocio.\n2. Busca un curso, tutorial o libro gratuito o barato sobre esa habilidad.\n3. Piensa en un servicio extra que podrías ofrecer a tus clientes actuales.\n4. Pregúntale a un adulto de confianza si existen cuentas juveniles que paguen interés.",
       },
     ],
     cierre:
-      "Abre hoy tu cuenta de ahorro o tu alcancía y guarda la primera moneda.",
+      "Ahora ya sabes que ahorrar no depende de cuánto ganas, sino de lo que haces con cada peso que llega a tus manos. Págate primero, separa el dinero del negocio, cuida los gastos hormiga, ponle fecha a tus metas, guarda tu dinero en un lugar seguro, reinvierte con cabeza, compra sin apuro y aprende para ganar más. Cada pequeño paso suma, y el tiempo trabaja a tu favor. Tu primer millón empieza con una moneda.\n\nTu reto: esta semana separa el 10 por ciento de todo lo que recibas, anota cada gasto durante siete días y escribe tu primera meta con fecha en la puerta de tu cuarto.",
   },
   {
     clave: "finanzas-cuentas",
@@ -2105,31 +2173,99 @@ export const ebooksEjemplo: EbookEjemplo[] = [
     subtitulo: "Ingresos, gastos y ganancias sin enredos",
     autor: "Laura Números",
     introduccion:
-      "Saber cuánto ganas de verdad es lo que separa un pasatiempo de un negocio. Las cuentas pueden ser fáciles.",
+      "Cuando empecé a vender brownies en mi colegio, pensaba que me estaba yendo increíble. Cada día llegaba a casa con los bolsillos llenos de monedas y me sentía la reina de los negocios. Hasta que mi papá me preguntó cuánto había gastado en harina, chocolate, huevos y bolsitas. No tenía idea. Esa noche hicimos las cuentas juntos y descubrí que casi no ganaba nada: estaba trabajando muchísimo para quedarme con unas pocas monedas.\n\nEse día aprendí que vender no es lo mismo que ganar. Desde entonces anoto todo, y gracias a eso subí mis precios, cambié de proveedor y por fin vi ganancias de verdad. Este ebook te enseña a llevar las cuentas de tu negocio sin enredos ni palabras raras. Solo necesitas una libreta o una hoja de cálculo, unos minutos al día y ganas de saber la verdad sobre tu dinero.",
     capitulos: [
       {
         titulo: "Anota todo",
         texto:
-          "Usa una hoja de cálculo o una libreta: fecha, qué vendiste o compraste y cuánto. Hazlo el mismo día.",
+          'La base de unas buenas cuentas es muy simple: anotar cada movimiento de dinero el mismo día que pasa. Cada vez que vendas algo, escribe la fecha, qué vendiste, a quién y cuánto te pagaron. Cada vez que compres algo para el negocio, anota la fecha, qué compraste y cuánto costó. Puedes usar una libreta con dos columnas, "Entra" y "Sale", o una hoja de cálculo en el celular. Lo importante no es la herramienta, sino la constancia. Si dejas pasar varios días, se te olvidan detalles y las cuentas ya no cuadran. Guarda también los recibos o tómales una foto, así tienes cómo comprobar cada gasto si te surge una duda.\n\nIsabella, de Cali, vendía postres en vasito y anotaba sus ventas solo cuando se acordaba. Al final del mes no sabía si había ganado o perdido. Decidió ponerse una alarma en el celular todos los días a las ocho de la noche con el mensaje "Cuentas". En cinco minutos pasaba todo a su libreta. En dos semanas descubrió que vendía el doble los viernes, así que empezó a preparar más ese día y dejó de botar postres los lunes.',
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Consigue una libreta o crea una hoja de cálculo con las columnas fecha, concepto, entra y sale.\n2. Anota todas las ventas y compras que recuerdes de esta semana.\n3. Pon una alarma diaria para registrar tus movimientos antes de dormir.\n4. Guarda tus recibos en un sobre o tómales foto en una carpeta del celular.",
       },
       {
         titulo: "Ganancia no es lo que entra",
         texto:
-          "Lo que entra son ventas. La ganancia es lo que queda después de restar todos tus gastos.",
+          "Mucha gente confunde ventas con ganancia, y ese error hace que negocios que parecen buenos terminen cerrando. Las ventas son todo el dinero que entra. La ganancia es lo que te queda después de restar todos los gastos: materiales, empaques, transporte, datos del celular para publicar y hasta lo que se dañó o regalaste. La fórmula es fácil: ventas menos gastos igual a ganancia. Si vendiste 100.000 pesos y gastaste 70.000, tu ganancia real es de 30.000. Haz este cálculo también por producto: suma lo que te cuesta hacer una unidad y compáralo con su precio. Así sabrás exactamente cuánto ganas en cada venta y si tu precio está bien puesto.\n\nTomás, de Mendoza, vendía llaveros de resina y estaba feliz porque vendía mucho. Un día sumó el costo de cada llavero: resina, argolla, moldes que se gastaban y la bolsita. Descubrió que en los llaveros grandes casi no ganaba nada porque usaban el triple de resina. Subió un poco el precio de los grandes, dejó igual el de los pequeños y, vendiendo casi lo mismo, su ganancia mensual creció bastante.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Elige tu producto más vendido y anota todo lo que necesitas para hacer una unidad.\n2. Suma el costo de cada material para saber cuánto te cuesta esa unidad.\n3. Resta ese costo al precio de venta para conocer tu ganancia por unidad.\n4. Repite el cálculo con tus otros productos y marca el que menos te deja.",
       },
       {
         titulo: "Revisa cada mes",
         texto:
-          "Al final de cada mes suma ventas y gastos. Mira qué producto deja más y cuál deberías dejar de vender.",
+          "Anotar sirve de poco si nunca miras lo que escribiste. Por eso, elige un día fijo al final de cada mes para hacer tu revisión. Suma todas las ventas, suma todos los gastos y calcula tu ganancia. Luego hazte tres preguntas: ¿qué producto vendí más?, ¿cuál me dejó más ganancia? y ¿en qué gasté más de lo que pensaba? Compara con el mes anterior para ver si vas mejorando. Esta revisión te ayuda a tomar decisiones con datos y no por intuición: qué producto empujar, cuál dejar de hacer y qué gasto recortar. Si te cuesta entender algún número, pídele a un adulto de confianza que lo revise contigo.\n\nRenata, de Puebla, vendía tres tipos de jabones artesanales. Cada último domingo del mes se sentaba con su mamá a sumar todo. En la revisión de marzo notó que el jabón de avena se vendía poco y además sus ingredientes eran los más caros. Decidió hacerlo solo por pedido y usar ese tiempo en el de lavanda, que era el favorito de sus clientas. Al mes siguiente vendió más y gastó menos en ingredientes que se le vencían.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Marca en tu calendario un día fijo al final de cada mes para revisar tus cuentas.\n2. Suma las ventas y los gastos del último mes y calcula tu ganancia.\n3. Responde por escrito qué producto vendiste más y cuál te dejó más ganancia.\n4. Anota una decisión concreta para el próximo mes basada en esos números.",
       },
       {
         titulo: "Un fondo para emergencias",
         texto:
-          "Guarda una parte de la ganancia para imprevistos. Así un mes malo no acaba con tu negocio.",
+          'En todo negocio pasan cosas inesperadas: se daña una herramienta, sube el precio de un material, te enfermas una semana o llega un mes de pocas ventas, como las vacaciones. Si gastas toda tu ganancia apenas la recibes, cualquier imprevisto puede obligarte a parar. Por eso conviene tener un fondo de emergencias, es decir, dinero guardado solo para esos momentos. Una buena regla es separar el 10 por ciento de la ganancia de cada mes hasta juntar lo que gastas en un mes normal de materiales. Guárdalo aparte, en un sobre cerrado o en una cuenta juvenil abierta con un adulto de confianza, y no lo toques para gustos ni antojos.\n\nEmiliano, de Valparaíso, arreglaba bicicletas en el garaje de su casa. Cada mes guardaba una parte de lo que ganaba en una lata con la palabra "Emergencias". En invierno casi nadie usaba bicicleta y sus clientes bajaron mucho. Gracias a su fondo pudo seguir comprando repuestos y hasta aprovechó el tiempo libre para aprender a arreglar frenos de disco. Cuando volvió el calor, tenía un servicio nuevo y clientes esperándolo.',
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Calcula cuánto gastas en un mes normal en materiales y gastos del negocio.\n2. Escribe esa cantidad como la meta de tu fondo de emergencias.\n3. Consigue un sobre, lata o cuenta separada solo para ese fondo.\n4. Separa el 10 por ciento de tu próxima ganancia y guárdalo ahí.",
+      },
+      {
+        titulo: "Ponle precio con números",
+        texto:
+          "Muchos emprendedores jóvenes ponen el precio mirando lo que cobran otros o adivinando lo que la gente pagaría. Eso es un riesgo, porque puedes terminar vendiendo por debajo de lo que te cuesta. Un precio bien hecho tiene tres partes: el costo de los materiales, el valor de tu tiempo y la ganancia que quieres. Primero calcula cuánto te cuesta una unidad. Luego piensa cuánto tiempo te toma hacerla y dale un valor a esa hora. Finalmente suma un margen de ganancia, por ejemplo un 30 o 50 por ciento. Después de calcularlo, compáralo con lo que cobran otros: si estás muy por encima, busca bajar costos; si estás muy por debajo, quizá puedes cobrar más.\n\nJulián, de Barranquilla, hacía camisetas pintadas a mano y cobraba lo mismo que una tienda del centro. Un día calculó todo: camiseta, pinturas y las dos horas que tardaba en cada diseño. Se dio cuenta de que prácticamente regalaba su trabajo. Subió el precio y explicó en Instagram que cada camiseta era única y pintada a mano. Algunos clientes se fueron, pero otros valoraron más su trabajo y ganó más vendiendo menos.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Calcula el costo de materiales de uno de tus productos.\n2. Mide cuánto tiempo tardas en hacerlo y ponle un valor a tu hora.\n3. Suma costo, tiempo y un margen de ganancia para obtener tu precio ideal.\n4. Compara ese precio con el que cobras hoy y decide si debes ajustarlo.",
+      },
+      {
+        titulo: "Controla tu inventario",
+        texto:
+          "El inventario es todo lo que tienes guardado para tu negocio: materiales, productos terminados y empaques. Es como la despensa de tu casa: si no sabes qué hay, terminas comprando de más o quedándote sin lo que necesitas justo cuando llega un pedido. Haz una lista simple con cada cosa, cuánto tienes y cuándo la compraste. Actualízala cada vez que compres o uses algo. Ponte un número mínimo para cada material: cuando llegues a él, es momento de volver a comprar. Así evitas quedarte sin material, no gastas en cosas que ya tenías y cuidas los productos que se vencen o se dañan con el tiempo, usando primero lo más antiguo.\n\nAntonella, de Córdoba, hacía velas aromáticas y siempre compraba esencias nuevas porque le gustaban. Un día ordenó su caja y encontró doce frascos, varios sin abrir y uno ya pasado. Hizo una lista en su cuaderno con cada material y su cantidad mínima. Desde entonces solo compra cuando llega a ese número. En dos meses gastó mucho menos en materiales y nunca más tuvo que rechazar un pedido por falta de cera.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Saca todos los materiales y productos de tu negocio y cuéntalos.\n2. Anótalos en una lista con la cantidad y la fecha de compra.\n3. Escribe al lado de cada material la cantidad mínima antes de volver a comprar.\n4. Ordena tu espacio para usar primero lo que compraste hace más tiempo.",
+      },
+      {
+        titulo: "Cobra y paga a tiempo",
+        texto:
+          "Vender fiado, es decir, entregar ahora y cobrar después, parece una forma amable de conseguir clientes, pero es una de las causas más comunes de que un negocio pequeño se quede sin dinero. Si decides fiar, hazlo solo con personas de confianza, por montos pequeños y anotándolo todo: nombre, qué se llevó, cuánto debe y para cuándo pagará. Revisa esa lista cada semana y recuerda los pagos con amabilidad por WhatsApp. Lo mejor es pedir el pago al entregar o un adelanto en los pedidos grandes. Y si recibes pagos por transferencia o apps, hazlo siempre con un adulto de confianza que revise contigo las cuentas. Recuerda también pagar a tiempo lo que tú debes, porque cumplir te da buena reputación.\n\nMariana, de Arequipa, vendía empanadas a sus compañeros y les fiaba a todos. A fin de mes le debían casi la mitad de sus ventas y no le alcanzaba para comprar harina. Con ayuda de su hermano mayor hizo una lista de deudores y una regla nueva: pago al recibir, y para pedidos grandes, la mitad por adelantado. Cobró casi todo lo pendiente y nunca más se quedó sin ingredientes.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Escribe la lista de todas las personas que te deben dinero y cuánto.\n2. Envía un recordatorio amable a cada una con una fecha de pago.\n3. Decide tu regla de cobro: pago al recibir o adelanto en pedidos grandes.\n4. Revisa con un adulto de confianza cualquier pago que recibas por transferencia.",
+      },
+      {
+        titulo: "Planea el próximo mes",
+        texto:
+          "Llevar cuentas no es solo mirar hacia atrás: también te permite planear lo que viene. A eso se le llama presupuesto, que es como un mapa de tu dinero para el próximo mes. Mira tus números de los últimos meses y estima cuánto vas a vender. Luego anota cuánto necesitas gastar en materiales, empaques y otros gastos, cuánto vas a guardar para emergencias y cuánto te pagarás a ti. Ten en cuenta las fechas especiales, como el Día de la Madre o el regreso a clases, porque las ventas pueden subir o bajar. Al final del mes, compara tu plan con lo que pasó de verdad y ajusta el siguiente.\n\nFelipe, de Santa Cruz, vendía cuadernos decorados. Antes compraba material sin pensar y algunos meses se quedaba sin dinero. Con su tía armó un presupuesto sencillo en una hoja de cálculo para febrero, sabiendo que el regreso a clases traería más ventas. Compró material extra con anticipación y a buen precio. Ese mes vendió el triple y, como lo había planeado, guardó una parte para los meses más tranquilos del año.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Revisa tus ventas de los últimos meses y calcula un promedio.\n2. Estima cuánto vas a vender el próximo mes y anota si hay fechas especiales.\n3. Escribe cuánto vas a gastar, ahorrar y pagarte a ti mismo.\n4. Al final del mes compara tu plan con la realidad y ajusta el siguiente.",
       },
     ],
     cierre:
-      "Crea hoy tu hoja de cuentas y anota tus movimientos de esta semana.",
+      "Ahora tienes todo para manejar tu negocio con números claros: anotar cada movimiento, entender que la ganancia es lo que queda, revisar cada mes, guardar para emergencias, poner precios con cabeza, cuidar tu inventario, cobrar a tiempo y planear el mes que viene. Las cuentas no son aburridas cuando te muestran cómo ganar más y trabajar mejor. Con unos minutos al día vas a saber siempre dónde está tu dinero y hacia dónde va.\n\nTu reto: crea hoy tu hoja de cuentas, anota todos tus movimientos de esta semana y el domingo calcula cuánto ganaste de verdad con tu producto más vendido.",
   },
   {
     clave: "arte-ilustracion",
@@ -2138,31 +2274,99 @@ export const ebooksEjemplo: EbookEjemplo[] = [
     subtitulo: "De tu cuaderno a tus primeros clientes",
     autor: "Coco Trazos",
     introduccion:
-      "Tus dibujos pueden convertirse en stickers, afiches y encargos. Aquí te cuento cómo empezar a venderlos.",
+      "Mi primer cliente fue mi primo. Me pagó por dibujar a su perro en una hoja de cuaderno, y yo sentí que había ganado la lotería. Hasta ese día pensaba que dibujar era solo un pasatiempo para llenar las márgenes de las tareas. Después vinieron los stickers que vendía en el recreo, los retratos para cumpleaños y, con el tiempo, una pequeña tienda en línea que me ayudaba a pagar mis propios materiales. Me equivoqué muchas veces: regalé mi trabajo, acepté encargos imposibles y cobré tan poco que perdía plata.\n\nEste ebook reúne todo lo que aprendí en ese camino. Vas a descubrir cómo encontrar tu estilo, qué productos hacer con tus dibujos, cómo mostrarte en redes y cómo cobrar sin miedo. También vas a conocer a chicos y chicas que ya lo están logrando. Ten tu cuaderno de bocetos cerca: cada capítulo termina con tareas para hacer hoy.",
     capitulos: [
       {
         titulo: "Encuentra tu estilo",
         texto:
-          "Dibuja mucho y fíjate en lo que se repite: colores, trazos, temas. Eso que se repite es tu estilo.",
+          "Tu estilo no se inventa de un día para otro: se descubre dibujando mucho. Llena páginas enteras sin preocuparte si quedan bonitas y, después de unas semanas, revísalas con calma. Fíjate en lo que se repite: quizás siempre usas colores pastel, trazos gruesos, ojos grandes o animales con caras graciosas. Eso que aparece una y otra vez es tu firma. Está bien inspirarte en artistas que admiras, pero no copies sus dibujos. Toma una sola cosa de cada uno, como la forma de sombrear o de usar el color, y mézclala con lo tuyo. Así nace algo que nadie más puede vender.\n\nValentina, de Guadalajara, tenía catorce años y dibujaba de todo: paisajes, personas, robots. Sus dibujos eran buenos, pero no se reconocían como suyos. Un día juntó todos sus cuadernos y notó que sus mejores páginas tenían gatos con expresiones exageradas y colores muy brillantes. Decidió dibujar solo eso durante un mes. Cuando publicó la serie en Instagram, sus compañeros empezaron a decir que esos eran los gatos de Valentina. Ese reconocimiento fue el inicio de su colección de stickers.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Junta tus últimos veinte dibujos y ponlos todos sobre una mesa o el piso.\n2. Anota tres cosas que se repiten en ellos: colores, temas o tipo de trazo.\n3. Elige el tema que más disfrutas y dibújalo cinco veces de formas distintas.\n4. Escribe en una frase cómo describirías tu estilo a alguien que no te conoce.",
       },
       {
         titulo: "Productos con tu arte",
         texto:
-          "Empieza con stickers y postales: son baratos de imprimir y fáciles de enviar. Luego pasa a afiches y camisetas.",
+          "Un mismo dibujo puede venderse de muchas formas. Lo más fácil para empezar son los stickers y las postales: cuestan poco de imprimir, pesan casi nada y se envían en un sobre. También puedes hacer separadores de libros, llaveros de acrílico o pequeños afiches. Cuando ya tengas clientes que repiten, piensa en camisetas, bolsas de tela o fundas de celular, que dejan más ganancia pero necesitan más inversión. La regla es simple: prueba primero con pocas unidades, mira qué se vende y solo después imprime más. Así no terminas con cajas llenas de productos que nadie pidió.\n\nMatías, de Rosario, dibujaba personajes de fantasía en su tableta. Con ayuda de su mamá, mandó a imprimir una hoja de stickers con seis diseños, apenas treinta hojas en total. Las ofreció a sus amigos y en el grupo de WhatsApp de su curso. En dos semanas se acabaron, y notó que dos de los seis personajes eran los favoritos de todos. Con esa información imprimió una segunda tanda solo con esos dos y agregó separadores. Vendió el doble que la primera vez.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Haz una lista de cinco productos donde podría ir tu arte.\n2. Pregunta en una imprenta de tu barrio cuánto cuesta imprimir pocas unidades de dos de ellos.\n3. Elige tus tres mejores dibujos para tu primera prueba.\n4. Pídele a un adulto de confianza que te acompañe a hacer el primer pedido y a revisar los costos.",
       },
       {
         titulo: "Muestra tu proceso",
         texto:
-          "Publica videos dibujando. La gente se enamora del proceso y quiere tener una pieza tuya.",
+          "A la gente le encanta ver cómo una hoja en blanco se convierte en un dibujo terminado. Por eso, mostrar tu proceso es una de las mejores formas de conseguir seguidores y compradores. Graba videos cortos con tu celular apoyado en unos libros o en un soporte sencillo, enfocando solo tus manos y la hoja. Acelera el video para que dure menos de un minuto y agrega música tranquila. También funcionan las fotos de antes y después, o un carrusel con los pasos. Cuando alguien ve el tiempo y el cariño que pones en cada pieza, entiende por qué vale lo que cobras.\n\nSofía, de Cusco, dibujaba flores con acuarela y casi nadie veía sus publicaciones. Su prima le sugirió grabar el momento en que el agua mezclaba los colores. Sofía subió a TikTok un video de treinta segundos pintando un girasol, y al día siguiente tenía cientos de visitas y varios mensajes preguntando si vendía esa lámina. Desde entonces graba casi todo lo que pinta. Por seguridad, nunca muestra su cara, su uniforme ni detalles de su casa.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Busca un lugar con buena luz natural y prepara un soporte para tu celular.\n2. Graba el proceso completo de un dibujo pequeño, de principio a fin.\n3. Edita el video para que dure menos de un minuto y publícalo con una descripción corta.\n4. Revisa que no se vea tu dirección, tu colegio ni datos personales antes de subirlo.",
       },
       {
         titulo: "Acepta encargos",
         texto:
-          "Ofrece retratos o ilustraciones personalizadas. Define precio, tiempo de entrega y número de cambios antes de empezar.",
+          "Los encargos son dibujos hechos a pedido: retratos de mascotas, ilustraciones para un regalo o el dibujo de una familia. Pueden ser muy buenos para tu bolsillo, pero solo si pones reglas claras antes de empezar. Acuerda por escrito, aunque sea en un mensaje, cuatro cosas: el precio, la fecha de entrega, cuántos cambios incluye y cómo se paga. Pide la mitad del pago por adelantado y la otra mitad al entregar. Así te proteges si el cliente cambia de idea. Y si alguien te pide algo que no sabes hacer o que no te gusta, está bien decir que no con amabilidad.\n\nDiego, de Quito, aceptó su primer encargo sin acordar nada: el retrato de dos perros para una vecina. Ella le pidió cambios seis veces y al final le pagó menos de lo que él esperaba. Aprendió la lección. Desde entonces envía un mensaje con sus condiciones: dos cambios incluidos, entrega en una semana y la mitad del pago al inicio. Su papá revisa con él cada pago que recibe. Ahora sus clientes saben qué esperar y él dibuja mucho más tranquilo.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Escribe tus condiciones de encargo: precio, tiempo de entrega, cambios incluidos y forma de pago.\n2. Haz un ejemplo de encargo para mostrar, como el retrato de la mascota de un familiar.\n3. Comparte tus condiciones con un adulto de confianza para que te ayude a revisarlas.\n4. Publica que estás tomando encargos y anota cada pedido en tu cuaderno.",
+      },
+      {
+        titulo: "Ponle precio a tu arte",
+        texto:
+          "Muchos artistas jóvenes cobran muy poco porque sienten vergüenza o creen que su trabajo no vale tanto. Pero si cobras de menos, te cansas rápido y terminas dejando de dibujar. Para poner un buen precio, suma tres cosas: lo que gastaste en materiales o impresión, el tiempo que te tomó y una ganancia. Para tu tiempo, decide cuánto quieres ganar por hora, aunque sea una cantidad pequeña al principio. Luego mira cuánto cobran otros artistas de tu nivel cerca de ti. No tienes que ser el más barato; tienes que ofrecer algo que la gente quiera, recuerde y valore de verdad.\n\nIsabela, de Bogotá, vendía sus retratos a un precio tan bajo que apenas le alcanzaba para reponer sus marcadores. Un día cronometró cuánto se demoraba en cada retrato y descubrió que eran casi tres horas. Hizo la cuenta junto con su mamá y subió el precio al doble. Tenía miedo de perder clientes, pero pasó lo contrario: la gente siguió pidiendo y ella pudo comprar papel de mejor calidad. Ahora revisa sus precios cada tres meses, con calma y sin miedo.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Anota cuánto gastas en materiales para uno de tus productos o dibujos.\n2. Mide con un reloj cuánto tiempo te toma hacerlo.\n3. Suma materiales, tiempo y una ganancia para calcular tu precio.\n4. Compara tu precio con el de otros dos artistas y ajústalo si hace falta.",
+      },
+      {
+        titulo: "Tu vitrina en redes",
+        texto:
+          "Tu perfil en redes sociales es como la vitrina de una tienda: en pocos segundos alguien decide si se queda o se va. Usa una foto de perfil que muestre uno de tus dibujos o un logo sencillo, no una selfie. En la descripción explica en una línea qué haces y cómo pueden comprarte. Publica con frecuencia, aunque sea dos o tres veces por semana, y mantén una misma paleta de colores para que tu perfil se vea ordenado. Responde los comentarios con amabilidad. Y recuerda: pide a un adulto de confianza que te ayude con la configuración de privacidad y con los pagos en línea.\n\nTomás, de Montevideo, tenía una cuenta de Instagram donde mezclaba fotos de sus amigos, memes y sus dibujos. Nadie entendía que vendía ilustraciones. Con ayuda de su hermana mayor creó una cuenta solo para su arte, con un nombre fácil de recordar y una descripción clara. Fijó tres publicaciones arriba: su mejor dibujo, un video de proceso y su lista de precios. En un mes recibió sus primeros pedidos de personas que no conocía.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Crea o revisa una cuenta dedicada solo a tu arte, con un nombre fácil de recordar.\n2. Escribe una descripción de una línea que diga qué haces y cómo comprarte.\n3. Planea tres publicaciones para esta semana y anótalas en tu cuaderno.\n4. Revisa con un adulto de confianza la privacidad de tu cuenta y cómo recibirás los pagos.",
+      },
+      {
+        titulo: "Imprime y empaca con cuidado",
+        texto:
+          "Un dibujo precioso puede perder valor si llega doblado, manchado o con los colores apagados. Antes de imprimir una tanda grande, pide siempre una prueba y revisa que los colores se parezcan a los de tu pantalla o a tu original. Escanea tus dibujos en buena calidad o tómales foto con luz natural, sin sombras. Para empacar, usa sobres firmes, un cartón delgado detrás de las láminas y una bolsita transparente para protegerlas de la humedad. Si usas tijeras, cúter o pegamento para armar tus empaques, hazlo con calma, en una mesa estable y con un adulto cerca.\n\nCamilo, de Barranquilla, mandó a imprimir cincuenta postales sin pedir prueba. Cuando llegaron, el azul del mar se veía casi gris y tuvo que venderlas con descuento. La siguiente vez pidió una sola postal de muestra, ajustó los colores en su archivo y recién entonces imprimió toda la tanda. También empezó a meter cada postal en una bolsita con una nota de agradecimiento escrita a mano. Varios clientes subieron fotos del paquete a sus redes y lo recomendaron con sus amigos.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Escanea o fotografía tu mejor dibujo con buena luz y sin sombras.\n2. Pide una prueba de impresión antes de cualquier pedido grande.\n3. Arma un empaque de muestra con sobre, cartón y bolsita protectora.\n4. Escribe una nota corta de agradecimiento para incluir en cada pedido.",
+      },
+      {
+        titulo: "Protege tus dibujos",
+        texto:
+          "Cuando publicas tu arte en internet, alguien podría copiarlo o usarlo sin permiso. No puedes evitarlo del todo, pero sí puedes hacerlo más difícil. Sube tus imágenes en tamaño mediano, no en máxima calidad, y pon tu firma o el nombre de tu cuenta en una esquina donde no sea fácil de borrar. Guarda tus archivos originales y tus bocetos, porque demuestran que el dibujo es tuyo. Si descubres que alguien vende tu arte, no discutas en público: toma capturas de pantalla y cuéntaselo a un adulto de confianza para decidir juntos qué hacer.\n\nLucía, de Santiago, encontró uno de sus dibujos estampado en camisetas que vendía una cuenta desconocida. Se sintió muy mal y pensó en dejar de publicar. Su tío la ayudó a guardar pruebas, como sus bocetos y la fecha de su publicación original, y a reportar la cuenta en la red social. Pocos días después la publicación desapareció. Desde entonces Lucía firma todos sus dibujos y sube versiones más pequeñas, y sigue compartiendo su trabajo sin miedo y con más confianza que antes.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Diseña una firma sencilla o una marca con el nombre de tu cuenta.\n2. Agrega tu firma a tus próximas publicaciones en un lugar visible.\n3. Crea una carpeta para guardar tus originales, bocetos y fechas de publicación.\n4. Conversa con un adulto de confianza sobre qué harían si alguien copia tu arte.",
       },
     ],
     cierre:
-      "Elige tus tres mejores dibujos y conviértelos en stickers este mes.",
+      "Ya tienes un mapa completo para vender tus ilustraciones: un estilo que te distingue, productos fáciles de empezar, videos que enamoran, encargos con reglas claras, precios justos, una vitrina ordenada en redes, impresiones bien cuidadas y formas de proteger lo que creas. Nada de esto exige ser el mejor artista del mundo. Exige dibujar seguido, mostrar tu trabajo y aprender de cada cliente. Tu arte tiene valor, y mereces cobrar por él.\n\nTu reto: elige tus tres mejores dibujos, conviértelos en stickers o postales este mes y consigue tus primeras diez ventas. Celebra cada una anotándola en tu cuaderno de bocetos.",
   },
   {
     clave: "arte-manualidades",
@@ -2171,31 +2375,99 @@ export const ebooksEjemplo: EbookEjemplo[] = [
     subtitulo: "Haz con tus manos un negocio bonito",
     autor: "Maru Hilos",
     introduccion:
-      "Velas, aretes, macramé o cerámica: lo hecho a mano tiene un valor especial. Aprende a convertirlo en negocio.",
+      "Todo empezó con una vela que hice para el cumpleaños de mi abuela. Usé un frasco de mermelada vacío, cera que compré en la ferretería y un poco de canela. A ella le encantó, y a la semana siguiente dos de sus amigas me preguntaron si podía hacerles una. Así, casi sin darme cuenta, tenía mi primer negocio. Después vinieron los aretes de arcilla, las pulseras de macramé y los puestos en ferias del barrio. También vinieron los errores: materiales desperdiciados, piezas mal terminadas y noches enteras haciendo pedidos a última hora.\n\nEn este ebook te cuento todo lo que aprendí para que tu camino sea más fácil. Vas a ver cómo elegir tu producto, cómo producir sin estrés, cómo vender en persona y en redes, y cómo cuidar cada detalle. Además conocerás a jóvenes que ya viven su propia historia. Ten a mano tus materiales: cada capítulo termina con tareas concretas.",
     capitulos: [
       {
         titulo: "Elige tu producto estrella",
         texto:
-          "Concéntrate en una sola manualidad al principio y hazla muy bien. Después agregas más.",
+          "Cuando empiezas, es tentador hacer de todo: velas, aretes, llaveros, jabones y bolsos. Pero si haces muchas cosas a la vez, ninguna te queda realmente bien y gastas más en materiales. Lo mejor es elegir un solo producto estrella y dominarlo. Para escogerlo, piensa en tres preguntas: ¿qué disfrutas hacer?, ¿qué te sale bonito sin demasiado esfuerzo? y ¿qué compraría la gente que tienes cerca? El producto ideal está donde las tres respuestas coinciden. Cuando ya lo hagas con los ojos cerrados y se venda solo, recién ahí agregas un segundo producto.\n\nRenata, de Puebla, hacía aretes, pulseras, velas y cuadros pequeños. Vendía un poco de todo, pero nada de forma constante. Un día revisó sus ventas del último mes y vio que los aretes de arcilla con forma de frutas eran lo único que la gente volvía a pedir. Decidió concentrarse solo en ellos durante tres meses. Mejoró la forma, los colores y el acabado, y empezó a recibir pedidos de compañeras de otros cursos. Hoy esos aretes son su marca y todos la reconocen por ellos.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Escribe una lista de todas las manualidades que sabes hacer.\n2. Marca cuáles disfrutas, cuáles te salen bonitas y cuáles crees que la gente compraría.\n3. Elige la que tenga las tres marcas como tu producto estrella.\n4. Haz una pieza de prueba hoy y muéstrasela a tres personas para escuchar su opinión.",
       },
       {
         titulo: "Produce en tandas",
         texto:
-          "Hacer varias piezas a la vez te ahorra tiempo y materiales. Organiza tu espacio como una pequeña fábrica.",
+          "Hacer una pieza a la vez parece más fácil, pero te quita mucho tiempo. Cada vez que sacas los materiales, preparas la mesa y luego limpias, pierdes minutos valiosos. Por eso conviene producir en tandas: haces varias piezas al mismo tiempo, paso por paso. Por ejemplo, primero cortas todos los hilos, luego haces todos los nudos y al final pones todos los cierres. Organiza tu espacio como una pequeña fábrica, con cajas o frascos para cada material y un lugar fijo para lo terminado. Si trabajas con cera caliente, pegamento fuerte o herramientas filosas, hazlo con un adulto cerca y en un lugar ventilado.\n\nJoaquín, de Córdoba, hacía velas aromáticas y se demoraba una tarde entera en terminar tres. Su abuela, que había trabajado en una panadería, le sugirió preparar todo como si fuera una receta grande. Joaquín preparó los frascos y las mechas de una vez, derritió la cera para diez velas con la ayuda de ella y las dejó enfriar juntas. En el mismo tiempo que antes hacía tres, ahora termina diez, y gasta menos cera porque casi no desperdicia.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Escribe todos los pasos que sigues para hacer tu producto estrella.\n2. Busca cajas o frascos para separar cada material en tu mesa de trabajo.\n3. Haz una tanda de cinco piezas siguiendo los pasos uno por uno para todas.\n4. Anota cuánto tiempo te tomó y compáralo con hacerlas de a una.",
       },
       {
         titulo: "Ferias y mercados",
         texto:
-          "Participa en ferias de emprendimiento. Ahí conoces clientes en persona y otros creadores.",
+          "Las ferias de emprendimiento son una gran oportunidad para vender en persona, conocer a tus clientes y hacer amigos que también crean. Busca ferias en tu colegio, en la municipalidad, en centros culturales o en tu barrio. Antes de ir, prepara suficientes piezas, un mantel bonito, carteles con precios claros y algo de cambio en monedas. Lleva una forma de pago sencilla y acuerda con un adulto de confianza cómo manejarás el dinero. Siempre ve acompañado, sobre todo si la feria es lejos o con gente que no conoces. Y aprovecha: pregunta a cada cliente qué le gustó y por qué.\n\nAntonella, de Lima, hacía bolsos tejidos y nunca había vendido fuera de su familia. Su profesora le contó sobre una feria juvenil en un parque cercano. Fue con su papá, armó una mesa con un mantel de colores y colgó sus bolsos en un perchero que hicieron juntos. Vendió doce bolsos en un día y repartió tarjetas con su cuenta de Instagram. Lo más valioso fue que dos tiendas de la zona le pidieron precios para comprarle al por mayor.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Busca tres ferias o mercados de emprendimiento cerca de donde vives.\n2. Haz una lista de lo que necesitas llevar: piezas, mantel, carteles, cambio y bolsas.\n3. Diseña un cartel con tus precios escritos de forma clara y bonita.\n4. Habla con un adulto de confianza para que te acompañe a la primera feria.",
       },
       {
         titulo: "Cuida los detalles",
         texto:
-          "Una tarjeta escrita a mano o un empaque bonito hacen que tu cliente recuerde tu marca.",
+          "Lo hecho a mano se distingue por los detalles. Un borde bien terminado, un hilo sin puntas sueltas o un empaque bonito hacen que tu cliente sienta que compró algo especial. Revisa cada pieza antes de entregarla, como si fueras tu cliente más exigente. Si algo no quedó bien, mejor arréglalo o guárdalo para práctica. Luego piensa en la experiencia completa: una bolsita de papel, una cinta de color, una etiqueta con tu nombre y una tarjeta escrita a mano que diga gracias. Estos detalles cuestan poco, pero hacen que la gente te recuerde, te recomiende y vuelva a comprarte.\n\nMartina, de Asunción, vendía pulseras de macramé en bolsitas plásticas sin ninguna etiqueta. Sus clientes estaban contentos, pero casi nadie la recomendaba porque no recordaban su nombre. Con ayuda de su hermana diseñó una tarjeta pequeña con su logo y empezó a escribir a mano un mensaje distinto en cada pedido. También cambió las bolsitas por sobres de papel kraft. Al poco tiempo, varias clientas subieron fotos de sus paquetes a sus redes y le llegaron nuevos pedidos.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Revisa tus últimas tres piezas y anota cualquier detalle que podrías mejorar.\n2. Diseña una etiqueta o tarjeta sencilla con el nombre de tu marca.\n3. Prueba un empaque bonito con materiales que ya tienes en casa.\n4. Escribe tres mensajes cortos de agradecimiento para incluir en tus próximos pedidos.",
+      },
+      {
+        titulo: "Calcula tus costos y precios",
+        texto:
+          "Para saber si tu negocio realmente gana dinero, necesitas conocer cuánto te cuesta cada pieza. Anota el precio de todos tus materiales y divide para saber cuánto usas en una sola unidad: un poco de hilo, dos cuentas, un cierre y una bolsita. No olvides cosas pequeñas como el pegamento o la cinta. Después suma el valor de tu tiempo, porque tu trabajo también vale. Por último, agrega una ganancia. Si el precio final te parece muy alto, busca materiales más económicos o formas de producir más rápido, en lugar de cobrar menos de lo que cuesta.\n\nBruno, de Cochabamba, vendía llaveros de resina y sentía que trabajaba mucho pero nunca le alcanzaba la plata. Con su mamá hizo una tabla con el costo de cada material y descubrió que estaba cobrando casi lo mismo que gastaba. Subió un poco el precio, empezó a comprar la resina en mayor cantidad junto con otra emprendedora para que saliera más barata y dejó de regalar piezas con pequeños defectos. En dos meses, por fin tuvo ganancias reales para ahorrar.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Haz una lista de todos los materiales que usa tu producto estrella y su precio.\n2. Calcula cuánto cuesta el material de una sola pieza.\n3. Suma tu tiempo y una ganancia para encontrar un precio justo.\n4. Revisa tus cuentas con un adulto de confianza y guarda la tabla en tu cuaderno.",
+      },
+      {
+        titulo: "Fotos que venden",
+        texto:
+          "Cuando vendes por redes, la foto es lo primero y a veces lo único que el cliente ve. No necesitas una cámara profesional: tu celular alcanza si usas buena luz. Toma las fotos de día, cerca de una ventana, sin flash. Usa un fondo sencillo, como una cartulina blanca, una tela lisa o una mesa de madera, para que tu producto sea el protagonista. Muestra la pieza desde varios ángulos y en uso: un arete puesto, una vela encendida o un bolso colgado del hombro. Así la gente imagina cómo se vería con ella. Por seguridad, evita mostrar tu cara si no quieres, tu casa o tu uniforme.\n\nGabriela, de Caracas, tomaba fotos de sus jabones artesanales de noche, con la luz amarilla de su cuarto. Se veían oscuros y nadie preguntaba por ellos. Una amiga le enseñó a fotografiarlos cerca de la ventana sobre una tabla de madera, con unas hojas de menta alrededor. La diferencia fue enorme. Su siguiente publicación en Instagram recibió muchos más comentarios y vendió todo el lote en una semana.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Busca el lugar con mejor luz natural de tu casa.\n2. Prepara un fondo sencillo con cartulina, tela lisa o madera.\n3. Toma cinco fotos de tu producto desde ángulos distintos y una mostrándolo en uso.\n4. Elige las dos mejores y publícalas con una descripción corta y el precio.",
+      },
+      {
+        titulo: "Vende por redes y pedidos",
+        texto:
+          "Además de las ferias, puedes vender todos los días a través de WhatsApp, Instagram o TikTok. Crea una cuenta solo para tu emprendimiento y publica tus productos con precio, colores disponibles y tiempo de entrega. Usa un catálogo sencillo para que la gente elija sin tener que preguntar todo. Anota cada pedido en un cuaderno con el nombre del cliente, lo que pidió, cuánto pagó y cuándo entregas. Para los pagos en línea, pide ayuda a un adulto de confianza. Y si tienes que entregar en persona, hazlo en un lugar público, de día y siempre acompañado.\n\nEmiliano, de San José, hacía macetas pintadas a mano y solo vendía cuando alguien de su familia lo recomendaba. Decidió crear un catálogo en WhatsApp con fotos, precios y tiempos de entrega, y lo compartió con sus contactos. Para organizarse, anotaba cada pedido en una libreta y su mamá lo ayudaba a confirmar los pagos. Las entregas las hacían juntos en la entrada de un centro comercial. En poco tiempo tenía pedidos todas las semanas y clientes que nunca había visto antes.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Crea un catálogo con fotos, precios y tiempos de entrega de tus productos.\n2. Prepara un cuaderno de pedidos con columnas para cliente, producto, pago y fecha.\n3. Acuerda con un adulto de confianza cómo recibirás los pagos y harás las entregas.\n4. Comparte tu catálogo con diez contactos y pídeles que lo reenvíen.",
+      },
+      {
+        titulo: "Crece sin perder la magia",
+        texto:
+          "Cuando los pedidos aumentan, aparecen nuevos retos: falta de tiempo, cansancio y la tentación de hacer las cosas rápido y mal. Crecer está bien, pero sin perder lo que hace especial a tu producto. Pon un límite de pedidos por semana que puedas cumplir sin descuidar el colegio ni tu descanso. Cuando quieras lanzar algo nuevo, hazlo de a poco: una edición limitada o un color de temporada. Si necesitas ayuda, puedes enseñarle a un familiar o amigo a hacer los pasos más sencillos. Y guarda una parte de tus ganancias para comprar mejores materiales o herramientas.\n\nCatalina, de Valparaíso, hacía muñecos tejidos y llegó a tener tantos pedidos para Navidad que dejó de dormir bien. Se dio cuenta de que así no podía seguir. Con su papá decidió aceptar solo ocho pedidos por semana y abrir una lista de espera. También le enseñó a su hermano menor a rellenar los muñecos, y le pagaba una parte. Sus clientes respetaron la espera, y ella volvió a disfrutar de tejer cada pieza con calma y mucho cariño.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Calcula cuántas piezas puedes hacer en una semana sin descuidar tus estudios ni tu descanso.\n2. Decide un límite de pedidos semanal y escríbelo en tu catálogo.\n3. Piensa en un producto o color nuevo para lanzar como edición limitada.\n4. Separa una parte de tus ganancias para mejorar tus materiales.",
       },
     ],
     cierre:
-      "Haz hoy tres piezas de tu producto estrella y tómales fotos bonitas.",
+      "Ahora tienes todo para convertir tus manos en un negocio bonito: un producto estrella, una forma de producir en tandas, ferias para vender en persona, detalles que enamoran, precios que sí dejan ganancia, fotos que venden, pedidos bien organizados y un plan para crecer sin perder la magia. Lo hecho a mano tiene alma, y eso es justo lo que la gente busca. No esperes a tener la pieza perfecta: empieza hoy con lo que ya tienes.\n\nTu reto: haz hoy tres piezas de tu producto estrella, tómales fotos bonitas y publícalas esta semana para conseguir tus primeros cinco pedidos.",
   },
   {
     clave: "tecnologia-ia",
@@ -2204,31 +2476,99 @@ export const ebooksEjemplo: EbookEjemplo[] = [
     subtitulo: "Trabaja menos en lo repetitivo, más en lo importante",
     autor: "Sam Byte",
     introduccion:
-      "La inteligencia artificial es como tener un asistente que nunca se cansa. Te muestro cómo usarla en tu negocio.",
+      "La primera vez que usé una herramienta de IA para mi negocio fue casi por accidente. Tenía que escribir la descripción de veinte productos para mi tienda de stickers y ya llevaba dos noches sin dormir bien. Le pedí ayuda a un asistente de IA, y en diez minutos tenía borradores que pude ajustar con mi propio estilo. Ese día entendí algo importante: la IA no iba a hacer mi negocio por mí, pero sí podía quitarme de encima las tareas aburridas y repetitivas.\n\nEn este ebook te cuento cómo usar la inteligencia artificial como un ayudante que nunca se cansa. Vas a aprender a pedirle bien las cosas, a revisar lo que te responde, a cuidar tus datos y los de tus clientes, y a usarla para crear, organizarte y hasta ofrecer servicios. Cada capítulo trae la historia de un chico o una chica como tú y pasos cortos para probar hoy.",
     capitulos: [
       {
         titulo: "Ideas y textos",
         texto:
-          "Pídele ideas de nombres, descripciones de productos o publicaciones. Siempre revisa y ajusta con tu propia voz.",
+          "Cuando estás empezando, escribir puede quitarte muchísimo tiempo: el nombre del negocio, la descripción de cada producto, las publicaciones para Instagram o los mensajes de bienvenida. Una herramienta de IA te puede dar decenas de ideas en segundos para que no empieces con la hoja en blanco. El truco está en usarlas como borrador, no como texto final. Elige lo que te guste, cambia las palabras que no suenan a ti y agrega detalles que solo tú conoces, como de dónde sacas tus materiales o por qué empezaste. Tus clientes notan cuando un texto tiene corazón y cuando suena a robot.\n\nValentina, de Guadalajara, vende velas aromáticas hechas a mano. Llevaba semanas sin publicar porque no sabía qué escribir. Le pidió a un asistente de IA diez ideas de publicaciones para una semana y quince nombres para una nueva línea de velas de vainilla. De los nombres eligió uno, pero le cambió una palabra para que sonara más divertido. Con las publicaciones hizo lo mismo: las acortó y les puso su forma de hablar. Ese mes publicó todos los días y vendió el doble de velas que el anterior.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Elige un texto que te cueste escribir, como la descripción de tu producto estrella.\n2. Pídele a una herramienta de IA cinco versiones distintas de ese texto.\n3. Escoge la mejor y cámbiale al menos tres frases para que suene a ti.\n4. Léela en voz alta y publícala solo cuando te sientas orgulloso de ella.",
       },
       {
         titulo: "Pide bien",
         texto:
-          "Dile quién quieres que sea, qué hacer, para quién, qué no hacer y cómo quieres la respuesta. Un buen pedido trae una buena respuesta.",
+          'La IA responde según lo que le pides. Si escribes algo corto como "hazme un anuncio", vas a recibir algo genérico. Un buen pedido tiene cinco partes: quién quieres que sea (por ejemplo, un vendedor amable), qué tiene que hacer, para quién es, qué no debe hacer y cómo quieres la respuesta, como una lista o un texto de tres líneas. Mientras más claro seas, mejor será el resultado. Si la primera respuesta no te gusta, pídele que lo haga más corto, más divertido o más formal. Conversar varias veces con la herramienta es parte del proceso.\n\nMateo, de Lima, arregla bicicletas en el garaje de su casa. Su primer pedido a una herramienta de IA fue "escribe un anuncio de bicicletas", y el resultado no le sirvió para nada. Entonces probó otra vez: "Eres un mecánico joven y amable. Escribe un anuncio corto para vecinos de mi barrio que tienen bicicletas viejas. No uses palabras técnicas. Dame tres versiones de máximo cuarenta palabras". Las respuestas fueron mucho mejores. Eligió una, la imprimió y la pegó en la panadería del barrio. Esa semana le llegaron cuatro bicicletas para arreglar.',
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Copia en tu cuaderno las cinco partes de un buen pedido.\n2. Escribe un pedido para algo que necesites en tu negocio usando esas cinco partes.\n3. Compara la respuesta con la que obtienes si pides lo mismo en una sola frase corta.\n4. Guarda tu mejor pedido en una nota para volver a usarlo después.",
       },
       {
         titulo: "Atención al cliente",
         texto:
-          "Un asistente puede responder preguntas frecuentes a cualquier hora. Tú te quedas con las conversaciones importantes.",
+          "Muchos clientes hacen las mismas preguntas una y otra vez: cuánto cuesta, si haces envíos, cuánto tarda el pedido o cómo se paga. Responder todo a mano te quita horas que podrías usar para crear o estudiar. Con ayuda de la IA puedes preparar respuestas claras y amables para las preguntas frecuentes y guardarlas como respuestas rápidas en WhatsApp o Instagram. Algunos asistentes también pueden contestar mensajes a cualquier hora. Pero recuerda: las quejas, los pedidos especiales y las conversaciones delicadas siempre las atiendes tú, porque ahí se gana o se pierde la confianza de un cliente.\n\nSofía, de Santiago de Chile, vende pulseras personalizadas y recibía más de treinta mensajes al día. Anotó durante una semana todas las preguntas que le hacían y encontró que ocho se repetían casi siempre. Le pidió a una herramienta de IA que la ayudara a escribir respuestas cortas, cálidas y con emojis para esas ocho preguntas. Las revisó una por una, corrigió los precios y los tiempos de entrega, y las guardó como respuestas rápidas. Ahora contesta en segundos y tiene tiempo para hablar con calma con quienes piden diseños especiales.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Haz una lista con las cinco preguntas que más te hacen tus clientes.\n2. Pídele a una herramienta de IA respuestas cortas y amables para cada una.\n3. Revisa que los precios, horarios y datos sean correctos antes de guardarlas.\n4. Configura esas respuestas como respuestas rápidas en tu WhatsApp o Instagram.",
       },
       {
         titulo: "Úsala con cuidado",
         texto:
-          "No compartas datos personales de tus clientes y verifica la información. La IA ayuda, pero tú decides.",
+          'La IA es muy útil, pero no es un lugar seguro para guardar secretos. Nunca escribas en una herramienta de IA nombres completos, teléfonos, direcciones, fotos o datos de pago de tus clientes. Tampoco compartas tus contraseñas ni las de tu familia, ni datos personales tuyos como tu dirección o tu colegio. Si necesitas ayuda con un mensaje para un cliente, cambia su nombre por algo como "Cliente A". Además, lee los términos de cada herramienta y pregúntale a un adulto de confianza si la edad mínima te permite usarla.\n\nDiego, de Bogotá, hace diseños para camisetas por encargo. Un día quiso que la IA lo ayudara a organizar sus pedidos y estaba a punto de pegar la lista completa con nombres, teléfonos y direcciones de sus clientes. Su hermana mayor lo detuvo y le explicó que esa información no era suya para compartir. Diego cambió los nombres por números y quitó los teléfonos y direcciones. La herramienta lo ayudó igual a ordenar los pedidos por fecha, y sus clientes siguieron confiando en él sin saber que estuvo a punto de cometer un error.',
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          'Pasos para hoy:\n1. Escribe en tu cuaderno qué datos nunca vas a poner en una herramienta de IA.\n2. Revisa tus conversaciones anteriores con la IA y borra las que tengan datos personales.\n3. Practica cambiar nombres reales por códigos como "Cliente A" o "Pedido 3".\n4. Habla con un adulto de confianza sobre qué herramientas puedes usar según tu edad.',
+      },
+      {
+        titulo: "Revisa siempre lo que te da",
+        texto:
+          'La IA a veces se equivoca, y lo hace con tanta seguridad que parece que tiene razón. Puede inventar datos, sumar mal un precio, poner una fecha que no existe o decir algo que no es cierto sobre un producto. Por eso, todo lo que te dé es un borrador que tú debes revisar. Comprueba los números con una calculadora, busca la información importante en fuentes confiables y lee el texto completo antes de publicarlo. Si algo te suena raro, pregúntale a un adulto. Al final, tu nombre va en lo que publicas, no el de la herramienta.\n\nIsabella, de Montevideo, vende jabones naturales. Le pidió a una herramienta de IA que escribiera los beneficios de su jabón de avena, y el texto decía que curaba alergias de la piel. Le pareció demasiado y le preguntó a su tía, que es enfermera. Su tía le explicó que no podía prometer eso porque no era verdad y podía meterla en problemas. Isabella cambió el texto por algo honesto: "suave para la piel y con aroma natural". Sus clientas valoraron la sinceridad y siguieron comprando.',
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Toma un texto que te haya dado la IA y marca cada dato, número o promesa que contenga.\n2. Verifica cada uno con una calculadora, una fuente confiable o una persona que sepa.\n3. Borra cualquier promesa que no puedas cumplir o que no sea completamente cierta.\n4. Crea la regla de nunca publicar nada de la IA sin leerlo completo primero.",
+      },
+      {
+        titulo: "Imágenes y diseño con IA",
+        texto:
+          "Algunas herramientas de IA pueden ayudarte a crear ideas de logos, fondos para tus publicaciones o bocetos de empaques. También pueden quitar el fondo de la foto de un producto. Úsalas para inspirarte y para ahorrar tiempo, pero ten cuidado con dos cosas. La primera: las fotos de tus productos deben mostrar cómo son de verdad, porque si el cliente recibe algo distinto, perderás su confianza. La segunda: no pidas imágenes que copien el estilo de una marca conocida ni que usen la cara de otra persona, porque eso puede traerte problemas.\n\nAndrés, de Quito, empezó a vender salsas picantes que prepara con su abuela. Sin dinero para un diseñador, usó una herramienta de IA para generar veinte ideas de etiquetas. Ninguna le gustó del todo, pero tomó los colores de una, la forma de otra y el dibujo de un chile de una tercera. Luego dibujó su propia versión en el celular con ayuda de su primo. Para las fotos de las botellas usó luz natural de la ventana y la IA solo para quitar el fondo. Hoy su etiqueta es famosa en la feria del barrio.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Pídele a una herramienta de IA diez ideas de colores y estilos para tu marca.\n2. Elige los elementos que más te gusten y combínalos en un boceto propio.\n3. Toma una foto real de tu producto con buena luz y úsala tal como es.\n4. Revisa que ninguna imagen copie una marca conocida o use la cara de alguien.",
+      },
+      {
+        titulo: "Organiza tu semana con IA",
+        texto:
+          'Llevar un negocio mientras vas al colegio, haces tareas y tienes vida social no es fácil. La IA te puede ayudar a organizarte. Puedes contarle cuántas horas libres tienes y qué tareas necesitas hacer, y pedirle que te arme un horario realista. También puede convertir una lista desordenada de pendientes en pasos pequeños, recordarte qué priorizar o ayudarte a planear las publicaciones del mes. Eso sí, el plan lo ajustas tú: si te propone trabajar a medianoche o saltarte tus estudios, dile que no. Tu descanso, tu familia y el colegio van primero.\n\nLucía, de Asunción, hace galletas decoradas por encargo y sentía que nunca le alcanzaba el tiempo. Le escribió a una herramienta de IA: "Tengo dos horas libres de lunes a jueves y cuatro el sábado. Necesito hornear, decorar, tomar fotos, publicar y entregar pedidos. Hazme un horario semanal que no use los domingos". La herramienta le propuso un plan, y ella lo ajustó porque los martes tiene práctica de vóley. Pegó el horario en su cuarto y, por primera vez, terminó todos sus pedidos sin desvelarse.',
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Anota cuántas horas libres reales tienes cada día de la semana.\n2. Haz una lista de todas las tareas que tu negocio necesita cada semana.\n3. Pídele a una herramienta de IA un horario que respete tus horas y tus días de descanso.\n4. Ajusta el plan a tu vida real y pégalo en un lugar donde lo veas todos los días.",
+      },
+      {
+        titulo: "Ofrece servicios con IA",
+        texto:
+          "Cuando aprendes a usar bien la IA, eso también se puede convertir en un negocio. Hay pequeños comercios cerca de ti que necesitan ayuda con sus publicaciones, sus descripciones de productos o sus respuestas a clientes, y no tienen tiempo de aprender. Tú puedes ofrecerles ese servicio. Sé honesto: diles que usas herramientas de IA y que tú revisas todo antes de entregarlo. Pide siempre que el dueño apruebe los textos antes de publicarlos, y nunca le pidas sus contraseñas. Y para hablar de pagos o firmar acuerdos con clientes, involucra siempre a un adulto de confianza.\n\nTomás, de Córdoba, en Argentina, notó que la verdulería de su barrio tenía un Instagram casi abandonado. Le propuso al dueño escribir y programar publicaciones semanales con ayuda de la IA y fotos que él mismo tomaría. Antes de cerrar el trato, su mamá lo acompañó a la reunión para acordar el precio y escribir en una hoja qué incluía el servicio. El dueño le daba acceso desde su propio celular, sin compartir contraseñas. A los dos meses, la verdulería tenía más seguidores y Tomás ya tenía un segundo cliente.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Haz una lista de tres negocios cercanos que podrían necesitar ayuda con sus textos o redes.\n2. Prepara un ejemplo gratis de tres publicaciones para mostrar lo que sabes hacer.\n3. Habla con un adulto de confianza sobre cuánto cobrar y cómo acordar el servicio.\n4. Visita a uno de esos negocios acompañado y ofrécele tu servicio con honestidad.",
       },
     ],
     cierre:
-      "Elige una tarea que repites cada semana y prueba hacerla hoy con ayuda de la IA.",
+      "Ahora sabes usar la IA como una ayudante de verdad: para escribir ideas y textos, pedir con claridad, atender mejor a tus clientes, crear imágenes, organizar tu semana y hasta ofrecer servicios. También aprendiste lo más importante: cuidar tus datos y los de los demás, revisar todo lo que te da y dejar que tú tomes las decisiones. La IA no reemplaza tu creatividad ni tu esfuerzo; los multiplica.\n\nTu reto: elige una tarea que repites cada semana en tu negocio, hazla hoy con ayuda de la IA usando un buen pedido, revisa el resultado con calma y anota en tu cuaderno cuánto tiempo te ahorraste.",
   },
   {
     clave: "tecnologia-web",
@@ -2237,31 +2577,99 @@ export const ebooksEjemplo: EbookEjemplo[] = [
     subtitulo: "Pon tu negocio en internet en un fin de semana",
     autor: "Leo Pixel",
     introduccion:
-      "Tener una página web hace que tu negocio se vea serio. Hoy es más fácil que nunca crear una.",
+      "Mi primera página web la hice un sábado en la tarde, sentado en la cocina de mi casa con el computador viejo de mi papá. Vendía fundas de celular pintadas a mano y estaba cansado de explicar lo mismo por mensaje a cada persona: precios, colores, cómo pagar. Pensé que hacer una página era cosa de programadores expertos, pero con un constructor de páginas web gratuito la tuve lista en pocas horas. El lunes ya la estaba compartiendo en el colegio y mis amigos me decían que mi negocio se veía de verdad.\n\nEn este ebook te enseño a poner tu negocio en internet en un fin de semana. Vas a aprender qué debe tener tu página, cómo hacer que la gente actúe, cómo se ve en el celular, cómo medir qué funciona y cómo cuidar tus datos. Cada capítulo trae la historia de alguien de tu edad y pasos cortos para avanzar hoy.",
     capitulos: [
       {
         titulo: "Qué debe tener",
         texto:
-          "Qué vendes, para quién, por qué elegirte y cómo comprar. Si tu página responde eso, ya funciona.",
+          'Una página web no necesita ser grande para funcionar. Lo importante es que responda cuatro preguntas en pocos segundos: qué vendes, para quién es, por qué deberían elegirte a ti y cómo pueden comprar. Arriba de todo pon un título claro que diga qué ofreces, por ejemplo "Galletas decoradas para cumpleaños en tu barrio". Debajo agrega tres beneficios cortos, unas buenas fotos de tu producto y la forma de contactarte. Si alguien entra y en cinco segundos no entiende qué haces, se va. Menos texto y más claridad siempre gana.\n\nGabriel, de Monterrey, hace llaveros personalizados con impresión en resina. Su primera página tenía cinco párrafos contando su historia, pero nadie compraba. Un amigo le dijo que no entendía qué vendía hasta llegar al final. Gabriel borró casi todo y dejó solo un título, "Llaveros con tu nombre o tu foto, listos en tres días", tres beneficios, seis fotos y un botón para escribirle. La semana siguiente recibió siete pedidos de personas que llegaron desde su enlace en Instagram, algo que no había logrado en todo el mes anterior.',
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Escribe en tu cuaderno las respuestas a las cuatro preguntas: qué, para quién, por qué tú y cómo comprar.\n2. Convierte la primera respuesta en un título de máximo diez palabras.\n3. Escribe tres beneficios de tu producto en frases de una sola línea.\n4. Muéstrale tu título a un amigo y pregúntale si entiende qué vendes en cinco segundos.",
       },
       {
         titulo: "Un botón principal",
         texto:
-          "Cada página debe tener una acción clara: escribir por WhatsApp, comprar o registrarse. No confundas con muchos botones.",
+          'Cada página necesita una sola acción importante, la que más quieres que haga tu visitante. Puede ser escribirte por WhatsApp, hacer un pedido o dejar su correo para recibir novedades. Esa acción va en un botón grande, de un color que resalte, con un texto claro como "Pide el tuyo por WhatsApp". Si pones muchos botones, la gente se confunde y no toca ninguno. Puedes repetir el mismo botón arriba y al final de la página, pero que siempre lleve al mismo lugar. Un visitante confundido es un cliente perdido.\n\nMariana, de La Paz, vende pasteles en frasco. Su página tenía botones para Instagram, TikTok, un formulario, su correo y WhatsApp, todos del mismo tamaño. Casi nadie le escribía. Decidió que su acción principal sería recibir pedidos por WhatsApp, así que dejó un solo botón grande de color rosado que decía "Haz tu pedido aquí". Las redes las movió al final, en íconos pequeños. En las dos semanas siguientes, los mensajes que recibía desde la página se triplicaron y empezó a tomar pedidos para el fin de semana.',
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Decide cuál es la acción más importante que quieres que haga tu visitante.\n2. Escribe tres textos posibles para tu botón y elige el más claro y directo.\n3. Elige un color para el botón que resalte sobre el fondo de tu página.\n4. Quita o haz más pequeños los demás botones para que no compitan con el principal.",
       },
       {
         titulo: "Que se vea bien en el celular",
         texto:
-          "La mayoría de tus visitantes llega desde el celular. Revisa tu página en uno antes de compartirla.",
+          "La mayoría de las personas que visitan tu página van a llegar desde el celular, casi siempre desde un enlace en WhatsApp, Instagram o TikTok. Por eso, antes de compartirla, revísala en un teléfono. Fíjate en que las letras se lean sin hacer zoom, que las fotos no se corten, que el botón principal se pueda tocar fácilmente con el dedo y que la página cargue rápido. Las fotos muy pesadas hacen que tarde en abrir y la gente se va. La mayoría de constructores de páginas web tienen una vista para celular: úsala siempre.\n\nJoaquín, de Rosario, ofrece clases de guitarra para principiantes. Armó su página en el computador y se veía increíble. Pero cuando su prima la abrió en su celular, el título se partía en tres líneas, las fotos ocupaban toda la pantalla y el botón quedaba escondido al final. Joaquín usó la vista para celular de su constructor, achicó el título, reemplazó las fotos por versiones más livianas y subió el botón. Después le pidió a cinco amigos que la probaran en sus teléfonos y consiguió dos alumnos nuevos esa semana.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Abre tu página en tu celular y en el de al menos otra persona.\n2. Revisa que el texto se lea sin zoom y que el botón se toque fácil con el dedo.\n3. Cambia las fotos muy pesadas por versiones más livianas.\n4. Pídele a dos amigos que la usen y te digan qué fue lo más difícil.",
       },
       {
         titulo: "Mide qué pasa",
         texto:
-          "Usa herramientas de métricas para saber cuántos entran y cuántos tocan tu botón. Así sabes qué mejorar.",
+          'Una vez que tu página está publicada, necesitas saber si está funcionando. Para eso existen las herramientas de métricas, que son como un contador que te dice cuántas personas entraron, desde dónde llegaron y cuántas tocaron tu botón principal. Con esos números puedes tomar mejores decisiones: si muchos entran pero pocos tocan el botón, quizá tu título no es claro; si casi nadie entra, necesitas compartir más tu enlace. No necesitas mirar mil datos, solo dos o tres que te ayuden a mejorar. Y recuerda: mide visitas y clics, no guardes datos personales de quienes entran.\n\nRenata, de Ciudad de Guatemala, vende aretes de arcilla. Activó una herramienta de métricas en su constructor y descubrió algo sorprendente: casi todas sus visitas venían de TikTok, no de Instagram, donde ella pasaba más tiempo publicando. También vio que solo uno de cada veinte visitantes tocaba su botón. Cambió el texto del botón de "Contacto" a "Quiero mis aretes" y empezó a publicar más videos en TikTok. Al mes siguiente, uno de cada ocho visitantes tocaba el botón y sus ventas subieron bastante.',
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Activa la herramienta de métricas que ofrece tu constructor de páginas web.\n2. Elige dos números para mirar cada semana: visitas y clics en tu botón.\n3. Anota esos números cada domingo en tu cuaderno.\n4. Cambia una sola cosa por semana y compara si los números mejoran.",
+      },
+      {
+        titulo: "Elige tu constructor y tu dirección web",
+        texto:
+          "Hoy no necesitas saber programar para tener una página. Los constructores de páginas web te dejan armar todo arrastrando bloques, como si armaras un collage. Para empezar, busca uno que tenga plan gratuito, plantillas sencillas y vista para celular. Luego piensa en tu dirección web: que sea corta, fácil de escribir y parecida al nombre de tu negocio. Si quieres comprar un dominio propio, que es como tu dirección exclusiva en internet, pide ayuda a un adulto de confianza para hacer el pago. Y crea una contraseña fuerte que no compartas con nadie.\n\nCamilo, de Barranquilla, vende arepas rellenas los fines de semana. Probó tres constructores de páginas web durante una tarde y eligió el que le pareció más fácil, con una plantilla simple de color amarillo. Usó la dirección gratuita que le daba el constructor, con el nombre de su negocio, porque todavía no quería gastar. Su papá lo ayudó a crear una contraseña segura y a activar la verificación en dos pasos. Seis meses después, cuando ya vendía más, compraron juntos un dominio propio y lo conectaron a la misma página.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Prueba dos o tres constructores de páginas web con plan gratuito durante una tarde.\n2. Elige el que te resulte más fácil y escoge una plantilla sencilla.\n3. Escribe tres opciones de dirección web cortas y fáciles de recordar.\n4. Crea una contraseña fuerte con ayuda de un adulto y guárdala en un lugar seguro.",
+      },
+      {
+        titulo: "Fotos y textos que venden",
+        texto:
+          'En internet, la gente no puede tocar tu producto, así que tus fotos y tus textos hacen ese trabajo. Toma fotos con luz natural, cerca de una ventana, con un fondo limpio y sin objetos que distraigan. Muestra tu producto desde varios ángulos y, si puedes, siendo usado. En los textos, habla como hablas con tus clientes: frases cortas, palabras simples y beneficios claros. En vez de "producto de alta calidad", di algo concreto como "no se despinta aunque lo laves". Si usas una herramienta de IA para ayudarte a escribir, revisa cada frase y no prometas nada que no puedas cumplir.\n\nAntonella, de Cusco, teje gorros y bufandas de lana de alpaca. Sus primeras fotos eran oscuras y tomadas sobre la cama. Un domingo armó un pequeño estudio junto a la ventana con una cartulina blanca y fotografió cada gorro de frente, de lado y puesto en la cabeza de su hermana, con su permiso y sin mostrar su cara. Luego reescribió sus descripciones con frases como "abriga sin picar". Sus visitantes empezaron a quedarse más tiempo en la página y los pedidos llegaron incluso de otras ciudades.',
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Busca el lugar de tu casa con mejor luz natural y prepara un fondo limpio.\n2. Toma al menos tres fotos de tu producto desde ángulos distintos.\n3. Reescribe la descripción con frases cortas y un beneficio concreto.\n4. Revisa que cada frase sea verdad y que no aparezcan datos personales de nadie.",
+      },
+      {
+        titulo: "Cobra y cuida tus datos",
+        texto:
+          "Cuando tu página empiece a traer clientes, vas a necesitar una forma de cobrar. Para empezar, lo más simple es recibir pedidos por WhatsApp y acordar el pago en persona o por transferencia a una cuenta que maneje un adulto de confianza. Antes de activar pagos en línea o firmar acuerdos con clientes, habla siempre con tus papás o con un adulto responsable, porque esas herramientas piden datos bancarios y documentos que deben manejar ellos. Nunca publiques tu dirección, tu colegio ni tu número personal si no es necesario, y no pidas a tus clientes más datos de los necesarios.\n\nSantiago, de Ciudad de Panamá, diseña invitaciones digitales para fiestas. Cuando creció, quiso poner un botón de pago con tarjeta en su página. Antes de hacerlo, se sentó con su mamá a revisar las opciones. Ella abrió la cuenta a su nombre y juntos acordaron que los clientes pagarían la mitad al pedir y la otra mitad al recibir. Santiago también quitó de su página el número de su celular personal y puso uno que usan solo para el negocio. Sus clientes pagan tranquilos y su familia está al tanto.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Revisa tu página y quita cualquier dato personal que no sea necesario.\n2. Habla con un adulto de confianza sobre la forma más segura de cobrar.\n3. Escribe en una hoja tus reglas de pago: cuánto se paga, cuándo y cómo.\n4. Haz una lista con los únicos datos que necesitas pedirle a un cliente.",
+      },
+      {
+        titulo: "Mantén tu página viva",
+        texto:
+          'Una página web no es algo que haces una vez y olvidas. Si tus precios cambian, si un producto se agota o si lanzas algo nuevo, actualízala ese mismo día. Nada molesta más a un cliente que pedir algo que ya no existe o encontrar un precio viejo. Reserva quince minutos cada semana para revisarla: que los enlaces funcionen, que el botón lleve al lugar correcto y que la información esté al día. Además, compártela seguido. Pon el enlace en tu perfil de Instagram y TikTok, en tu estado de WhatsApp y en las tarjetas que entregas con cada pedido.\n\nFernanda, de San José, en Costa Rica, vende plantas suculentas en macetas pintadas. Al principio armó su página y no la volvió a tocar en dos meses. Una clienta le escribió molesta porque había pedido una maceta que ya no tenía. Fernanda decidió hacer una revisión cada domingo: borra lo agotado, sube fotos de lo nuevo y prueba el botón. También agregó una sección llamada "Novedades de la semana". Ahora sus clientas entran cada lunes a ver qué hay nuevo, y muchas compran antes de que se agote.',
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Elige un día fijo de la semana para revisar tu página durante quince minutos.\n2. Prueba todos los enlaces y el botón principal para confirmar que funcionan.\n3. Actualiza precios, fotos y productos agotados.\n4. Pon el enlace de tu página en tus perfiles de redes y en tu estado de WhatsApp.",
       },
     ],
     cierre:
-      "Escribe hoy el texto de tu página: título, tres beneficios y tu botón principal.",
+      "Ya tienes todo para poner tu negocio en internet: sabes qué debe tener tu página, cómo usar un botón principal, cómo hacer que se vea bien en el celular, cómo medir lo que pasa, cómo elegir tu constructor, cómo lograr fotos y textos que venden, cómo cobrar con ayuda de un adulto y cuidar tus datos, y cómo mantener tu página viva. No tiene que quedar perfecta el primer día; lo importante es publicarla y mejorarla poco a poco.\n\nTu reto: escribe hoy el texto de tu página con un título, tres beneficios y tu botón principal, y publícala antes de que termine el fin de semana.",
   },
   {
     clave: "musica-artista",
@@ -2270,31 +2678,99 @@ export const ebooksEjemplo: EbookEjemplo[] = [
     subtitulo: "Primeros pasos para artistas independientes",
     autor: "Juli Acordes",
     introduccion:
-      "Ser artista independiente también es emprender. Aquí tienes ideas para que tu música llegue lejos.",
+      "Mi primera canción la grabé con el celular, metida en el clóset de mi cuarto, rodeada de ropa para que no hubiera eco. Tenía catorce años, una guitarra prestada por mi primo y un miedo enorme a que alguien la escuchara. Cuando por fin la compartí, solo la oyeron mis amigos del colegio, pero tres de ellos me pidieron otra. Ese pequeño empujón me hizo seguir. Con los años aprendí que vivir de la música no depende de la suerte ni de tener un estudio caro, sino de tratar tu arte como un pequeño negocio.\n\nEste ebook es lo que me habría gustado saber cuando empecé. Vas a encontrar consejos simples para grabar, publicar, tocar en vivo y ganar dinero de varias formas, con ejemplos de chicos y chicas como tú. Ten un cuaderno cerca y tu instrumento a la mano: cada capítulo termina con pasos que puedes hacer hoy mismo.",
     capitulos: [
       {
         titulo: "Graba con lo que tienes",
         texto:
-          "Un buen micrófono y un cuarto silencioso son suficientes para empezar. Lo importante es la canción.",
+          "No necesitas un estudio profesional para grabar tu primera canción. Un celular, unos audífonos y un cuarto silencioso son suficientes para empezar. Busca el lugar de tu casa con menos eco, como un clóset lleno de ropa o una habitación con cortinas y cojines. Graba de noche o temprano, cuando hay menos ruido en la calle. Usa una aplicación gratuita de grabación y haz varias tomas de cada parte. Lo más importante no es el equipo, sino que la canción esté bien ensayada y que tu voz suene con ganas. Una canción sencilla bien cantada vale más que una mal hecha con aparatos caros.\n\nMateo, de Guadalajara, tenía dieciséis años y quería grabar sus canciones de rap, pero no tenía dinero para pagar un estudio. Convirtió el clóset de su hermano en una cabina, colgando cobijas en las paredes. Grabó con el celular y unos audífonos sencillos, y su tío lo ayudó a mezclar con un programa gratuito. Su primera canción no sonaba perfecta, pero sus compañeros del colegio la compartieron tanto que una tienda de ropa del barrio le pidió usarla en un video. Con ese primer pago compró un micrófono de entrada y siguió grabando cada fin de semana.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Busca en tu casa el rincón más silencioso y con menos eco.\n2. Descarga una aplicación gratuita de grabación en tu celular.\n3. Ensaya tu canción cinco veces antes de grabarla completa.\n4. Graba tres tomas y escúchalas con audífonos para elegir la mejor.",
       },
       {
         titulo: "Sube tu música",
         texto:
-          "Publica en plataformas de streaming con una distribuidora. Cuida la portada: es lo primero que ven.",
+          "Cuando tengas tu canción lista, es momento de que el mundo la escuche. Para subirla a las plataformas de streaming necesitas una distribuidora digital, que es como un cartero que lleva tu canción a todas las tiendas de música. Como eres menor de edad, pide a un adulto de confianza que abra la cuenta contigo y revise las condiciones antes de aceptar. Cuida mucho la portada: es lo primero que la gente ve y decide si le da clic o no. Usa una foto clara o un diseño sencillo, con tu nombre de artista fácil de leer.\n\nValentina, de Quito, tenía quince años y escribía canciones de pop en su cuaderno desde los doce. Grabó su primer tema en casa y, junto a su mamá, eligió una distribuidora gratuita. Pasó una semana pensando en la portada: al final usó una foto suya en el parque, con luz de la tarde y su nombre en letras grandes. Programó el lanzamiento para un viernes y avisó a sus contactos. Ese primer mes su canción llegó a más de dos mil reproducciones, y varias personas que no conocía le escribieron para pedirle más música.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Elige tu nombre de artista y revisa que nadie más lo esté usando.\n2. Compara dos distribuidoras junto a un adulto de confianza.\n3. Diseña tres opciones de portada y pregunta a cinco amigos cuál les gusta más.\n4. Escoge una fecha de lanzamiento y anótala en tu calendario.",
       },
       {
         titulo: "Toca en vivo",
         texto:
-          "Busca cafés, eventos del colegio y ferias. Cada presentación te da nuevos seguidores.",
+          "Tocar frente a la gente es una de las mejores formas de ganar seguidores reales. Empieza por lugares seguros y cercanos: actos del colegio, ferias del barrio, cafés familiares, bibliotecas o eventos de tu comunidad. Pide siempre permiso a tus padres y ve acompañado de un adulto. Prepara un repertorio corto de cinco o seis canciones, mezclando tus temas propios con alguna canción conocida que la gente pueda cantar. Al final de cada presentación, di tu nombre de artista y cómo pueden encontrarte en redes. Cada show es una oportunidad de dejar una buena impresión.\n\nDaniel, de Montevideo, tenía diecisiete años y tocaba guitarra y cantaba en su cuarto. Su primera presentación fue en la feria de ciencias del colegio, durante el recreo. Olvidó una estrofa, pero siguió tocando. Después le habló al dueño de una cafetería familiar del barrio y le propuso tocar gratis un sábado por la tarde, con su papá acompañándolo. Llevó un cartel con un código para seguirlo en Instagram y esa tarde consiguió cuarenta seguidores nuevos. Hoy toca allí una vez al mes y recibe un pago fijo más las propinas.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Haz una lista de cinco lugares seguros cerca de tu casa donde podrías tocar.\n2. Arma un repertorio de cinco canciones y ensáyalo completo dos veces.\n3. Habla con tus padres sobre qué lugar te gustaría probar primero.\n4. Prepara una frase corta para presentarte y decir dónde encontrarte.",
       },
       {
         titulo: "Varias fuentes de ingreso",
         texto:
-          "Además de la música, vende clases, camisetas o canciones por encargo. Así no dependes de una sola cosa.",
+          "Pocos artistas viven solo de las reproducciones, sobre todo al comienzo. Por eso conviene tener varias fuentes de ingreso que se apoyen entre sí. Puedes dar clases de tu instrumento a niños del barrio, componer canciones por encargo para cumpleaños o aniversarios, tocar en eventos familiares o vender camisetas y stickers con tu nombre de artista. Así, si un mes tienes pocas presentaciones, las clases o los encargos te sostienen. Anota cuánto ganas con cada cosa para saber cuál vale más la pena y dónde poner más energía.\n\nLucía, de Asunción, tenía dieciséis años y tocaba el piano desde pequeña. Al principio solo subía videos, pero casi no ganaba nada. Entonces empezó a dar clases a dos niños de su edificio los sábados, con permiso de sus papás y en la sala de su casa. Luego ofreció canciones personalizadas para cumpleaños: la familia le contaba datos de la persona y ella componía un tema corto. Una panadería del barrio le pidió una canción para su aniversario. En seis meses ya tenía cuatro alumnos fijos, varios encargos al mes y dinero suficiente para comprar un teclado nuevo.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Escribe cinco formas de ganar dinero con lo que sabes hacer en la música.\n2. Elige las dos que puedes empezar este mes sin gastar casi nada.\n3. Ponle un precio a cada una y consulta con un adulto si es justo.\n4. Cuéntale a diez personas de tu entorno lo que ofreces.",
+      },
+      {
+        titulo: "Construye tu imagen de artista",
+        texto:
+          "Tu imagen es todo lo que la gente recuerda de ti además de tu música: tu nombre, tus colores, tu estilo al vestir, tus fotos y hasta la forma en que hablas en redes. No se trata de fingir ser otra persona, sino de mostrar lo mejor de quien ya eres de forma clara y repetida. Elige dos o tres colores que te representen y úsalos en tus portadas, tus fotos y tu perfil. Escribe una biografía corta, de tres líneas, que cuente quién eres, qué música haces y qué te inspira. Cuando todo combina, la gente te reconoce más rápido y te recuerda mejor.\n\nAndrés, de Arequipa, tenía quince años y hacía música electrónica con su computador. Al principio cada portada era diferente y nadie sabía que todas sus canciones eran del mismo artista. Un día se sentó con su hermana, que estudiaba diseño, y decidieron usar siempre el morado y el amarillo, junto con un dibujo de una montaña que representaba a su ciudad. Cambió la foto de perfil, rehízo las portadas y escribió una biografía nueva. A las pocas semanas, compañeros que no lo conocían le decían en el pasillo que habían visto su montaña morada en TikTok.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Escribe tres palabras que describan tu música y tu personalidad.\n2. Elige dos o tres colores que vayan con esas palabras.\n3. Redacta una biografía de tres líneas sobre ti como artista.\n4. Actualiza tu foto y tu descripción en todas tus redes para que combinen.",
+      },
+      {
+        titulo: "Crece en redes sociales",
+        texto:
+          "Las redes sociales son tu escenario de todos los días. En TikTok e Instagram puedes mostrar no solo tus canciones, sino también cómo las creas: un pedacito de letra, un ensayo, un error divertido o la historia detrás de un tema. A la gente le encanta ver el proceso. Publica con constancia, por ejemplo tres veces por semana, en lugar de muchas veces un día y nada el resto del mes. Responde los comentarios con cariño y nunca compartas datos personales como tu dirección o tu colegio. Si alguien te incomoda o te pide cosas raras por mensaje, bloquéalo y cuéntaselo a un adulto de confianza.\n\nSofía, de Rosario, tenía diecisiete años y cantaba folclore con un toque moderno. Publicaba sus canciones completas, pero casi nadie las veía hasta el final. Decidió cambiar de estrategia: empezó a subir videos de treinta segundos cantando solo el coro en distintos lugares de su casa, y otros contando de dónde salió cada letra. También creó un reto para que sus seguidores cantaran con ella. En dos meses pasó de doscientos a tres mil seguidores, y muchos de ellos fueron a escuchar sus canciones completas en las plataformas de streaming.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Revisa la configuración de privacidad de tus cuentas junto a un adulto.\n2. Escribe cinco ideas de videos cortos sobre cómo creas tu música.\n3. Arma un calendario con tres publicaciones por semana durante un mes.\n4. Graba hoy tu primer video corto y publícalo.",
+      },
+      {
+        titulo: "Colabora con otros músicos",
+        texto:
+          "Trabajar con otros artistas es una de las formas más rápidas de crecer. Cuando haces una canción con alguien, tus seguidores lo conocen a él y los suyos te conocen a ti. Además, aprendes trucos nuevos y te diviertes más. Busca músicos de tu edad en el colegio, en la escuela de música o en tu barrio, y propón algo sencillo: una versión de una canción conocida, un tema nuevo o un video juntos. Antes de empezar, pónganse de acuerdo por escrito, aunque sea en un mensaje, sobre quién hace qué y cómo se reparten lo que ganen. Así cuidan la amistad.\n\nTomás y Renata, de Santiago de Chile, tenían dieciséis años y estudiaban en el mismo colegio. Él tocaba batería y ella cantaba, pero cada uno subía sus videos por separado. Un profesor de música les sugirió hacer algo juntos. Grabaron una canción propia en la sala de ensayo del colegio y acordaron por escrito repartir mitad y mitad lo que ganaran. Lo compartieron en las cuentas de ambos. Gracias a eso los invitaron a tocar en la fiesta de fin de año del barrio, con un pago que dividieron en partes iguales.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Haz una lista de tres músicos de tu edad con un estilo que te guste.\n2. Piensa una idea concreta de colaboración para proponerle a cada uno.\n3. Escríbele a uno de ellos y propón una primera reunión o ensayo.\n4. Redacta un acuerdo corto sobre tareas y reparto de ganancias.",
+      },
+      {
+        titulo: "Organiza tu dinero y tus derechos",
+        texto:
+          "Tus canciones son tuyas y tienen valor, por eso es importante cuidarlas. Guarda siempre las versiones originales de tus letras y grabaciones con la fecha, en una carpeta en la nube. Así puedes demostrar que las creaste tú. Infórmate, junto a un adulto de confianza, sobre cómo registrar tus canciones en tu país. Cuando alguien te ofrezca un contrato, nunca firmes solo ni con prisa: léelo con tus padres o un adulto de confianza y pregunten todo lo que no entiendan. También lleva un cuaderno de cuentas donde anotes lo que ganas y lo que gastas.\n\nGabriela, de San José, tenía diecisiete años y una canción suya empezó a sonar en fiestas del barrio. Un día un señor le ofreció grabarle un disco a cambio de quedarse con todas sus canciones para siempre. Ella se emocionó, pero recordó un consejo de su profesora y le pidió a su papá que leyeran el papel juntos. Descubrieron que perdería todos sus derechos. Desde entonces, Gabriela guarda cada letra con fecha, anota sus ingresos en una hoja de cálculo y ahorra un tercio de lo que gana para comprar mejores equipos.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Crea una carpeta en la nube con todas tus letras y grabaciones fechadas.\n2. Abre un cuaderno de cuentas para anotar ingresos y gastos de tu música.\n3. Decide con un adulto qué porcentaje de lo que ganes vas a ahorrar.\n4. Averigua juntos cómo se registran las canciones en tu país.",
       },
     ],
     cierre:
-      "Termina esa canción que tienes guardada y compártela con alguien esta semana.",
+      "Ahora sabes que ser artista independiente también es emprender. Puedes grabar con lo que tienes, subir tu música al mundo, tocar en vivo en lugares seguros, ganar dinero de varias formas, construir una imagen que la gente recuerde, crecer en redes, colaborar con otros y cuidar tus canciones y tu dinero. Nada de esto pasa de un día para otro, pero cada canción terminada es un paso real hacia adelante.\n\nTu reto: termina esa canción que tienes guardada, grábala esta semana con tu celular y compártela con al menos cinco personas. Pídeles que te digan con sinceridad qué fue lo que más les gustó.",
   },
   {
     clave: "musica-eventos",
@@ -2303,30 +2779,99 @@ export const ebooksEjemplo: EbookEjemplo[] = [
     subtitulo: "Pon a bailar a todos y cobra por ello",
     autor: "Beto Beats",
     introduccion:
-      "Si siempre eres quien pone la música en las fiestas, puedes convertirlo en negocio. Así se empieza.",
+      "En todas las reuniones de mi familia yo era el que terminaba conectando el celular al parlante. Mis tíos me pedían canciones viejas, mis primos querían lo último y yo trataba de complacer a todos. Un día, la vecina del tercer piso me preguntó cuánto le cobraría por poner música en el cumpleaños de su hija. No supe qué responder, pero dije que sí. Esa fiesta fue mi primer trabajo como DJ, y con lo que gané alquilé un parlante para la siguiente.\n\nEste ebook es para ti si siempre eres quien pone la música y te gustaría ganar dinero con eso. Vas a aprender qué equipo necesitas, cómo leer al público, cómo cobrar, cómo cuidarte en cada evento y cómo conseguir que te vuelvan a llamar. Hay ejemplos de chicos y chicas como tú y tareas cortas para empezar hoy.",
     capitulos: [
       {
         titulo: "Tu equipo básico",
         texto:
-          "Un computador, un controlador sencillo y unos audífonos son suficientes. Alquila parlantes al principio.",
+          "Para empezar como DJ no necesitas comprar todo de una vez. Con un computador, un controlador sencillo de dos canales y unos audífonos cerrados es suficiente para practicar y hacer tus primeros eventos. Hay programas gratuitos para mezclar que funcionan muy bien al comienzo. Los parlantes y las luces puedes alquilarlos por evento hasta que tengas clientes fijos, así no gastas en algo que todavía no sabes si vas a usar mucho. Cuida tu equipo como un tesoro: llévalo en una maleta acolchada, revisa los cables antes de salir y ten siempre un cable de repuesto y tu música guardada también en una memoria USB.\n\nFelipe, de Cali, tenía dieciséis años y practicaba mezclas con el computador viejo de su papá y unos audífonos sencillos. Ahorró durante cuatro meses vendiendo postres en el colegio y se compró un controlador de segunda mano, revisado por un amigo de su tío que sabía de equipos. Para su primer cumpleaños contratado alquiló dos parlantes en una tienda del barrio, con su mamá firmando el alquiler. Le pagaron bien y lo recomendaron, y en tres meses ya había juntado lo suficiente para comprar sus propios parlantes pequeños.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Haz una lista del equipo que ya tienes en casa y del que te falta.\n2. Descarga un programa gratuito para mezclar y practica treinta minutos.\n3. Averigua con un adulto cuánto cuesta alquilar parlantes cerca de ti.\n4. Prepara una maleta o caja para guardar tu equipo y tus cables.",
       },
       {
         titulo: "Lee al público",
         texto:
-          "Observa qué canciones hacen bailar y cuáles no. Un buen DJ cambia el plan según la gente.",
+          "Un buen DJ no pone solo la música que le gusta a él, sino la que hace bailar a la gente. Leer al público significa observar con atención: quién está bailando, quién está sentado, qué canciones hacen que todos levanten las manos y cuáles hacen que la pista se vacíe. Empieza con canciones suaves mientras llegan los invitados y sube la energía poco a poco. Si ves que algo no funciona, cambia sin miedo. Ten preparadas canciones de distintos estilos para mezclar edades. Y recuerda que los niños y los abuelos también quieren divertirse, así que incluye algo para ellos.\n\nIsabela, de Lima, tenía diecisiete años y en su primera fiesta familiar puso todo lo que estaba de moda en TikTok. Los primos bailaron diez minutos y luego la pista quedó vacía. Se fijó que los tíos y abuelos estaban sentados mirando el celular. Entonces cambió a una salsa clásica y en segundos la pista se llenó de nuevo. Desde ese día, en cada evento anota en un cuaderno qué canciones funcionaron y con qué tipo de público. Ahora tiene una lista de favoritas probadas que le salva cualquier fiesta.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. En tu próxima reunión familiar, observa qué canciones hacen bailar a cada edad.\n2. Anota en un cuaderno diez canciones que siempre llenan la pista.\n3. Prepara tres canciones de respaldo para cuando la energía baje.\n4. Practica pasar de un estilo a otro sin que la música se corte.",
       },
       {
         titulo: "Listas por tipo de evento",
         texto:
-          "Prepara listas para quinceañeros, cumpleaños y eventos de empresa. Cada público pide algo distinto.",
+          "Cada evento tiene su propio ritmo y su propio público. Un quinceañero necesita el vals, la entrada especial y música actual para los amigos. Un cumpleaños infantil pide canciones alegres, juegos y nada de letras inapropiadas. Una reunión de empresa o un evento del colegio requiere música más tranquila al comienzo y algo bailable al final. Por eso conviene tener listas preparadas para cada tipo de evento, organizadas por momentos: llegada, comida, baile y cierre. Antes de cada fiesta, reúnete con quien te contrata y pregunta qué canciones son obligatorias y cuáles no quieren escuchar por nada.\n\nJoaquín, de Córdoba, tenía quince años y lo contrataron para un cumpleaños infantil un sábado y para un quinceañero el domingo. Antes de cada evento habló con las familias y anotó sus pedidos. Para el cumpleaños preparó una lista con canciones de películas animadas y juegos como la silla musical. Para el quinceañero preparó el vals, la entrada con luces y una hora de música actual. Las dos familias quedaron felices porque sintieron que la música estaba hecha a su medida. Ahora tiene seis listas guardadas que solo ajusta un poco en cada nuevo evento.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Elige tres tipos de eventos en los que te gustaría tocar.\n2. Divide cada evento en cuatro momentos: llegada, comida, baile y cierre.\n3. Arma una lista de quince canciones para cada momento de un evento.\n4. Escribe cinco preguntas para hacerle siempre a quien te contrata.",
       },
       {
         titulo: "Consigue eventos",
         texto:
-          "Toca gratis en una fiesta de amigos y graba videos. Esos videos son tu mejor carta de presentación.",
+          "Al principio nadie te va a contratar si nunca te ha visto tocar. Por eso tu primer objetivo es mostrar lo que sabes hacer. Ofrece tocar gratis o a precio especial en la fiesta de un familiar o de un amigo cercano, siempre con permiso de tus padres. Pide a alguien que grabe videos cortos de la pista llena y de ti mezclando. Esos videos son tu mejor carta de presentación. Luego compártelos en WhatsApp con tus vecinos, en los grupos de padres del colegio, con ayuda de un adulto, y en tus redes. Cuéntale a todo el mundo que estás disponible para cumpleaños y eventos familiares.\n\nMariana, de Barranquilla, tenía dieciséis años y quería ser DJ de cumpleaños. Le propuso a su tía tocar gratis en la fiesta de su prima. Su hermano mayor grabó videos de los invitados bailando y de ella frente al controlador. Con esos videos armó un perfil en Instagram y su mamá los compartió en el grupo de WhatsApp de los padres del colegio. Esa misma semana le escribieron dos familias para contratarla. Cada vez que termina un evento, pide permiso para grabar un video nuevo y así su perfil crece solo.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Propón a un familiar tocar en su próxima reunión o celebración.\n2. Pide a alguien de confianza que grabe videos cortos durante el evento.\n3. Crea un perfil de DJ en Instagram o TikTok con tus mejores videos.\n4. Escribe un mensaje corto para ofrecer tu servicio por WhatsApp.",
+      },
+      {
+        titulo: "Ponle precio a tu servicio",
+        texto:
+          "Saber cuánto cobrar es una de las cosas más difíciles al empezar. Si cobras muy poco, no cubres tus gastos ni valoras tu tiempo; si cobras demasiado, nadie te contrata. Para calcular tu precio, suma lo que gastas en cada evento, como alquiler de parlantes, transporte y comida, y luego súmale lo que quieres ganar por cada hora de trabajo. Averigua cuánto cobran otros DJ de tu zona. Arma paquetes sencillos, por ejemplo uno básico de tres horas y otro con luces y más tiempo. Pide a un adulto de confianza que te ayude con los acuerdos y los cobros, y que siempre quede por escrito.\n\nEmiliano, de Puebla, tenía diecisiete años y en sus primeros eventos cobraba lo que le daban. Un día hizo cuentas con su papá y descubrió que, después de pagar el alquiler de los parlantes y el taxi, casi no le quedaba nada. Entonces creó dos paquetes: uno básico de tres horas y otro completo con luces y una hora extra. Su papá le ayudó a hacer un acuerdo simple con la fecha, la hora, el precio y un anticipo del cincuenta por ciento. Desde entonces gana el doble por evento.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Anota todos los gastos que tienes en un evento normal.\n2. Decide cuánto quieres ganar por hora y súmalo a tus gastos.\n3. Arma dos paquetes con precios distintos y lo que incluye cada uno.\n4. Revisa con un adulto un modelo de acuerdo con anticipo.",
+      },
+      {
+        titulo: "Seguridad y cuidado en cada evento",
+        texto:
+          "Como DJ joven, tu seguridad va primero que cualquier pago. Acepta solo eventos familiares, escolares o comunitarios donde haya adultos responsables, y evita fiestas centradas en el alcohol o en lugares que no conoces. Antes de aceptar, cuéntales a tus padres todos los detalles: dirección, horario, quién te contrata y cómo vas a llegar y volver. Ve siempre acompañado de un adulto o de alguien de confianza. Revisa que el lugar tenga enchufes seguros y que tus cables no queden donde la gente pueda tropezar. Si algo te hace sentir incómodo, tienes todo el derecho a irte.\n\nCamila, de Bogotá, tenía dieciséis años y un día le escribió un desconocido para que tocara en una fiesta en una finca lejos de la ciudad, con barra libre de alcohol. El pago era muy bueno, pero su mamá y ella revisaron los detalles y decidieron decir que no. Esa misma semana aceptó un cumpleaños en el salón comunal de su barrio, con su tío como acompañante. Desde entonces tiene una regla clara: solo eventos con adultos responsables, sin alcohol como centro de la fiesta y con alguien de confianza que la lleve y la recoja.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Escribe con tus padres tus reglas de seguridad para aceptar eventos.\n2. Haz una lista de preguntas para hacer antes de decir que sí.\n3. Elige a uno o dos adultos que puedan acompañarte a tus eventos.\n4. Prepara un kit con cinta para fijar cables y una extensión segura.",
+      },
+      {
+        titulo: "Tu marca de DJ en redes",
+        texto:
+          "Tu nombre de DJ y tus redes son tu vitrina. Elige un nombre corto, fácil de decir y de recordar. Usa siempre la misma foto de perfil y los mismos colores en todas tus cuentas. En TikTok e Instagram publica videos cortos de tus mezclas, de la pista llena, de cómo preparas tu equipo y de tus pedidos más divertidos. Muestra también los comentarios de familias felices, siempre con su permiso. No publiques la dirección de las fiestas ni las caras de niños sin autorización de sus padres. Pon en tu perfil cómo contactarte, por ejemplo con un número de WhatsApp que maneje un adulto.\n\nSantiago, de Valparaíso, tenía quince años y se hacía llamar DJ Faro, inspirado en el puerto de su ciudad. Usó siempre el azul y el blanco en su logo y sus videos. Cada semana subía una mezcla de un minuto y un video corto mostrando cómo armaba el equipo antes de un evento. Su mamá manejaba el número de contacto y respondía los pedidos. En cuatro meses su perfil tenía mil quinientos seguidores y la mitad de sus eventos llegaban por mensajes de personas que lo habían visto en redes.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Escribe cinco ideas de nombre de DJ y elige tu favorito.\n2. Diseña un logo sencillo con dos colores que te representen.\n3. Graba un video de un minuto mezclando y publícalo.\n4. Define con un adulto qué número o correo usarás para los contactos.",
+      },
+      {
+        titulo: "Haz que te vuelvan a contratar",
+        texto:
+          "Conseguir un cliente nuevo cuesta mucho más que hacer que uno contento te vuelva a llamar. Por eso cada evento es una oportunidad para ganar clientes para siempre. Llega temprano, saluda con amabilidad, prueba el sonido antes de que lleguen los invitados y cumple el horario acordado. Al terminar, recoge tus cosas con cuidado y agradece a la familia. Al día siguiente, envía un mensaje corto preguntando cómo les pareció y pide una recomendación. Guarda los datos de cada cliente y la fecha del evento, así puedes escribirles el próximo año para ofrecerles tu servicio de nuevo.\n\nAna Paula, de Ciudad de Panamá, tenía diecisiete años y llevaba un cuaderno con cada evento: la fecha, la familia, las canciones favoritas y lo que salió bien. Al día siguiente de cada fiesta enviaba un mensaje de agradecimiento por WhatsApp y pedía una foto o un comentario para sus redes. Un mes antes del cumpleaños siguiente de cada niño, les escribía con una propuesta especial. Ese año, más de la mitad de sus eventos fueron de familias que repetían o que llegaron recomendadas por clientes anteriores.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Crea un cuaderno o una hoja para anotar los datos de cada evento.\n2. Escribe un mensaje de agradecimiento para enviar al día siguiente.\n3. Prepara una lista de lo que debes hacer al llegar y al terminar.\n4. Escribe hoy a un cliente anterior para preguntarle cómo le pareció.",
       },
     ],
-    cierre: "Arma hoy una lista de una hora y pruébala en tu próxima reunión.",
+    cierre:
+      "Ya tienes lo necesario para convertir tu gusto por la música en un negocio. Sabes qué equipo necesitas, cómo leer al público, cómo preparar listas para cada evento, cómo conseguir tus primeras fiestas, cuánto cobrar, cómo cuidarte, cómo mostrar tu marca y cómo lograr que te vuelvan a llamar. No necesitas ser el mejor DJ del mundo para empezar, solo practicar mucho y tratar bien a cada persona que confía en ti.\n\nTu reto: arma hoy una lista de una hora dividida en momentos, pruébala en tu próxima reunión familiar y pide a alguien que grabe un video para tu perfil.",
   },
   {
     clave: "fotografia-productos",
@@ -2335,31 +2880,99 @@ export const ebooksEjemplo: EbookEjemplo[] = [
     subtitulo: "Imágenes que hacen vender más",
     autor: "Vale Lente",
     introduccion:
-      "Una buena foto puede duplicar tus ventas. No necesitas cámara profesional: tu celular y estos trucos bastan.",
+      "La primera vez que intenté vender mis velas aromáticas por Instagram, nadie me escribió. Tomaba las fotos de noche, en la mesa de la cocina, con el foco amarillo encima y el desorden de fondo. Mis velas eran bonitas, pero en la pantalla parecían manchas tristes. Un día una amiga me dijo, con mucho cariño, que no se entendía qué estaba vendiendo. Me dolió, pero tenía razón.\n\nAsí que empecé a practicar. Tomé cientos de fotos junto a la ventana, probé fondos con cartulinas y aprendí a editar sin arruinar los colores. En un mes, mis mensajes se triplicaron sin cambiar el producto. Solo cambiaron las fotos. Este ebook reúne todo lo que aprendí con un simple celular. Cada capítulo trae un consejo, la historia de alguien como tú y pasos cortos para practicar hoy. Ten tu celular cargado y tu producto cerca.",
     capitulos: [
       {
         titulo: "Busca la luz",
         texto:
-          "Toma tus fotos cerca de una ventana, sin sol directo. La luz natural suave hace que todo se vea mejor.",
+          "La luz es el ingrediente más importante de una buena foto, más que el celular que tengas. La mejor es la luz natural suave: ponte cerca de una ventana, pero sin que el sol pegue directo sobre el producto, porque crea sombras duras y quema los colores. Las mañanas y las tardes suelen dar una luz más pareja. Apaga los focos de la casa, porque mezclar luces pinta todo de amarillo o de azul. Si un lado del producto queda muy oscuro, pon una cartulina blanca del otro lado para rebotar la luz. Ese truco cambia todo.\n\nMateo, de Guadalajara, vendía llaveros tejidos y sus fotos siempre salían grises. Tomaba todo de noche, con la lámpara del escritorio. Un sábado movió su mesa junto a la ventana de la sala a las diez de la mañana y colocó una cartulina blanca apoyada en una caja de cereal para aclarar las sombras. Comparó las fotos nuevas con las viejas y no podía creerlo: los colores se veían vivos y reales. Las subió a su Instagram y esa semana recibió seis pedidos.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Busca en tu casa la ventana que tenga más luz y anota a qué hora se ve mejor.\n2. Apaga todos los focos y toma tres fotos de tu producto junto a esa ventana.\n3. Pon una cartulina blanca del lado oscuro y toma otras tres fotos.\n4. Compara las seis fotos y guarda la que se vea más clara y real.",
       },
       {
         titulo: "Fondo sencillo",
         texto:
-          "Usa una cartulina blanca o de un color que combine con tu marca. Un fondo limpio hace brillar el producto.",
+          "El fondo debe ayudar a tu producto, no competir con él. Una cama desordenada, una mesa con migas o una pared llena de adornos distraen al cliente y hacen que tu marca se vea descuidada. La solución más barata es una cartulina blanca o de un color suave que combine con tu marca. Si la doblas en curva, apoyada contra una pared y sobre la mesa, no se ve la línea del rincón y el producto parece flotar. También puedes usar una tabla de madera, una tela lisa o una pared clara. Lo importante es elegir uno o dos fondos y usarlos siempre.\n\nIsabella, de Quito, hacía aretes de arcilla y los fotografiaba sobre su colcha de flores. Los aretes se perdían entre tantos colores. Con poco dinero compró dos cartulinas, una blanca y una rosa pálido, y armó un mini estudio dentro de una caja de zapatos abierta por un lado. Desde entonces todas sus fotos tienen el mismo fondo, y su perfil de Instagram se ve ordenado, como el de una tienda de verdad. Varias clientas le dijeron que le compraron porque su perfil se veía confiable y bonito.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Consigue una cartulina blanca y otra de un color que combine con tu marca.\n2. Dóblala en curva apoyándola contra una pared para que no se vea el rincón.\n3. Toma la misma foto de tu producto sobre cada fondo.\n4. Elige tu fondo oficial y guárdalo en un lugar limpio y plano.",
       },
       {
         titulo: "Varios ángulos",
         texto:
-          "Toma el producto de frente, de lado, en detalle y en uso. El cliente quiere verlo como si lo tuviera en la mano.",
+          "En una tienda física la gente toca el producto, le da vueltas y lo mira de cerca. En internet no puede hacerlo, así que tus fotos tienen que hacer ese trabajo. Para cada producto, toma al menos cuatro fotos: una de frente, una de lado o de espaldas, una de detalle donde se vea la textura o el acabado, y una en uso. La foto de detalle demuestra calidad, y la foto en uso ayuda a imaginar el tamaño real. Si en la foto en uso aparece otra persona, pídele permiso antes de tomarla y también antes de publicarla.\n\nSantiago, de Lima, vendía cuadernos con tapas pintadas a mano. Al principio publicaba una sola foto de la portada y muchos le preguntaban cuántas hojas tenía o cómo era por dentro. Entonces armó una serie de cuatro fotos: la tapa, el lomo, las hojas abiertas y el cuaderno en la mano de su hermana mayor, que aceptó feliz salir en la foto. Las preguntas bajaron, las ventas subieron y empezó a responder mensajes mucho más rápido, porque las fotos ya explicaban casi todo.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Elige tu producto más vendido y anota qué preguntas te hacen sobre él.\n2. Toma una foto de frente, una de lado, una de detalle y una en uso.\n3. Si alguien sale en la foto, pídele permiso para tomarla y para publicarla.\n4. Publica las cuatro fotos juntas y fíjate si te llegan menos preguntas.",
       },
       {
         titulo: "Edita sin exagerar",
         texto:
-          "Ajusta brillo y contraste, pero mantén los colores reales. Si llega distinto a la foto, el cliente se decepciona.",
+          "Editar sirve para corregir, no para inventar. Con la app de fotos que ya trae tu celular puedes subir un poco el brillo, ajustar el contraste, enderezar la imagen y recortar lo que sobra. Lo que nunca debes hacer es cambiar el color real del producto o usar filtros tan fuertes que lo transformen. Si el cliente recibe algo distinto a lo que vio, se siente engañado y probablemente no vuelva a comprar. Una buena regla: pon la foto editada junto al producto real y pregúntate si se parecen. Si tienes dudas, edita menos.\n\nValentina, de Bogotá, vendía bolsos de tela y le encantaba usar filtros de colores intensos. Una clienta le pidió un bolso que en la foto se veía rojo brillante y le llegó color vino. La clienta se molestó y Valentina tuvo que devolverle el dinero, con ayuda de su mamá para hacer la transferencia. Desde ese día edita solo brillo y contraste, y en cada publicación escribe que los colores son reales. Sus clientas lo valoran y ahora recomiendan su tienda porque saben que lo que ven es lo que reciben.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Abre la app de fotos de tu celular y busca las opciones de brillo, contraste y recorte.\n2. Edita una foto ajustando solo esas tres cosas, sin filtros.\n3. Pon la foto editada junto al producto real y compara los colores.\n4. Crea tu regla personal de edición y escríbela en tu cuaderno.",
+      },
+      {
+        titulo: "Encuadre que atrapa",
+        texto:
+          "Encuadrar es decidir qué entra en la foto y dónde se ubica cada cosa. Activa la cuadrícula en la cámara de tu celular: aparecen dos líneas verticales y dos horizontales. Prueba colocar el producto en uno de los cruces en vez de justo en el centro, porque eso hace la foto más interesante. Deja un poco de espacio libre alrededor para que no se vea apretado, y cuida que el producto no quede cortado por los bordes. Mantén el celular derecho, sin inclinarlo, y acércate caminando en lugar de usar el zoom, que baja la calidad de la imagen.\n\nDaniela, de Asunción, vendía plantas pequeñas en macetas pintadas. Sus fotos eran correctas, pero todas se veían iguales y algo aburridas. Una tarde activó la cuadrícula y empezó a jugar: puso la maceta en el cruce de la izquierda, dejó aire a la derecha y tomó otras fotos desde arriba. También dejó de usar el zoom y se acercó con el celular. Sus fotos se volvieron más profesionales sin gastar nada, y una cafetería del barrio le pidió diez plantas después de ver su perfil.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Activa la cuadrícula en la configuración de la cámara de tu celular.\n2. Toma una foto con el producto en el centro y otra en uno de los cruces.\n3. Toma una foto desde arriba y otra a la altura del producto.\n4. Elige tus dos encuadres favoritos y úsalos en tus próximas fotos.",
+      },
+      {
+        titulo: "Accesorios que cuentan una historia",
+        texto:
+          "Los accesorios son objetos que acompañan a tu producto y ayudan a contar para qué sirve o qué sensación transmite: una taza de café junto a una libreta, unas hojas secas al lado de una vela o unas frutas junto a un jabón natural. La clave es que nunca le roben protagonismo. Usa pocos, de colores que combinen y siempre más pequeños o menos llamativos que tu producto. Busca primero en tu casa antes de comprar nada. Y en la descripción deja claro qué incluye la compra, para que nadie piense que los accesorios vienen de regalo.\n\nJoaquín, de Montevideo, horneaba alfajores caseros y los fotografiaba solos en un plato. Se veían ricos, pero fríos. Decidió crear una escena: una taza de leche caliente, una servilleta de tela a cuadros y un alfajor partido a la mitad mostrando el relleno. Todo lo sacó de la cocina de su abuela, con su permiso. La foto transmitía merienda en familia, y sus pedidos para cumpleaños crecieron. En cada publicación escribió que la venta incluía solo los alfajores, para evitar confusiones con sus clientes.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Escribe tres palabras que describan lo que tu producto hace sentir.\n2. Busca en tu casa tres objetos pequeños que transmitan esas palabras.\n3. Arma una escena con uno o dos de ellos y toma varias fotos.\n4. Escribe en la descripción qué incluye exactamente la compra.",
+      },
+      {
+        titulo: "Fotos para redes y catálogo",
+        texto:
+          "Cada lugar donde publicas pide un formato distinto. En Instagram funcionan las fotos cuadradas o verticales; en las historias y en TikTok, las verticales que llenan toda la pantalla; y en el catálogo de WhatsApp, fotos claras donde el producto se vea bien aunque la imagen sea pequeña. Antes de tomar la foto, piensa dónde la vas a usar y deja espacio si quieres agregar texto o precio. Organiza tus fotos en álbumes por producto para encontrarlas rápido. Un catálogo ordenado te ahorra tiempo y hace que comprar sea fácil y rápido para tus clientes.\n\nLucía, de Santiago de Chile, vendía stickers diseñados por ella. Mandaba fotos sueltas por WhatsApp cada vez que alguien preguntaba y perdía horas buscando imágenes en la galería. Un domingo tomó fotos verticales para las historias y fotos cuadradas para el catálogo, con su fondo de siempre y un espacio arriba para escribir el precio. Armó el catálogo de WhatsApp con el nombre, el precio y la foto de cada diseño. Ahora solo comparte el enlace, y sus clientes eligen solos y le escriben ya decididos, lo que le deja más tiempo para crear.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Anota en qué redes y apps publicas tus productos.\n2. Toma una foto vertical y una cuadrada del mismo producto.\n3. Crea un álbum en tu celular para cada producto y guarda ahí sus fotos.\n4. Sube tres productos al catálogo de WhatsApp con foto, nombre y precio.",
+      },
+      {
+        titulo: "Un estilo propio y constante",
+        texto:
+          "Cuando tus fotos tienen siempre la misma luz, el mismo fondo y una edición parecida, la gente empieza a reconocerte apenas ve una imagen. Eso es tener un estilo. No se trata de copiar lo que hacen otros, sino de elegir lo que va con tu marca: colores cálidos o fríos, fondos claros u oscuros, fotos alegres o tranquilas. Escribe tus reglas en una ficha: dónde tomas las fotos, a qué hora, con qué fondo y con qué ajustes de edición. Así cada foto nueva encaja con las anteriores y tu perfil se ve como una tienda de verdad.\n\nGabriela, de San José de Costa Rica, vendía jabones artesanales y cada foto salía distinta: unas con flash, otras sobre la cama, otras en el patio. Hizo una ficha con cuatro reglas: ventana de la sala, a las once de la mañana, tabla de madera clara y solo brillo y contraste. Durante un mes las siguió al pie de la letra. Su perfil de Instagram empezó a verse armonioso, y una clienta le contó que reconoció sus jabones en una feria solo por cómo se veían en las fotos.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Mira tus últimas nueve fotos y anota qué tienen en común y qué no.\n2. Escribe tu ficha de estilo con lugar, hora, fondo y edición.\n3. Toma una foto nueva siguiendo esa ficha al pie de la letra.\n4. Pega la ficha cerca de tu mesa de trabajo para recordarla siempre.",
       },
     ],
     cierre:
-      "Toma hoy nuevas fotos de tu producto más vendido y compáralas con las anteriores.",
+      "Ya sabes que no necesitas una cámara cara para vender con buenas fotos. Tienes luz de ventana, un fondo sencillo, varios ángulos, una edición honesta, encuadres pensados, accesorios que cuentan historias, formatos para cada red y un estilo que te hace reconocible. Todo eso cabe en tu celular y en una caja de cartulinas. Recuerda pedir permiso siempre que una persona aparezca en tus fotos. Lo demás es práctica: cada foto que tomes te enseña algo nuevo.\n\nTu reto: toma hoy nuevas fotos de tu producto más vendido siguiendo tu ficha de estilo, publícalas esta semana y compara cuántos mensajes recibes frente a las fotos anteriores.",
   },
   {
     clave: "fotografia-sesiones",
@@ -2368,30 +2981,98 @@ export const ebooksEjemplo: EbookEjemplo[] = [
     subtitulo: "Retratos, grados y cumpleaños",
     autor: "Andy Flash",
     introduccion:
-      "La gente siempre quiere buenas fotos de sus momentos especiales. Si te gusta fotografiar, ahí hay un negocio.",
+      "Mi primera sesión de fotos fue en el parque, con mi prima, un celular prestado y muchísimos nervios. Ella quería fotos para sus quince años y no tenía dinero para un estudio. Yo no sabía nada de poses ni de luz, pero tenía ganas. Algunas fotos salieron movidas, otras con el sol en la cara, pero hubo cinco que le encantaron. Las compartió con sus amigas y, dos semanas después, una de ellas me preguntó cuánto cobraba.\n\nAhí entendí que las fotos de momentos especiales son un negocio real. Grados, cumpleaños, retratos para redes: la gente siempre quiere recordar esos días. En este ebook te cuento cómo pasar de tomar fotos por diversión a ofrecer sesiones con orden, seguridad y precios justos. Cada capítulo tiene un consejo claro, la historia de alguien de tu edad y pasos para practicar hoy. Prepara tu cámara o tu celular y empecemos.",
     capitulos: [
       {
         titulo: "Arma tu portafolio",
         texto:
-          "Haz sesiones gratis a amigos y familia para tener tus primeras fotos para mostrar. Elige solo las mejores.",
+          "Tu portafolio es la colección de tus mejores fotos, y es lo primero que un cliente mira antes de contratarte. Para empezar, haz sesiones gratis a amigos y familiares a cambio de poder mostrar las fotos. Pide siempre permiso antes de tomarlas y antes de publicarlas, y si la persona es menor de edad, pide también la autorización de su mamá, papá o tutor. Después elige solo las mejores, unas doce o quince. Es mejor mostrar pocas fotos excelentes que muchas regulares. Intenta tener variedad: retratos, grupos, exteriores y algún evento.\n\nRenata, de Córdoba, Argentina, quería hacer sesiones de cumpleaños. No tenía clientes, así que les ofreció fotos gratis a tres amigas y a su vecina, que celebraba los siete años de su hijo. Antes de la fiesta, le pidió permiso a la mamá del niño para tomar fotos y para publicar algunas. De cerca de trescientas fotos eligió solo quince y las subió a un perfil de Instagram dedicado a su trabajo. Al mes, dos mamás del colegio de su hermano le escribieron para preguntarle el precio.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Haz una lista de cinco amigos o familiares a quienes podrías ofrecer una sesión gratis.\n2. Pídeles permiso para fotografiarlos y para publicar las fotos que elijas.\n3. Agenda al menos una sesión de práctica esta semana.\n4. Elige solo tus mejores fotos y guárdalas en una carpeta llamada portafolio.",
       },
       {
         titulo: "Planea cada sesión",
         texto:
-          "Habla antes con tu cliente: qué estilo quiere, dónde y a qué hora. La hora dorada da fotos mágicas.",
+          "Una buena sesión empieza mucho antes de tomar la primera foto. Habla con tu cliente y pregúntale qué estilo quiere, para qué usará las fotos, dónde le gustaría hacerlas y cuántas personas saldrán. Elige lugares públicos y concurridos, como un parque o una plaza, o un espacio donde esté presente un adulto de confianza. La mejor luz suele ser la hora dorada, la última hora antes de que se ponga el sol, cuando todo se ve cálido y suave. Visita el lugar antes, revisa tu batería y tu memoria, y avisa en casa dónde estarás y con quién.\n\nTomás, de Cali, tenía su primera sesión pagada con una pareja de vecinos que cumplía aniversario. El día anterior fue al parque con su papá a la misma hora de la sesión, vio dónde caía la luz y eligió tres rincones bonitos. Escribió una lista con la ropa sugerida y se la mandó a la pareja por WhatsApp. El día de la sesión su papá lo acompañó, todo salió a tiempo y la pareja quedó tan contenta que le dejó una reseña muy linda.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Escribe cinco preguntas para hacerle a cada cliente antes de una sesión.\n2. Busca dos lugares públicos cerca de tu casa con buena luz por la tarde.\n3. Averigua a qué hora es la hora dorada esta semana en tu ciudad.\n4. Arma una lista de revisión con batería, memoria, ruta y adulto acompañante.",
       },
       {
         titulo: "Dirige con cariño",
         texto:
-          "La mayoría de personas se sienten incómodas frente a la cámara. Habla, haz chistes y dales ideas de poses.",
+          "La mayoría de personas se sienten incómodas frente a la cámara, y tu trabajo es ayudarles a relajarse. Empieza conversando: pregúntales por su día, cuéntales qué vas a hacer y muéstrales alguna foto en la pantalla para que vean que salen bien. En vez de decir quédate quieto, da ideas concretas: camina hacia mí, mira a tu mamá, ríete de lo que te acabo de contar. Ten una lista de cinco o seis poses fáciles guardada en tu celular. Respeta siempre si alguien no quiere una pose o no quiere ser fotografiado, y nunca lo presiones. Una persona tranquila y respetada siempre sale mejor en las fotos.\n\nCarolina, de Ciudad de Panamá, hacía fotos de grado y notaba que sus clientes salían tiesos. Empezó a preparar preguntas divertidas, como cuál fue el momento más chistoso del colegio, y a disparar mientras respondían. También les pedía que caminaran lanzando el birrete o que se abrazaran con sus amigos. Las fotos se llenaron de sonrisas reales. Un chico que al principio estaba muy nervioso terminó pidiéndole más fotos con su abuela, que había venido a la ceremonia, y esas fotos fueron las favoritas de la familia.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Escribe cinco preguntas divertidas para hacer durante una sesión.\n2. Guarda en tu celular seis ideas de poses sencillas y naturales.\n3. Practica dirigir a un familiar durante diez minutos.\n4. Anota qué frases lo hicieron sonreír y cuáles lo pusieron nervioso.",
       },
       {
         titulo: "Entrega y paquetes",
         texto:
-          "Ofrece paquetes con número de fotos y tiempo de entrega claros. Cumplir lo prometido te trae recomendaciones.",
+          "Un paquete es una oferta clara que dice qué recibe el cliente y cuánto paga. Por ejemplo: un paquete básico de media hora con quince fotos editadas, y uno completo de una hora con treinta fotos y dos lugares distintos. Escribe siempre el tiempo de entrega, como cinco días, y cúmplelo. Entrega las fotos en una carpeta en línea o por WhatsApp, ordenadas y con buena calidad. Pide a un adulto de tu familia que te ayude con los cobros y las transferencias. Cumplir lo prometido es lo que más recomendaciones te trae.\n\nEmiliano, de Puebla, cobraba distinto a cada cliente y a veces entregaba tarde porque no sabía cuántas fotos debía editar. Entonces creó dos paquetes y los puso en una imagen sencilla para Instagram, con precio, número de fotos y días de entrega. Su tía le ayudaba a recibir los pagos. Desde entonces nadie discute el precio y él organiza mejor su tiempo entre el colegio y la edición. Tres de sus clientes de ese mes lo recomendaron a otras familias, y su agenda se llenó.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Diseña dos paquetes con duración, número de fotos y días de entrega.\n2. Habla con un adulto de confianza para que te ayude con los cobros.\n3. Crea una imagen sencilla con tus paquetes para compartir por WhatsApp.\n4. Prepara una carpeta modelo para entregar las fotos bien ordenadas.",
+      },
+      {
+        titulo: "Seguridad y permisos primero",
+        texto:
+          "Trabajar con personas exige cuidar a todos, empezando por ti. Antes de aceptar una sesión, cuéntale a un adulto de confianza quién es el cliente, dónde será y a qué hora. Haz las sesiones en lugares públicos o con un adulto presente, y nunca vayas solo a la casa de alguien que no conoces. Pide permiso antes de fotografiar a cualquier persona y otra vez antes de publicar sus fotos. Con niños, el permiso siempre lo da su mamá, papá o tutor, y lo mejor es tenerlo por escrito, aunque sea en un mensaje. Si algo te hace sentir incómodo, puedes terminar la sesión.\n\nFernanda, de Monterrey, recibió por Instagram un mensaje de un desconocido que quería una sesión en su casa. Le contó a su mamá, y juntas decidieron responder que solo trabajaba en el parque central y con su mamá presente. El desconocido no volvió a escribir. Desde entonces Fernanda usa un mensaje modelo para cada cliente, donde pide la autorización para fotos de niños y avisa que solo publica con permiso. Sus clientes dicen que eso les da confianza.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Escribe tus reglas de seguridad y compártelas con un adulto de tu casa.\n2. Crea un mensaje modelo para pedir permiso de tomar y publicar fotos.\n3. Haz una lista de lugares públicos donde te sientas seguro trabajando.\n4. Decide qué adulto te acompañará en tus próximas sesiones.",
+      },
+      {
+        titulo: "Ponle un precio justo",
+        texto:
+          "Ponerle precio a tu trabajo da miedo, pero cobrar muy poco te cansa y cobrar demasiado espanta a los clientes. Suma lo que gastas: transporte, batería, impresiones si las ofreces y, sobre todo, tus horas. Una sesión de una hora puede llevarte tres horas más de edición y entrega. Luego pregunta cuánto cobran otros fotógrafos jóvenes de tu ciudad y ubícate en un punto razonable para tu experiencia. Puedes subir el precio poco a poco cuando tu portafolio mejore. Y recuerda que los pagos los debe manejar o supervisar un adulto de tu familia.\n\nMartina, de La Paz, cobraba lo mismo que cuesta un helado por una sesión de cumpleaños, porque le daba vergüenza pedir más. Terminaba agotada y casi sin ganancia. Un fin de semana anotó cuánto tiempo le tomaba cada parte: viaje, sesión, selección y edición. Sumó cuatro horas por sesión. Con su papá calcularon un precio justo y decidieron cobrar la mitad por adelantado para reservar la fecha. Algunos clientes se fueron, pero los que se quedaron valoraron más su trabajo, y ella por fin sintió que valía la pena.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Anota cuánto tiempo te toma una sesión completa, incluida la edición.\n2. Suma tus gastos de transporte, materiales y equipo por sesión.\n3. Pregunta o busca cuánto cobran otros fotógrafos jóvenes cerca de ti.\n4. Define tu precio con un adulto de confianza y escríbelo en tu cuaderno.",
+      },
+      {
+        titulo: "Edita con tu propio estilo",
+        texto:
+          "La edición es donde tus fotos se convierten en tu firma. Primero selecciona: descarta las fotos movidas, las de ojos cerrados y las repetidas. Luego ajusta brillo, contraste y temperatura para que todas se vean parecidas, como de la misma sesión. Puedes crear tu propio ajuste y guardarlo para aplicarlo siempre; eso ahorra tiempo y te da un estilo reconocible. Cuida la piel: está bien quitar un brillo, pero no cambies la cara ni el cuerpo de nadie. Si un cliente te pide algo así, explícale con amabilidad que prefieres fotos naturales, porque así la persona se reconoce y se siente bien.\n\nAlejandro, de San Salvador, editaba cada foto de forma distinta y sus entregas parecían hechas por varios fotógrafos. Además, tardaba horas. Decidió crear un ajuste propio con tonos cálidos y un contraste suave, y lo aplicó a todas las fotos de su siguiente sesión de grado. Después solo hizo pequeños retoques en cada una. Terminó en la mitad del tiempo, y su cliente comentó que las fotos parecían de revista. En Instagram, sus seguidores empezaron a reconocer sus fotos apenas aparecían.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Elige una sesión antigua y descarta las fotos movidas o repetidas.\n2. Edita una foto con los tonos que más te gustan y guarda esos ajustes.\n3. Aplica ese mismo ajuste a otras diez fotos de la sesión.\n4. Revisa que la piel y los rostros se vean naturales en todas.",
+      },
+      {
+        titulo: "Clientes que vuelven",
+        texto:
+          "Los mejores clientes llegan por recomendación, y los que ya confiaron en ti pueden volver para otro cumpleaños, un grado o una foto familiar. Después de cada entrega, envía un mensaje de agradecimiento y pregunta si quedaron contentos. Pide permiso para compartir alguna foto en tu perfil y pide una reseña corta. Anota en tu cuaderno las fechas importantes de tus clientes, como cumpleaños, para escribirles con tiempo. Publica seguido en Instagram o TikTok mostrando el detrás de cámaras, siempre con permiso de quienes aparecen. La constancia y el buen trato hacen crecer tu negocio.\n\nNicolás, de Barranquilla, hizo una sesión para los quince años de una vecina. Una semana después de la entrega le escribió para agradecerle y le preguntó si podía publicar dos fotos; la familia aceptó. También anotó que el hermanito cumplía años en marzo. En febrero les escribió para ofrecerles una sesión de cumpleaños y aceptaron enseguida. Además, la familia lo recomendó a sus primos. Con ese sistema sencillo, Nicolás pasó de una sesión al mes a casi una por semana.",
+      },
+      {
+        titulo: "",
+        extra: true,
+        texto:
+          "Pasos para hoy:\n1. Escribe un mensaje de agradecimiento modelo para enviar después de cada entrega.\n2. Pídele a tu último cliente una reseña corta y permiso para compartir una foto.\n3. Crea en tu cuaderno una lista de clientes con sus fechas importantes.\n4. Planea tres publicaciones de detrás de cámaras para esta semana.",
       },
     ],
     cierre:
-      "Organiza esta semana una sesión de práctica y comparte tus tres mejores fotos.",
+      "Ahora tienes el camino completo: un portafolio que muestra lo mejor de ti, sesiones bien planeadas, una forma cariñosa de dirigir, paquetes claros, reglas de seguridad, precios justos, una edición con tu firma y un sistema para que tus clientes vuelvan. Recuerda que la confianza es lo más valioso de este negocio: pide permiso, trabaja en lugares seguros y deja que un adulto te ayude con los pagos. Cada sesión, incluso las que salen regular, te hace mejor fotógrafo.\n\nTu reto: organiza esta semana una sesión de práctica con alguien de confianza, en un lugar público, y comparte tus tres mejores fotos con su permiso.",
   },
 ];
