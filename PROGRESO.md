@@ -9,7 +9,7 @@ Las skills de cada capa actualizan este archivo. Escribe `/mi-progreso` para ver
 - [x] Capa 3 · Datos reales (Supabase) — `/capa-3-datos`
 - [x] Capa 4 · Métricas (PostHog) — `/capa-4-metricas`
 - [x] Capa 5 · Agente de voz (ElevenLabs) — `/capa-5-voz`
-- [ ] Pitch — `/pitch`
+- [x] Pitch — `/pitch`
 
 ## Link publicado
 
@@ -27,3 +27,4 @@ Cada idea pasa por `/coding-agent` y su prompt queda en la carpeta `prompts/`.
 - Capa 4: PostHog cuenta visitas y los momentos clave (ebook creado, guardado, publicado y leído), sin datos personales.
 
 - Capa 5: Pick, asesor de voz con ElevenLabs (amable y divertido), en inicio, Leer y Mis ebooks. Solo habla de ebook.pick y ya respondió preguntas reales.
+- Pitch: guion en PITCH.md (problema, para quién, demo en vivo, Pick y qué sigue). Video de presentación en video/.

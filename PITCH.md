@@ -28,6 +28,7 @@ Y ahí se queda la idea… sin vender nada."
 | Escojo una plantilla | "Elijo el diseño que más me guste." |
 | Lo guardo | "Y queda guardado en Mis ebooks." |
 | Abro Leer | "Y si quiero, lo publico para que otros lo lean gratis." |
+| Toco **Escuchar** en un ebook | "Y si no tienes tiempo de leer, toca Escuchar y te lo lee en voz alta." |
 
 ## 4. El agente de voz (20 s)
 
@@ -43,3 +44,11 @@ Lo dejo responder y digo: "Pick conoce todo sobre ebook.pick y te acompaña mien
 - y muchas más plantillas para escoger.
 
 ebook.pick: tu idea, convertida en producto digital. ¡Gracias!"
+
+---
+
+## Pregunta de práctica
+
+**"¿Y en qué se diferencia de pedirle un ebook a ChatGPT?"**
+
+Respuesta (20 s): "ChatGPT te da texto suelto. ebook.pick te da el ebook armado: título, capítulos, un diseño bonito que escoges, lo guardas en Mis ebooks, lo publicas para que otros lo lean y hasta lo pueden escuchar."
