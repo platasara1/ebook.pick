@@ -49,6 +49,27 @@
     .marca .nombre { font-size: 150px; font-weight: 900; letter-spacing: -0.02em; }
     .marca .nombre span { color: #facc15; }
     .marca .url { margin-top: 36px; font-size: 56px; font-weight: 500; color: #ede9fe; }
+    .titulo-arriba {
+      position: absolute;
+      left: 0; right: 0; top: 70px;
+      text-align: center;
+      font-size: 72px;
+      font-weight: 800;
+      opacity: 0;
+    }
+    .captura {
+      position: absolute;
+      inset: auto;
+      left: 50%;
+      top: 56%;
+      width: 1500px;
+      transform: translate(-50%, -50%);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+      opacity: 0;
+    }
+    .captura img { display: block; width: 100%; }
     .pendiente {
       position: absolute;
       left: 0; right: 0; top: 50%;
@@ -79,8 +100,16 @@
     <div class="clip pregunta" id="p3" data-start="13" data-duration="2" data-track-index="2" style="top:640px">¿Cómo lo diseño?</div>
     <div class="clip texto" id="p4" data-start="15.6" data-duration="3" data-track-index="2" style="font-size:72px">Hoy: ideas sueltas en internet, o se queda para después.</div>
 
-    <!-- Escenas 3–5 · Pantallas reales (25–70 s) · marcador -->
-    <div class="clip pendiente" id="m1" data-start="25.4" data-duration="44" data-track-index="3">Pantallas reales pendientes</div>
+    <!-- Escena 3 · Pantalla de inicio real (25–40 s) -->
+    <div class="clip titulo-arriba" id="s3t" data-start="25.4" data-duration="4" data-track-index="3">Te damos ideas para tu ebook</div>
+    <div class="clip captura" id="s3" data-start="25.4" data-duration="14.6" data-track-index="3"><img src="capturas/inicio.png" alt="Pantalla de inicio de ebook.pick" /></div>
+
+    <!-- Escena 4 · Pantalla de Leer real (40–55 s) -->
+    <div class="clip titulo-arriba" id="s4t" data-start="40.4" data-duration="4" data-track-index="3">Lee ebooks de la comunidad, gratis</div>
+    <div class="clip captura" id="s4" data-start="40.4" data-duration="14.6" data-track-index="3"><img src="capturas/leer.png" alt="Pantalla de Leer de ebook.pick" /></div>
+
+    <!-- Escena 5 · Cierre de la parte de la solución (55–70 s) -->
+    <div class="clip texto" id="s5" data-start="55.4" data-duration="14" data-track-index="3" style="font-size:80px">Entra con Google y empieza hoy.</div>
 
     <!-- Escena 6 · Cierre (70–75 s) -->
     <div class="clip texto amarillo" id="c0" data-start="70.4" data-duration="2" data-track-index="4">Tu ebook, hoy.</div>
@@ -113,9 +142,21 @@
     entra("#p4", 15.6);
     sale("#p4", 23.8);
 
-    // Marcador de escenas 3–5
-    entra("#m1", 25.4);
-    sale("#m1", 69.8);
+    // Escena 3
+    entra("#s3t", 25.4);
+    sale("#s3t", 29.6);
+    entra("#s3", 25.4, 0.7);
+    sale("#s3", 39.6);
+
+    // Escena 4
+    entra("#s4t", 40.4);
+    sale("#s4t", 44.6);
+    entra("#s4", 40.4, 0.7);
+    sale("#s4", 54.6);
+
+    // Escena 5
+    entra("#s5", 55.4);
+    sale("#s5", 69.8);
 
     // Escena 6
     entra("#c0", 70.4);
