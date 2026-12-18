@@ -150,6 +150,35 @@
         z-index: 10;
       }
 
+      /* Botón "Pausa" encima de la captura, ondas de sonido y la escena de Pick */
+      #pausa {
+        position: absolute; left: 786px; top: 646px; width: 269px; height: 41px;
+        border-radius: 999px; background: #7d68a6; color: #fff;
+        font-family: "Inter", sans-serif; font-weight: 700; font-size: 14px;
+        display: flex; align-items: center; justify-content: center; z-index: 8;
+      }
+      .ondas { position: absolute; display: flex; align-items: center; gap: 12px; z-index: 9; }
+      .ondas i { display: block; width: 14px; height: 90px; border-radius: 999px; background: var(--morado); transform-origin: 50% 50%; }
+      #ondas-escuchar {
+        left: 1290px; top: 560px; padding: 24px 30px; border-radius: 40px;
+        background: #ffffff; box-shadow: 0 20px 50px rgba(80, 60, 110, 0.22);
+      }
+      #pick-orbe {
+        position: absolute; left: 330px; top: 400px; width: 420px; height: 420px; border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, #ffffff 0 8%, #f5d5c3 30%, #c9b4ef 62%, #8a6cc4 100%);
+        box-shadow: 0 40px 90px rgba(110, 79, 174, 0.35);
+      }
+      #pick-aro { position: absolute; left: 330px; top: 400px; width: 420px; height: 420px; border-radius: 50%; border: 8px solid #c9b4ef; }
+      #pick-nombre { position: absolute; left: 330px; top: 850px; width: 420px; text-align: center; font-family: var(--font-mano); font-size: 64px; color: var(--morado); }
+      .burbuja {
+        position: absolute; max-width: 860px; padding: 30px 42px; border-radius: 40px;
+        font-family: "Inter", sans-serif; font-size: 46px; font-weight: 600; line-height: 1.25;
+        box-shadow: 0 20px 50px rgba(80, 60, 110, 0.16);
+      }
+      #burbuja-tu { left: 1020px; top: 430px; background: var(--morado); color: #fff; border-bottom-right-radius: 10px; }
+      #burbuja-pick { left: 860px; top: 590px; background: #ffffff; color: var(--tinta); border-bottom-left-radius: 10px; }
+      #pick-nota { position: absolute; left: 860px; top: 860px; font-family: var(--font-mano); font-size: 44px; color: var(--terracota); }
+
       #marca {
         position: absolute;
         left: 0;
@@ -163,11 +192,11 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="52" data-width="1920" data-height="1080">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="60" data-width="1920" data-height="1080">
       <!-- Fondos de cada parte -->
       <div id="fondo-problema" class="fondo clip" data-start="0" data-duration="12" data-track-index="0"></div>
-      <div id="fondo-solucion" class="fondo clip" data-start="12" data-duration="34.8" data-track-index="0"></div>
-      <div id="fondo-cierre" class="fondo clip" data-start="46.8" data-duration="5.2" data-track-index="0"></div>
+      <div id="fondo-solucion" class="fondo clip" data-start="12" data-duration="40" data-track-index="0"></div>
+      <div id="fondo-cierre" class="fondo clip" data-start="52" data-duration="8" data-track-index="0"></div>
 
       <!-- Parte 1 · El problema -->
       <h1 id="gancho" class="titulo centro clip" data-start="0" data-duration="4.6" data-track-index="1">¿Quieres hacer tu propio ebook?</h1>
@@ -198,23 +227,43 @@
       <div id="guardado" class="clip" data-start="28.2" data-duration="3" data-track-index="3">Guardado ♡</div>
 
       <!-- Escena C · Leer real: tocar un ebook de la comunidad -->
-      <div id="tarjeta-leer" class="tarjeta clip" data-start="31.2" data-duration="15.6" data-track-index="2">
+      <div id="tarjeta-leer" class="tarjeta clip" data-start="31.2" data-duration="6" data-track-index="2">
         <img src="assets/leer.png" alt="Pantalla de Leer de ebook.pick" />
       </div>
-      <h2 id="leer1" class="titulo clip" data-start="31.4" data-duration="7" data-track-index="1">Lee ebooks de la comunidad, gratis</h2>
+      <h2 id="leer1" class="titulo clip" data-start="31.4" data-duration="3" data-track-index="1">Lee ebooks de la comunidad, gratis</h2>
       <svg id="cursor2" class="cursor clip" data-start="32" data-duration="4.2" data-track-index="5" viewBox="0 0 24 24"><path d="M4 2 L4 20 L9 15.5 L12.5 22.5 L15.5 21 L12 14 L19 14 Z" fill="#3b3150" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/></svg>
       <div id="toque2" class="toque clip" data-start="34.6" data-duration="0.6" data-track-index="6" style="left: 1270px; top: 698px"></div>
-      <h2 id="leer2" class="titulo clip" data-start="38.4" data-duration="5.2" data-track-index="1" style="font-size: 76px">Publica el tuyo y otros lo pueden leer</h2>
-      <h2 id="hoy" class="titulo clip" data-start="43.6" data-duration="3.2" data-track-index="1">Tu ebook, <span class="paso-num">hoy</span>.</h2>
+      <h2 id="leer2" class="titulo clip" data-start="34.4" data-duration="2.8" data-track-index="1" style="font-size: 76px">Publica el tuyo y otros lo pueden leer</h2>
+
+      <!-- Escena D · Escuchar el ebook en voz alta (captura real del botón) -->
+      <div id="tarjeta-escuchar" class="tarjeta clip" data-start="37.2" data-duration="7.2" data-track-index="2">
+        <img src="assets/escuchar.png" alt="Un ebook con el botón Escuchar" />
+      </div>
+      <h2 id="escu1" class="titulo clip" data-start="37.4" data-duration="7" data-track-index="1" style="font-size: 76px">¿Sin tiempo para leer? <span class="paso-num">Escúchalo</span></h2>
+      <svg id="cursor3" class="cursor clip" data-start="37.8" data-duration="2.8" data-track-index="5" viewBox="0 0 24 24"><path d="M4 2 L4 20 L9 15.5 L12.5 22.5 L15.5 21 L12 14 L19 14 Z" fill="#3b3150" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <div id="toque3" class="toque clip" data-start="39.4" data-duration="0.6" data-track-index="6" style="left: 920px; top: 666px"></div>
+      <div id="pausa" class="clip" data-start="39.5" data-duration="4.9" data-track-index="3">Pausa</div>
+      <div id="ondas-escuchar" class="ondas clip" data-start="39.6" data-duration="4.8" data-track-index="4"><i></i><i></i><i></i><i></i><i></i></div>
+
+      <!-- Escena E · Pick, el asesor de voz (dibujo de la conversación) -->
+      <h2 id="pick1" class="titulo clip" data-start="44.6" data-duration="7.4" data-track-index="1" style="font-size: 76px">Y <span class="paso-num">Pick</span> resuelve tus dudas por voz</h2>
+      <div id="pick-aro" class="clip" data-start="44.6" data-duration="7.4" data-track-index="2"></div>
+      <div id="pick-orbe" class="clip" data-start="44.6" data-duration="7.4" data-track-index="3"></div>
+      <div id="pick-nombre" class="clip" data-start="44.8" data-duration="7.2" data-track-index="4">Pick</div>
+      <div id="burbuja-tu" class="burbuja clip" data-start="45.6" data-duration="6.4" data-track-index="5">¿Es gratis?</div>
+      <div id="burbuja-pick" class="burbuja clip" data-start="47" data-duration="5" data-track-index="6">¡Sí! Crear tu ebook y leer los de la comunidad es gratis.</div>
+      <div id="ondas-pick" class="ondas clip" data-start="47" data-duration="5" data-track-index="7" style="left: 870px; top: 800px"><i style="height:60px"></i><i style="height:60px"></i><i style="height:60px"></i><i style="height:60px"></i></div>
+
+      <h2 id="hoy" class="titulo centro clip" data-start="52" data-duration="3.2" data-track-index="1">Tu ebook, <span class="paso-num">hoy</span>.</h2>
 
       <!-- Cierre -->
-      <div id="marca" class="clip" data-start="46.8" data-duration="5.2" data-track-index="1">
+      <div id="marca" class="clip" data-start="55.2" data-duration="4.8" data-track-index="1">
         <div class="nombre">ebook<span>.pick</span></div>
         <div class="url">ebook-pick.vercel.app</div>
       </div>
 
       <!-- Música hecha con código: se empieza 7.2 s adentro para que los golpes caigan en los cortes -->
-      <audio id="musica" class="clip" src="assets/musica.m4a" data-start="0" data-duration="52" data-media-start="7.2" data-fade-out="2.5" data-track-index="7" data-volume="1"></audio>
+      <audio id="musica" class="clip" src="assets/musica.m4a" data-start="0" data-duration="60" data-media-start="7.2" data-fade-out="2.5" data-track-index="7" data-volume="1"></audio>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
@@ -271,16 +320,51 @@
       toque("#toque2", 34.6);
       tl.fromTo("#cursor2", { x: 1270, y: 698 }, { x: 1330, y: 760, duration: 1.2, ease: "sine.inOut", immediateRender: false }, 34.9);
       tl.fromTo("#cursor2", { opacity: 1 }, { opacity: 0, duration: 0.3 }, 35.9);
-      tl.fromTo("#tarjeta-leer img", { scale: 1 }, { scale: 1.05, duration: 11.2, ease: "none" }, 35.3);
-      for (const [id, t0, t1] of [["#leer1", 31.4, 38.4], ["#leer2", 38.4, 43.6], ["#hoy", 43.6, 46.8]]) {
+      tl.fromTo("#tarjeta-leer img", { scale: 1 }, { scale: 1.04, duration: 2, ease: "none" }, 35.1);
+      for (const [id, t0, t1] of [["#leer1", 31.4, 34.4], ["#leer2", 34.4, 37.2]]) {
         entra(id, t0, 0.4);
         sale(id, t1 - 0.35, 0.3);
       }
-      sale("#tarjeta-leer", 46.45, 0.35);
+      sale("#tarjeta-leer", 36.85, 0.35);
+
+      // Escena D · Escuchar
+      tarjeta("#tarjeta-escuchar", 37.2);
+      entra("#escu1", 37.4, 0.4);
+      gsap.set("#cursor3", { x: 1240, y: 960, opacity: 0, scale: 1 });
+      tl.fromTo("#cursor3", { x: 1240, y: 960, opacity: 0 }, { x: 1240, y: 960, opacity: 1, duration: 0.3 }, 37.8);
+      tl.fromTo("#cursor3", { x: 1240, y: 960 }, { x: 920, y: 666, duration: 1.25, ease: "power2.inOut", immediateRender: false }, 38.1);
+      tl.fromTo("#cursor3", { scale: 1 }, { scale: 0.8, duration: 0.12, yoyo: true, repeat: 1, ease: "power1.inOut" }, 39.35);
+      toque("#toque3", 39.4);
+      tl.fromTo("#cursor3", { opacity: 1 }, { opacity: 0, duration: 0.3 }, 40.2);
+      tl.fromTo("#pausa", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 39.5);
+      tl.fromTo("#ondas-escuchar", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 39.6);
+      document.querySelectorAll("#ondas-escuchar i").forEach((barra, n) =>
+        tl.fromTo(barra, { scaleY: 0.25 }, { scaleY: 1, duration: 0.3 + n * 0.05, yoyo: true, repeat: 13, ease: "sine.inOut" }, 39.7 + n * 0.08));
+      tl.fromTo("#tarjeta-escuchar img", { scale: 1 }, { scale: 1.03, duration: 6.6, ease: "none" }, 37.8);
+      sale("#escu1", 44.05, 0.3);
+      sale("#tarjeta-escuchar, #pausa, #ondas-escuchar", 44.05, 0.35);
+
+      // Escena E · Pick
+      entra("#pick1", 44.6, 0.4);
+      tl.fromTo("#pick-orbe", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.8)" }, 44.6);
+      tl.fromTo("#pick-orbe", { rotation: 0 }, { rotation: 40, duration: 6.8, ease: "none", immediateRender: false }, 45.2);
+      tl.fromTo("#pick-aro", { opacity: 0.8, scale: 1 }, { opacity: 0, scale: 1.35, duration: 1.4, repeat: 4, ease: "power1.out" }, 45);
+      entra("#pick-nombre", 44.8, 0.4);
+      tl.fromTo("#burbuja-tu", { opacity: 0, x: 40, scale: 0.9 }, { opacity: 1, x: 0, scale: 1, duration: 0.45, ease: "back.out(2)" }, 45.6);
+      tl.fromTo("#burbuja-pick", { opacity: 0, x: -40, scale: 0.9 }, { opacity: 1, x: 0, scale: 1, duration: 0.45, ease: "back.out(2)" }, 47);
+      tl.fromTo("#ondas-pick", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 47);
+      document.querySelectorAll("#ondas-pick i").forEach((barra, n) =>
+        tl.fromTo(barra, { scaleY: 0.3 }, { scaleY: 1, duration: 0.28 + n * 0.05, yoyo: true, repeat: 13, ease: "sine.inOut" }, 47.1 + n * 0.07));
+      sale("#pick1, #pick-orbe, #pick-nombre, #burbuja-tu, #burbuja-pick, #ondas-pick", 51.6, 0.35);
+
+      // "Tu ebook, hoy."
+      tl.fromTo("#hoy", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, 52);
+      tl.fromTo("#hoy", { y: 0 }, { y: -10, duration: 2.4, ease: "sine.inOut", immediateRender: false }, 52.5);
+      sale("#hoy", 54.85, 0.3);
 
       // Cierre
-      tl.fromTo("#marca", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 46.8);
-      tl.fromTo("#marca", { y: 0 }, { y: -12, duration: 4.4, ease: "sine.inOut", immediateRender: false }, 47.4);
+      tl.fromTo("#marca", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 55.2);
+      tl.fromTo("#marca", { y: 0 }, { y: -12, duration: 4, ease: "sine.inOut", immediateRender: false }, 55.8);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
