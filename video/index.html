@@ -5,9 +5,12 @@
   <meta charset="utf-8" />
   <title>ebook.pick · video de presentación (borrador)</title>
   <style>
-    html, body { margin: 0; background: #000; }
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
     #root {
-      position: relative;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform-origin: 50% 50%;
       width: 1920px;
       height: 1080px;
       overflow: hidden;
@@ -121,8 +124,18 @@
 
     window.__timelines = window.__timelines || {};
     window.__timelines["main"] = tl;
-    // Solo para abrirlo en el navegador: si no lo controla HyperFrames, se reproduce solo.
-    if (!window.__hyperframes) { tl.play(0); }
+    // Solo para abrirlo en el navegador: si no lo controla HyperFrames, se reproduce solo
+    // y se ajusta al tamaño de la ventana.
+    if (!window.__hyperframes) {
+      const root = document.getElementById("root");
+      const ajusta = () => {
+        const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+        root.style.transform = `translate(-50%, -50%) scale(${s})`;
+      };
+      ajusta();
+      window.addEventListener("resize", ajusta);
+      tl.play(0);
+    }
   </script>
 </body>
 </html>
