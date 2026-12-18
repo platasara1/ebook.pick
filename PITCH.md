@@ -24,7 +24,7 @@ Y ahí se queda la idea… sin vender nada."
 |---|---|
 | Abro el inicio | "Esta es ebook.pick." |
 | Escribo: **Cómo vender en Instagram siendo joven** | "Solo escribo mi idea…" |
-| Claude arma la propuesta | "…y Claude me arma el título, para quién es y los capítulos." |
+| ebook.pick arma la propuesta | "…y ebook.pick me arma el título, para quién es y los capítulos." |
 | Escojo una plantilla | "Elijo el diseño que más me guste." |
 | Lo guardo | "Y queda guardado en Mis ebooks." |
 | Abro Leer | "Y si quiero, lo publico para que otros lo lean gratis." |
