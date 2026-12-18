@@ -477,7 +477,39 @@ export default function Creador({
     }, 300);
   }
 
-  const ideasDelTema = ideas.filter((i) => i.temaId === temaId);
+  const todasDelTema = ideas.filter((i) => i.temaId === temaId);
+
+  // Cuáles ideas se ven y en qué orden. Se mezcla solo en el navegador (después de
+  // cargar) para que la página del servidor y la del navegador coincidan.
+  const [ordenIdeas, setOrdenIdeas] = useState<string[] | null>(null);
+
+  function mezclarIdeas(evitar: string[] = []) {
+    const titulos = todasDelTema.map((i) => i.titulo);
+    // Primero las que no se estaban viendo, para que "Ver otras ideas" sí cambie.
+    const nuevas = titulos.filter((t) => !evitar.includes(t));
+    const vistas = titulos.filter((t) => evitar.includes(t));
+    const mezclar = (lista: string[]) => {
+      const copia = [...lista];
+      for (let k = copia.length - 1; k > 0; k--) {
+        const j = Math.floor(Math.random() * (k + 1));
+        [copia[k], copia[j]] = [copia[j], copia[k]];
+      }
+      return copia;
+    };
+    setOrdenIdeas([...mezclar(nuevas), ...mezclar(vistas)].slice(0, 4));
+  }
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    mezclarIdeas();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [temaId]);
+
+  const ideasDelTema = (
+    ordenIdeas
+      ? ordenIdeas.map((t) => todasDelTema.find((i) => i.titulo === t))
+      : todasDelTema.slice(0, 4)
+  ).filter((i): i is (typeof todasDelTema)[number] => Boolean(i));
 
   function cambiar<K extends keyof Ebook>(clave: K, valor: Ebook[K]) {
     setEbook((e) => (e ? { ...e, [clave]: valor } : e));
@@ -914,6 +946,15 @@ export default function Creador({
                 </li>
               ))}
             </ul>
+            {todasDelTema.length > 4 && (
+              <button
+                type="button"
+                onClick={() => mezclarIdeas(ideasDelTema.map((i) => i.titulo))}
+                className="mt-4 rounded-full px-4 py-2 text-sm font-semibold text-morado underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-morado"
+              >
+                Ver otras ideas
+              </button>
+            )}
           </section>
         </>
       )}
