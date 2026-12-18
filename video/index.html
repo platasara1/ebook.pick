@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>ebook.pick · video de presentación (borrador)</title>
+  <style>
+    html, body { margin: 0; background: #000; }
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #6d28d9;
+      font-family: "Outfit", "Inter", sans-serif;
+      color: #ffffff;
+    }
+    .clip { position: absolute; inset: 0; }
+    .texto {
+      position: absolute;
+      left: 160px;
+      right: 160px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 96px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      opacity: 0;
+    }
+    .amarillo { color: #facc15; }
+    .pregunta {
+      position: absolute;
+      left: 160px;
+      font-size: 84px;
+      font-weight: 700;
+      opacity: 0;
+    }
+    .marca {
+      position: absolute;
+      left: 0; right: 0; top: 50%;
+      transform: translateY(-50%);
+      text-align: center;
+      opacity: 0;
+    }
+    .marca .nombre { font-size: 150px; font-weight: 900; letter-spacing: -0.02em; }
+    .marca .nombre span { color: #facc15; }
+    .marca .url { margin-top: 36px; font-size: 56px; font-weight: 500; color: #ede9fe; }
+    .pendiente {
+      position: absolute;
+      left: 0; right: 0; top: 50%;
+      transform: translateY(-50%);
+      text-align: center;
+      font-size: 48px;
+      color: #ede9fe;
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+  <!--
+    Borrador del video de presentación de ebook.pick.
+    Duración 75 s, 1920×1080, 30 fps. Sin voz, sin avatares, sin servicios de pago.
+    Escenas 3–5 (25 s a 70 s) quedan como marcador hasta tener las pantallas reales.
+  -->
+  <div id="root" data-composition-id="main" data-start="0" data-duration="75" data-width="1920" data-height="1080">
+
+    <!-- Escena 1 · Gancho (0–8 s) -->
+    <div class="clip texto" id="g1" data-start="0.4" data-duration="2.4" data-track-index="1">¿Quieres tu propio ebook?</div>
+    <div class="clip texto amarillo" id="g2" data-start="3" data-duration="2.6" data-track-index="1">¿Pero no sabes por dónde empezar?</div>
+
+    <!-- Escena 2 · Problema (8–25 s) -->
+    <div class="clip texto" id="p0" data-start="8.4" data-duration="2.6" data-track-index="2" style="font-size:80px">Te bloqueas al empezar:</div>
+    <div class="clip pregunta" id="p1" data-start="9.8" data-duration="2" data-track-index="2" style="top:360px">¿De qué escribo?</div>
+    <div class="clip pregunta" id="p2" data-start="11.4" data-duration="2" data-track-index="2" style="top:500px">¿Cómo ordeno mis ideas?</div>
+    <div class="clip pregunta" id="p3" data-start="13" data-duration="2" data-track-index="2" style="top:640px">¿Cómo lo diseño?</div>
+    <div class="clip texto" id="p4" data-start="15.6" data-duration="3" data-track-index="2" style="font-size:72px">Hoy: ideas sueltas en internet, o se queda para después.</div>
+
+    <!-- Escenas 3–5 · Pantallas reales (25–70 s) · marcador -->
+    <div class="clip pendiente" id="m1" data-start="25.4" data-duration="44" data-track-index="3">Pantallas reales pendientes</div>
+
+    <!-- Escena 6 · Cierre (70–75 s) -->
+    <div class="clip texto amarillo" id="c0" data-start="70.4" data-duration="2" data-track-index="4">Tu ebook, hoy.</div>
+    <div class="clip marca" id="c1" data-start="72.2" data-duration="2.8" data-track-index="4">
+      <div class="nombre">ebook<span>.pick</span></div>
+      <div class="url">ebook-pick.vercel.app</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const entra = (sel, t, d = 0.5) =>
+      tl.fromTo(sel, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, t);
+    const sale = (sel, t, d = 0.4) =>
+      tl.to(sel, { opacity: 0, duration: d, ease: "power2.in" }, t);
+
+    // Escena 1
+    entra("#g1", 0.4);
+    sale("#g1", 2.9, 0.3);
+    entra("#g2", 3.0);
+    sale("#g2", 7.2);
+
+    // Escena 2
+    entra("#p0", 8.4);
+    sale("#p0", 10.0, 0.3);
+    entra("#p1", 9.8);
+    entra("#p2", 11.4);
+    entra("#p3", 13.0);
+    sale("#p1, #p2, #p3", 15.2);
+    entra("#p4", 15.6);
+    sale("#p4", 23.8);
+
+    // Marcador de escenas 3–5
+    entra("#m1", 25.4);
+    sale("#m1", 69.8);
+
+    // Escena 6
+    entra("#c0", 70.4);
+    sale("#c0", 72.0, 0.3);
+    entra("#c1", 72.2, 0.6);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["main"] = tl;
+  </script>
+</body>
+</html>
