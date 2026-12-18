@@ -63,8 +63,12 @@
   const textos = [
     { t: T(0, 0.5), end: T(4), text: '¿Quieres hacer tu propio ebook?', x: 260, y: 300, size: 92 },
     { t: T(4, 0.5), end: T(8), text: 'Pero no sabes de qué escribir, cómo ordenarlo ni cómo diseñarlo.', x: 260, y: 300, size: 68 },
-    { t: T(8, 0.5), end: T(16), text: 'ebook.pick te da ideas con IA', x: 260, y: 220, size: 84 },
-    { t: T(16, 0.5), end: T(24), text: 'Lee ebooks de la comunidad, gratis', x: 260, y: 220, size: 84 },
+    { t: T(8, 0.5), end: T(10, 0), text: 'Paso 1: escribe tu idea', x: 260, y: 220, size: 84 },
+    { t: T(10, 0), end: T(12, 0), text: 'Paso 2: Claude arma el título y los capítulos', x: 260, y: 220, size: 64 },
+    { t: T(12, 0), end: T(14, 0), text: 'Paso 3: guárdalo en Mis ebooks', x: 260, y: 220, size: 72 },
+    { t: T(14, 0), end: T(16, 0), text: 'Escoge el diseño que más te guste', x: 260, y: 220, size: 72 },
+    { t: T(16, 0.5), end: T(20, 0), text: 'Lee ebooks de la comunidad, gratis', x: 260, y: 220, size: 84 },
+    { t: T(20, 0), end: T(24, 0), text: 'Publica el tuyo y otros lo pueden leer', x: 260, y: 220, size: 68 },
     { t: T(24, 0.5), end: T(26), text: 'Tu ebook, hoy.', x: 260, y: 220, size: 84 },
   ];
 
